@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
+<meta name="theme-color" content="#e9d6ad">
+<title>維斯特洛人物關係圖・權力遊戲</title>
+<style>
+:root{
+ --ink:#3a2312; --ink2:#5a3d24; --paper:#efdfba; --paper2:#e4cb98; --paper3:#f6ead0; --edge:#b8915a; --red:#8a1c1c;
+ --serif:'Songti TC','Noto Serif TC','Noto Serif CJK TC','PingFang TC','Hiragino Mincho ProN','Source Han Serif TC',serif;
+ --hdr:0px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:var(--serif);font-size:15px;line-height:1.5;color:var(--ink);
+ background-color:var(--paper);
+ background-image:
+  radial-gradient(ellipse at 50% 0%, rgba(255,250,235,.55), transparent 60%),
+  radial-gradient(ellipse at 0% 100%, rgba(120,70,20,.18), transparent 55%),
+  radial-gradient(ellipse at 100% 60%, rgba(120,70,20,.14), transparent 50%),
+  repeating-radial-gradient(circle at 23% 37%, rgba(90,55,20,.035) 0 1px, transparent 1px 3px),
+  repeating-radial-gradient(circle at 71% 63%, rgba(90,55,20,.03) 0 1px, transparent 1px 4px),
+  repeating-linear-gradient(97deg, rgba(110,70,30,.025) 0 2px, transparent 2px 7px),
+  linear-gradient(180deg,#f0e0bc,#e7d1a2 40%,#ecd9b0 70%,#e2c793);
+ background-attachment:scroll;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+ box-shadow:inset 0 0 60px rgba(90,50,15,.35), inset 0 0 14px rgba(60,30,5,.35)}
+button,select{font-family:inherit;color:inherit}
+/* ---- header ---- */
+header{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,rgba(236,218,178,.97),rgba(228,205,158,.97));
+ border-bottom:2px solid var(--edge);box-shadow:0 3px 10px rgba(70,40,10,.25)}
+.titlebar{display:flex;align-items:baseline;gap:8px;padding:8px 14px 2px}
+h1{font-size:19px;margin:0;letter-spacing:.08em;font-weight:700}
+h1 small{font-size:12px;font-weight:400;color:var(--ink2);letter-spacing:.02em;margin-left:4px}
+.ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:4px 14px 6px}
+.sel{position:relative;display:inline-flex;align-items:center}
+.sel label{font-size:14px;margin-right:4px}
+select{min-height:44px;min-width:92px;font-size:16px;padding:6px 26px 6px 10px;border:1.5px solid var(--ink2);border-radius:8px;
+ background:var(--paper3) linear-gradient(45deg,transparent 50%,var(--ink) 50%) no-repeat right 12px center/7px 7px;appearance:none;-webkit-appearance:none}
+#progress{font-size:14px;font-weight:700;color:var(--red);padding:2px 0}
+.housebar{display:flex;gap:6px;overflow-x:auto;padding:4px 10px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.housebar::-webkit-scrollbar{display:none}
+.hbtn{flex:0 0 auto;min-height:44px;min-width:44px;padding:4px 12px;border-radius:22px;border:1.5px solid var(--ink2);
+ background:var(--paper3);font-size:15px;display:inline-flex;align-items:center;gap:6px;scroll-snap-align:start;cursor:pointer}
+.hbtn i{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid;flex:0 0 auto}
+.hbtn:active{transform:scale(.97)}
+/* ---- legend ---- */
+.legend{margin:10px 12px 4px;padding:8px 12px;border:1.5px dashed var(--edge);border-radius:10px;background:rgba(250,240,215,.55);font-size:14px}
+.legend b{display:block;margin-bottom:2px;font-size:14px}
+.legend ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+.legend li{display:flex;align-items:center;gap:6px;min-height:26px}
+.legend svg{flex:0 0 auto}
+.legend .tip{grid-column:1/-1;color:var(--ink2);font-size:14px}
+/* ---- map ---- */
+#map{position:relative;padding:4px 0 120px}
+#map svg.lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#base{z-index:0;transition:opacity .25s}
+#hi{z-index:3}
+section.house{position:relative;z-index:1;margin:14px 10px 6px;padding:6px 8px 10px;border-radius:12px;
+ scroll-margin-top:calc(var(--hdr) + 8px);transition:opacity .35s, box-shadow .35s;border:1px solid rgba(120,80,35,.25);
+ background:linear-gradient(180deg,rgba(255,248,228,.22),rgba(255,248,228,.06))}
+.hhead{display:flex;align-items:center;gap:10px;padding:4px 4px 8px;border-bottom:1px solid rgba(90,55,20,.3);margin-bottom:8px}
+.sigil{width:34px;height:34px;border-radius:50% 50% 46% 46%/40% 40% 60% 60%;border:2.5px solid;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex:0 0 auto}
+.hhead h2{margin:0;font-size:18px;letter-spacing:.06em}
+.hhead h2 small{font-size:12px;font-weight:400;color:var(--ink2);margin-left:6px;letter-spacing:0}
+.hhead .hsub{font-size:14px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px 10px}
+.node{position:relative;display:block;width:100%;min-height:44px;text-align:left;border:1.5px solid rgba(80,50,20,.45);border-radius:10px;
+ padding:8px 8px 8px 8px;background:rgba(248,238,212,.93);box-shadow:0 1px 3px rgba(60,35,10,.2);cursor:pointer;transition:opacity .3s, box-shadow .2s, transform .2s}
+.node .top{display:flex;align-items:center;gap:8px}
+.av{width:38px;height:38px;border-radius:50%;border:2.5px solid;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex:0 0 auto}
+.nm{font-size:15px;font-weight:700;line-height:1.25}
+.en{display:block;font-size:12px;font-weight:400;color:var(--ink2);line-height:1.2;font-style:italic}
+.role{display:block;font-size:14px;line-height:1.4;margin-top:5px;color:#4a3220}
+.node.dead{opacity:.5;filter:grayscale(.65)}
+.node.dead .nm::after{content:" †";color:var(--red)}
+.node.sel{box-shadow:0 0 0 3px var(--red),0 3px 10px rgba(60,30,10,.35);opacity:1;filter:none;z-index:2}
+.node.rel{box-shadow:0 0 0 2.5px #b07a2a;opacity:1}
+body.has-sel .node:not(.sel):not(.rel){opacity:.22}
+body.has-sel #base{opacity:.12}
+section.house.focus{box-shadow:0 0 0 3px #b07a2a,0 0 22px rgba(176,122,42,.55)}
+body.house-focus section.house:not(.focus){opacity:.25}
+footer{padding:18px 16px 40px;font-size:14px;color:var(--ink2);text-align:center}
+/* ---- sheet ---- */
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:68vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+ background:linear-gradient(180deg,#f6e9cb,#ecd8ad);border-top:2px solid var(--edge);border-radius:16px 16px 0 0;
+ box-shadow:0 -6px 22px rgba(60,30,5,.4);transform:translateY(105%);transition:transform .28s ease;padding:6px 16px calc(18px + env(safe-area-inset-bottom))}
+#sheet.open{transform:translateY(0)}
+#sheet .grab{width:44px;height:5px;border-radius:3px;background:rgba(90,55,20,.4);margin:4px auto 6px}
+#sheet .close{position:absolute;right:8px;top:6px;width:44px;height:44px;border-radius:22px;border:1.5px solid var(--ink2);background:var(--paper3);font-size:20px;line-height:1;cursor:pointer}
+.sh-head{display:flex;gap:10px;align-items:center;padding-right:50px}
+.sh-head .av{width:48px;height:48px;font-size:22px}
+.sh-name{font-size:20px;font-weight:700;line-height:1.2}
+.sh-meta{font-size:14px;color:var(--ink2)}
+.sh-role{font-size:16px;margin:10px 0 6px;padding:8px 10px;border-left:4px solid var(--red);background:rgba(255,250,235,.55)}
+#sheet h3{font-size:15px;margin:12px 0 4px;letter-spacing:.08em}
+.hist{margin:0;padding-left:0;list-style:none;font-size:14px}
+.hist li{padding:3px 0;border-bottom:1px dotted rgba(90,55,20,.3)}
+.hist li span{color:var(--ink2);font-size:14px;margin-right:6px;white-space:nowrap}
+.rlist{display:flex;flex-direction:column;gap:6px}
+.rbtn{display:flex;align-items:center;gap:8px;min-height:44px;width:100%;text-align:left;padding:6px 10px;border:1.2px solid rgba(80,50,20,.4);border-radius:10px;background:rgba(250,242,220,.85);font-size:15px;cursor:pointer}
+.rbtn .tg{font-size:13px;padding:1px 6px;border-radius:8px;border:1px solid var(--ink2);white-space:nowrap}
+.rbtn .lb{color:#4a3220;font-size:14px}
+.rbtn.deadp{opacity:.6}
+.empty{font-size:14px;color:var(--ink2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(58,35,18,.92);color:#f5e6c8;padding:8px 14px;border-radius:18px;font-size:14px;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="hdr">
+ <div class="titlebar"><h1>維斯特洛人物關係圖<small>Game of Thrones</small></h1></div>
+ <div class="ctrls">
+  <div class="sel"><label for="selS">季</label><select id="selS" aria-label="季"></select></div>
+  <div class="sel"><label for="selE">集</label><select id="selE" aria-label="集"></select></div>
+  <div id="progress" aria-live="polite"></div>
+ </div>
+ <nav class="housebar" id="housebar" aria-label="家族"></nav>
+</header>
+<div class="legend" id="legend">
+ <b>圖例</b>
+ <ul>
+  <li><svg width="44" height="12"><path d="M2 6 C14 3 30 9 42 6" stroke="#3a2312" stroke-width="2" fill="none" stroke-linecap="round"/></svg>血緣</li>
+  <li><svg width="44" height="12"><path d="M2 6 C14 3 30 9 42 6" stroke="#3a2312" stroke-width="4.4" fill="none"/><path d="M2 6 C14 3 30 9 42 6" stroke="#efdfba" stroke-width="1.6" fill="none"/></svg>婚姻／婚約</li>
+  <li><svg width="44" height="12"><path d="M2 6 C14 3 30 9 42 6" stroke="#3a2312" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-dasharray="0.1 6"/></svg>誓忠／養子／師徒</li>
+  <li><svg width="44" height="12"><path d="M2 6 C14 3 30 9 42 6" stroke="#8a1c1c" stroke-width="2" fill="none" stroke-dasharray="7 4"/></svg>戀情</li>
+  <li><svg width="44" height="12"><path d="M2 6 C14 3 30 9 42 6" stroke="#6b5a45" stroke-width="1.5" fill="none" stroke-dasharray="9 3 2 3"/></svg>其他／恩怨</li>
+  <li><span style="opacity:.5">名字 †</span>&nbsp;已死亡</li>
+  <li class="tip">點人物可看所有關係與經歷；點空白處取消。只顯示到目前進度為止播出的內容。</li>
+ </ul>
+</div>
+<main id="map">
+ <svg id="base" class="lines" aria-hidden="true"></svg>
+ <div id="houses"></div>
+ <svg id="hi" class="lines" aria-hidden="true"></svg>
+</main>
+<footer>依 HBO 影集《權力遊戲》第1季第1集至第8季第6集整理。防劇透：每項資訊只在其播出的那一集之後顯示。</footer>
+<aside id="sheet" role="dialog" aria-modal="false" aria-label="人物詳情"><div class="grab"></div><button class="close" id="sheetClose" aria-label="關閉">✕</button><div id="sheetBody"></div></aside>
+<div class="toast" id="toast"></div>
+<script>
+/*DATA_START*/
+var HOUSES=[
+ {id:'stark',zh:'史塔克',en:'Stark',sub:'臨冬城與北境',c1:'#5f6f7c',c2:'#e8e4da',sig:'冰原狼'},
+ {id:'lannister',zh:'蘭尼斯特',en:'Lannister',sub:'凱岩城',c1:'#9b1c1c',c2:'#d4a72c',sig:'雄獅'},
+ {id:'baratheon',zh:'拜拉席恩',en:'Baratheon',sub:'風息堡與龍石島',c1:'#c9a227',c2:'#1f1a14',sig:'寶冠雄鹿'},
+ {id:'targaryen',zh:'坦格利安',en:'Targaryen',sub:'龍石島與其追隨者',c1:'#7d0a0a',c2:'#1a1412',sig:'三頭龍'},
+ {id:'arryn',zh:'艾林',en:'Arryn',sub:'鷹巢城與艾林谷',c1:'#3d6fa8',c2:'#f0ece0',sig:'月與獵鷹'},
+ {id:'tully',zh:'徒利',en:'Tully',sub:'奔流城',c1:'#2f5d8a',c2:'#a63232',sig:'躍鱒'},
+ {id:'greyjoy',zh:'葛雷喬伊',en:'Greyjoy',sub:'鐵群島',c1:'#b8860b',c2:'#1e1e1e',sig:'金色海怪'},
+ {id:'martell',zh:'馬泰爾',en:'Martell',sub:'多恩',c1:'#d0671e',c2:'#a01f1f',sig:'紅日貫矛'},
+ {id:'tyrell',zh:'提利爾',en:'Tyrell',sub:'高庭',c1:'#4f7a3a',c2:'#d9b84a',sig:'金玫瑰'},
+ {id:'bolton',zh:'波頓',en:'Bolton',sub:'恐怖堡',c1:'#a84a5a',c2:'#2a1416',sig:'剝皮人'},
+ {id:'frey',zh:'佛雷',en:'Frey',sub:'孿河城',c1:'#55698a',c2:'#bfc6cc',sig:'雙塔'},
+ {id:'nw',zh:'守夜人',en:"Night's Watch",sub:'黑城堡與長城',c1:'#2b2622',c2:'#9a9086',sig:'長城'},
+ {id:'free',zh:'自由民',en:'Free Folk',sub:'長城之外',c1:'#7a5c3e',c2:'#d8c3a0',sig:'野人'},
+ {id:'court',zh:'宮廷／無家族',en:'Court & Unaligned',sub:'君臨、騎士、傭兵與旅人',c1:'#5b4a7a',c2:'#d9cfe6',sig:'鐵王座'},
+ {id:'other',zh:'其他勢力',en:'Other Powers',sub:'信仰、無面者與異鬼',c1:'#35606a',c2:'#cfe3e6',sig:'未知'}
+];
+/* C(id, house(s), 中文名, English, introduced[s,e], roles[[s,e,text]...], death[s,e]|null, revived[s,e]|null) */
+var RAW_CHARS=[
+ // ---- Stark ----
+ ['ned','stark','艾德·史塔克','Eddard "Ned" Stark',[1,1],[[1,1,'臨冬城公爵、北境守護'],[1,2,'接下勞勃的「國王之手」一職'],[1,7,'遭小指頭出賣，以叛國罪下獄'],[1,9,'在貝勒大聖堂前被喬佛里下令斬首']],[1,9]],
+ ['catelyn','stark','凱特琳·史塔克','Catelyn Stark',[1,1],[[1,1,'艾德之妻、臨冬城夫人'],[1,4,'在旅店逮捕提利昂'],[1,9,'替羅柏與佛雷家談成過河條件'],[2,8,'私自釋放詹姆，換取女兒平安'],[3,9,'死於紅色婚禮']],[3,9]],
+ ['robb','stark','羅柏·史塔克','Robb Stark',[1,1],[[1,1,'艾德的長子、臨冬城繼承人'],[1,8,'召集北境封臣，率軍南下'],[1,10,'被封臣擁立為「北境之王」'],[2,8,'違背婚約，娶了泰莉莎'],[3,9,'在紅色婚禮遭背叛殺害']],[3,9]],
+ ['sansa','stark','珊莎·史塔克','Sansa Stark',[1,1],[[1,1,'艾德的長女'],[1,2,'與王太子喬佛里訂婚'],[1,9,'父親死後被留在君臨當人質'],[3,8,'被迫嫁給提利昂'],[4,3,'紫色婚禮後由小指頭帶離君臨'],[5,6,'被安排嫁給拉姆斯·波頓'],[5,10,'與席恩一起逃出臨冬城'],[6,9,'與瓊恩奪回臨冬城'],[7,1,'臨冬城的女主人'],[8,6,'北境女王']]],
+ ['arya','stark','艾莉亞·史塔克','Arya Stark',[1,1],[[1,1,'艾德的次女，愛劍不愛針'],[1,3,'跟著西利歐學水舞劍術'],[1,10,'女扮男裝，跟著守夜人北上逃亡'],[3,8,'被獵狗擄走同行'],[5,2,'在布拉佛斯的黑白之院學藝'],[6,10,'手刃瓦德·佛雷'],[7,4,'回到臨冬城'],[8,3,'在臨冬城刺殺夜王'],[8,6,'揚帆向維斯特洛以西探險']]],
+ ['bran','stark','布蘭·史塔克','Bran Stark',[1,1],[[1,1,'艾德的次子，愛攀爬'],[1,2,'墜塔昏迷後醒來，雙腿癱瘓'],[2,10,'臨冬城陷落後逃往北方'],[4,10,'在長城外找到三眼烏鴉'],[7,3,'自稱為新的三眼烏鴉'],[8,6,'被推舉為「斷腿布蘭」國王']]],
+ ['rickon','stark','瑞肯·史塔克','Rickon Stark',[1,1],[[1,1,'艾德的幼子'],[2,10,'臨冬城陷落後與歐莎逃亡'],[6,3,'被安柏家交給拉姆斯'],[6,9,'私生子之戰前遭拉姆斯射殺']],[6,9]],
+ ['jon',[[1,1,'stark'],[1,3,'nw'],[6,10,'stark'],[8,6,'nw']],'瓊恩·雪諾','Jon Snow',[1,1],[[1,1,'艾德的私生子'],[1,3,'艾德的私生子，前往長城加入守夜人'],[1,7,'艾德的私生子，立誓成為守夜人'],[3,1,'守夜人，假意投靠自由民'],[3,9,'逃離自由民，回到黑城堡'],[5,3,'被推選為守夜人總司令'],[5,10,'遭弟兄叛變刺殺'],[6,2,'被梅莉珊卓復活'],[6,10,'被北境擁立為「北境之王」；生母為萊安娜·史塔克，由艾德扶養'],[7,7,'真實身分：雷加與萊安娜婚生之子「伊耿·坦格利安」'],[8,6,'刺殺丹妮莉絲後被放逐至守夜人']],[5,10],[6,2]],
+ ['lyanna','stark','萊安娜·史塔克','Lyanna Stark',[1,1],[[1,1,'艾德之妹、勞勃的未婚妻，早已過世'],[6,10,'臨終前把剛出生的兒子託付給艾德'],[7,7,'曾與雷加秘密成婚']],[1,1]],
+ ['luwin','stark','魯溫學士','Maester Luwin',[1,1],[[1,1,'臨冬城的學士'],[2,10,'臨冬城陷落時重傷，請歐莎給他解脫']],[2,10]],
+ ['rodrik','stark','羅德利克·凱索爵士','Ser Rodrik Cassel',[1,1],[[1,1,'臨冬城的武術教頭'],[2,6,'被席恩處決']],[2,6]],
+ ['hodor','stark','阿多','Hodor',[1,3],[[1,3,'臨冬城的馬僮，只會說「阿多」'],[1,4,'背著布蘭四處走'],[6,5,'為布蘭「擋住門」而死']],[6,5]],
+ ['osha','stark','歐莎','Osha',[1,5],[[1,5,'被俘的自由民女子，留在臨冬城'],[2,10,'帶著瑞肯逃亡'],[6,4,'刺殺拉姆斯未果被殺']],[6,4]],
+ ['talisa','stark','泰莉莎','Talisa',[2,4],[[2,4,'在戰場救治傷兵的醫者'],[2,8,'不顧婚約，與羅柏成婚'],[3,9,'懷著身孕死於紅色婚禮']],[3,9]],
+ ['jojen','stark','玖健·黎德','Jojen Reed',[3,2],[[3,2,'能見綠色預知夢的少年'],[4,10,'在三眼烏鴉洞穴前戰死']],[4,10]],
+ ['meera','stark','梅拉·黎德','Meera Reed',[3,2],[[3,2,'玖健的姊姊，保護布蘭北上'],[7,4,'把布蘭送回臨冬城後返鄉']]],
+ ['lyannam','stark','萊安娜·莫爾蒙','Lyanna Mormont',[6,7],[[6,7,'熊島的少女領主'],[8,3,'在臨冬城之戰擊殺巨人後戰死']],[8,3]],
+ // ---- Lannister ----
+ ['tywin','lannister','泰溫·蘭尼斯特','Tywin Lannister',[1,7],[[1,7,'凱岩城公爵、蘭尼斯特家主'],[2,10,'擔任國王之手'],[4,10,'被提利昂在廁所射殺']],[4,10]],
+ ['cersei','lannister','瑟曦·蘭尼斯特','Cersei Lannister',[1,1],[[1,1,'王后、勞勃之妻'],[1,7,'勞勃死後的太后'],[5,7,'被麻雀教團逮捕'],[5,10,'被迫赤身遊街贖罪'],[6,10,'炸毀貝勒大聖堂，登上鐵王座'],[8,5,'在紅堡崩塌中身亡']],[8,5]],
+ ['jaime','lannister','詹姆·蘭尼斯特','Jaime Lannister',[1,1],[[1,1,'御林鐵衛，人稱「弒君者」，瑟曦的雙胞胎弟弟'],[1,9,'在囈語森林被羅柏俘虜'],[3,3,'被砍斷持劍的右手'],[3,10,'回到君臨'],[7,7,'離開瑟曦，獨自北上'],[8,5,'回到瑟曦身邊，一同葬身紅堡']],[8,5]],
+ ['tyrion','lannister','提利昂·蘭尼斯特','Tyrion Lannister',[1,1],[[1,1,'泰溫的么子，人稱「小惡魔」'],[1,4,'被凱特琳逮捕'],[2,1,'代理國王之手'],[4,2,'被誣指毒殺喬佛里'],[4,10,'殺死泰溫後逃離君臨'],[6,10,'丹妮莉絲的女王之手'],[8,6,'布蘭國王的首相']]],
+ ['joffrey','lannister','喬佛里·拜拉席恩','Joffrey Baratheon',[1,1],[[1,1,'王太子，勞勃與瑟曦的長子'],[1,7,'登上鐵王座；艾德查出他其實是詹姆與瑟曦所生'],[4,2,'在自己的婚宴上中毒身亡']],[4,2]],
+ ['myrcella','lannister','彌賽菈·拜拉席恩','Myrcella Baratheon',[1,1],[[1,1,'勞勃與瑟曦的女兒'],[1,7,'公主；艾德查出她其實是詹姆所生'],[2,3,'被許配到多恩'],[5,10,'在離開多恩的船上毒發身亡']],[5,10]],
+ ['tommen','lannister','托曼·拜拉席恩','Tommen Baratheon',[1,1],[[1,1,'勞勃與瑟曦的幼子'],[1,7,'王子；艾德查出他其實是詹姆所生'],[4,3,'喬佛里死後繼位'],[5,3,'迎娶瑪格麗'],[6,10,'大聖堂爆炸後跳樓身亡']],[6,10]],
+ // ---- Baratheon ----
+ ['robert','baratheon','勞勃·拜拉席恩','Robert Baratheon',[1,1],[[1,1,'七國之王，篡奪鐵王座的英雄'],[1,7,'狩獵時被野豬重傷不治']],[1,7]],
+ ['renly','baratheon','藍禮·拜拉席恩','Renly Baratheon',[1,3],[[1,3,'勞勃的幼弟，御前會議律政大臣'],[2,1,'離開君臨，自立為王'],[2,5,'被詭異的影子刺殺']],[2,5]],
+ ['stannis','baratheon','史坦尼斯·拜拉席恩','Stannis Baratheon',[2,1],[[2,1,'勞勃的大弟，自稱鐵王座合法繼承人'],[2,9,'黑水河之役戰敗'],[5,9,'將女兒希琳獻祭給光之王'],[5,10,'兵敗後遭布蕾妮處決']],[5,10]],
+ ['selyse','baratheon','賽麗絲·拜拉席恩','Selyse Baratheon',[3,5],[[3,5,'史坦尼斯之妻，狂熱信奉光之王'],[5,10,'女兒死後上吊自盡']],[5,10]],
+ ['shireen','baratheon','希琳·拜拉席恩','Shireen Baratheon',[3,5],[[3,5,'史坦尼斯的獨生女，臉上有灰鱗病疤'],[5,9,'被當作祭品燒死']],[5,9]],
+ ['davos','baratheon','戴佛斯·席渥斯','Davos Seaworth',[2,1],[[2,1,'「洋蔥騎士」，史坦尼斯的親信'],[6,3,'留在黑城堡輔佐瓊恩'],[8,6,'布蘭國王的船政大臣']]],
+ ['melisandre','baratheon','梅莉珊卓','Melisandre',[2,1],[[2,1,'光之王的紅袍女祭司，史坦尼斯的顧問'],[6,2,'讓瓊恩死而復生'],[6,10,'被瓊恩逐出北境'],[8,3,'臨冬城之戰後卸下項鍊，化為塵土']],[8,3]],
+ ['gendry','baratheon','詹德利','Gendry',[1,4],[[1,4,'君臨的鐵匠學徒'],[2,2,'勞勃的私生子，遭金袍子追捕'],[8,4,'被丹妮莉絲封為風息堡公爵']]],
+ // ---- Targaryen ----
+ ['dany','targaryen','丹妮莉絲·坦格利安','Daenerys Targaryen',[1,1],[[1,1,'流亡公主，被哥哥嫁給卓戈卡奧'],[1,10,'從火葬堆中孵出三條龍，「龍之母」'],[3,4,'解放阿斯塔波的無垢者'],[4,4,'攻下彌林並統治當地'],[7,1,'率軍登陸龍石島'],[8,5,'焚燒投降後的君臨'],[8,6,'被瓊恩刺殺身亡']],[8,6]],
+ ['viserys','targaryen','韋賽里斯·坦格利安','Viserys Targaryen',[1,1],[[1,1,'流亡王子，自認坦格利安王位繼承人'],[1,6,'被卓戈以熔金「加冕」而死']],[1,6]],
+ ['rhaegar','targaryen','雷加·坦格利安','Rhaegar Targaryen',[1,1],[[1,1,'已故王子；勞勃的說法：雷加擄走了萊安娜'],[7,7,'曾與萊安娜秘密成婚，是瓊恩的生父']],[1,1]],
+ ['aerys','targaryen','伊里斯二世','Aerys II "The Mad King"',[1,2],[[1,2,'「瘋王」，遭詹姆弒殺']],[1,2]],
+ ['drogo','targaryen','卓戈卡奧','Khal Drogo',[1,1],[[1,1,'多斯拉克卡奧，丹妮莉絲的丈夫'],[1,10,'傷重不起，被丹妮莉絲親手了結']],[1,10]],
+ ['jorah','targaryen','喬拉·莫爾蒙','Jorah Mormont',[1,1],[[1,1,'流亡騎士，誓忠丹妮莉絲'],[1,8,'暗中向瓦里斯回報丹妮莉絲的消息'],[4,8,'身分曝光，被丹妮莉絲放逐'],[5,5,'染上灰鱗病'],[7,4,'治癒後回到丹妮莉絲身邊'],[8,3,'在臨冬城之戰守護女王而死']],[8,3]],
+ ['missandei','targaryen','彌桑黛','Missandei',[3,4],[[3,4,'通曉多種語言的通譯，獲丹妮莉絲解放'],[8,4,'被瑟曦俘虜處決']],[8,4]],
+ ['greyworm','targaryen','灰蟲子','Grey Worm',[3,5],[[3,5,'無垢者指揮官'],[8,6,'帶無垢者前往納斯']]],
+ ['daario','targaryen','達里奧·納哈里斯','Daario Naharis',[3,8],[[3,8,'次子團傭兵隊長，轉投丹妮莉絲'],[6,10,'奉命留守彌林']]],
+ ['barristan','targaryen','巴利斯坦·賽爾彌','Barristan Selmy',[1,4],[[1,4,'御林鐵衛隊長'],[1,8,'被喬佛里革職'],[3,1,'投效丹妮莉絲'],[5,4,'在彌林巷戰中被鷹身女妖之子殺死']],[5,4]],
+ // ---- Arryn ----
+ ['jonarryn','arryn','瓊恩·艾林','Jon Arryn',[1,1],[[1,1,'前任國王之手，突然過世'],[4,5,'被萊莎受小指頭唆使毒殺']],[1,1]],
+ ['lysa','arryn','萊莎·艾林','Lysa Arryn',[1,5],[[1,5,'瓊恩·艾林的遺孀，艾林谷的攝政'],[4,5,'被小指頭推下月門']],[4,5]],
+ ['robin','arryn','羅賓·艾林','Robin Arryn',[1,5],[[1,5,'艾林谷的少主，體弱多病'],[4,6,'艾林谷公爵']]],
+ // ---- Tully ----
+ ['hoster','tully','霍斯特·徒利','Hoster Tully',[3,3],[[3,3,'奔流城公爵，舉行葬禮']],[3,3]],
+ ['edmure','tully','艾德慕·徒利','Edmure Tully',[3,3],[[3,3,'奔流城繼承人'],[3,9,'在紅色婚禮被俘'],[8,6,'河間地領主']]],
+ ['blackfish','tully','布林登·徒利','Brynden "Blackfish" Tully',[3,3],[[3,3,'人稱「黑魚」的老將'],[6,8,'奔流城失守時戰死']],[6,8]],
+ // ---- Greyjoy ----
+ ['theon','greyjoy','席恩·葛雷喬伊','Theon Greyjoy',[1,1],[[1,1,'艾德的養子，在臨冬城長大'],[2,2,'返回鐵群島'],[2,6,'背叛羅柏，奪下臨冬城'],[3,2,'被俘虜，遭神秘人折磨'],[4,2,'被拉姆斯改名為「臭佬」'],[5,10,'協助珊莎逃出臨冬城'],[6,7,'回到雅拉身邊'],[8,3,'為保護布蘭戰死']],[8,3]],
+ ['balon','greyjoy','巴隆·葛雷喬伊','Balon Greyjoy',[2,2],[[2,2,'鐵群島之王'],[6,2,'被攸倫推下吊橋']],[6,2]],
+ ['yara','greyjoy','雅拉·葛雷喬伊','Yara Greyjoy',[2,2],[[2,2,'巴隆之女，鐵民艦隊指揮'],[7,2,'被攸倫俘虜'],[8,4,'奪回鐵群島']]],
+ ['euron','greyjoy','攸倫·葛雷喬伊','Euron Greyjoy',[6,2],[[6,2,'巴隆之弟，弒兄後當上鐵群島之王'],[7,3,'與瑟曦結盟'],[8,5,'與詹姆決鬥後身亡']],[8,5]],
+ // ---- Martell ----
+ ['oberyn','martell','奧柏倫·馬泰爾','Oberyn Martell',[4,1],[[4,1,'「紅毒蛇」，多恩親王之弟'],[4,8,'替提利昂決鬥，被魔山殺死']],[4,8]],
+ ['ellaria','martell','艾拉莉亞·沙德','Ellaria Sand',[4,1],[[4,1,'奧柏倫的情人'],[6,1,'刺殺道朗，奪取多恩'],[7,3,'被瑟曦囚禁']]],
+ ['doran','martell','道朗·馬泰爾','Doran Martell',[5,2],[[5,2,'多恩親王'],[6,1,'被艾拉莉亞刺殺']],[6,1]],
+ ['trystane','martell','崔斯坦·馬泰爾','Trystane Martell',[5,6],[[5,6,'道朗之子，彌賽菈的未婚夫'],[6,1,'被沙蛇殺死']],[6,1]],
+ // ---- Tyrell ----
+ ['olenna','tyrell','奧蓮娜·提利爾','Olenna Tyrell',[3,2],[[3,2,'「荊棘女王」，提利爾家族的大家長'],[7,3,'服毒自盡，臨終坦承毒死喬佛里']],[7,3]],
+ ['margaery','tyrell','瑪格麗·提利爾','Margaery Tyrell',[2,3],[[2,3,'藍禮的王后'],[2,10,'與喬佛里訂婚'],[4,2,'嫁給喬佛里成為王后'],[5,3,'嫁給托曼成為王后'],[5,6,'被麻雀教團逮捕'],[6,10,'在大聖堂爆炸中身亡']],[6,10]],
+ ['loras','tyrell','洛拉斯·提利爾','Loras Tyrell',[1,4],[[1,4,'「百花騎士」，比武場上的新星'],[2,3,'藍禮的御林護衛'],[5,6,'被麻雀教團逮捕'],[6,10,'在大聖堂爆炸中身亡']],[6,10]],
+ // ---- Bolton ----
+ ['roose','bolton','盧斯·波頓','Roose Bolton',[2,4],[[2,4,'恐怖堡公爵，羅柏的封臣'],[3,9,'在紅色婚禮刺殺羅柏'],[4,6,'受封北境守護'],[6,2,'被拉姆斯刺殺']],[6,2]],
+ ['ramsay','bolton','拉姆斯·波頓','Ramsay Bolton',[3,10],[[3,10,'盧斯的私生子「拉姆斯·雪諾」，折磨席恩'],[4,6,'被正式承認為波頓家子嗣'],[5,6,'娶了珊莎'],[6,2,'弒父成為恐怖堡公爵'],[6,9,'私生子之戰落敗，被自己的獵犬吃掉']],[6,9]],
+ // ---- Frey ----
+ ['walder','frey','瓦德·佛雷','Walder Frey',[1,9],[[1,9,'孿河城主，掌握過河要道'],[3,9,'主辦紅色婚禮'],[6,10,'被艾莉亞割喉']],[6,10]],
+ // ---- Night's Watch ----
+ ['jeor','nw','傑奧·莫爾蒙','Jeor Mormont',[1,3],[[1,3,'守夜人總司令'],[3,4,'在卡斯特堡壘的叛變中被殺']],[3,4]],
+ ['sam','nw','山姆威爾·塔利','Samwell Tarly',[1,4],[[1,4,'新兵，瓊恩的摯友'],[3,8,'用龍晶殺死異鬼'],[6,1,'前往舊鎮學習成為學士'],[8,6,'布蘭國王的大學士']]],
+ ['aemon','nw','伊蒙學士','Maester Aemon',[1,5],[[1,5,'黑城堡的盲眼老學士'],[1,9,'自承出身坦格利安家族'],[5,7,'壽終正寢']],[5,7]],
+ ['thorne','nw','艾里沙·索恩','Alliser Thorne',[1,3],[[1,3,'黑城堡的嚴厲教頭'],[5,10,'帶頭刺殺瓊恩'],[6,3,'被瓊恩處以絞刑']],[6,3]],
+ ['benjen','nw','班揚·史塔克','Benjen Stark',[1,1],[[1,1,'艾德之弟，守夜人首席遊騎兵'],[1,7,'出巡長城外後下落不明'],[6,6,'以半死之身現身救了布蘭'],[7,6,'犧牲自己救下瓊恩']],[7,6]],
+ // ---- Free Folk ----
+ ['mance','free','曼斯·雷德','Mance Rayder',[3,1],[[3,1,'「塞外之王」，守夜人逃兵'],[5,1,'拒絕下跪，被處以火刑']],[5,1]],
+ ['tormund','free','托蒙德','Tormund Giantsbane',[3,1],[[3,1,'「巨人剋星」，自由民戰士'],[5,8,'與瓊恩並肩對抗異鬼'],[8,6,'帶自由民回到長城之外']]],
+ ['ygritte','free','耶哥蕊特','Ygritte',[2,6],[[2,6,'被瓊恩俘虜的自由民女戰士'],[4,9,'在黑城堡之役中箭身亡']],[4,9]],
+ ['craster','free','卡斯特','Craster',[2,2],[[2,2,'長城外娶了自己女兒的野人'],[3,4,'被叛變的守夜人殺死']],[3,4]],
+ ['gilly','free','吉莉','Gilly',[2,2],[[2,2,'卡斯特的女兒兼妻子'],[3,8,'抱著兒子跟山姆逃往長城'],[8,6,'與山姆一起生活']]],
+ // ---- Court / unaligned ----
+ ['varys','court','瓦里斯','Varys',[1,3],[[1,3,'御前會議的情報總管，人稱「八爪蜘蛛」'],[4,10,'協助提利昂逃離君臨'],[6,10,'投效丹妮莉絲'],[8,5,'密謀擁立瓊恩，被丹妮莉絲燒死']],[8,5]],
+ ['littlefinger','court','培提爾·貝里席','Petyr "Littlefinger" Baelish',[1,3],[[1,3,'人稱「小指頭」，御前會議財政大臣'],[1,7,'出賣艾德'],[4,5,'娶了萊莎，又把她推下月門'],[7,7,'罪行被揭穿，被艾莉亞處決']],[7,7]],
+ ['pycelle','court','派席爾','Grand Maester Pycelle',[1,3],[[1,3,'君臨的大學士'],[6,10,'被科本的「小小鳥」刺殺']],[6,10]],
+ ['hound','court','桑鐸·克里岡','Sandor "the Hound" Clegane',[1,1],[[1,1,'人稱「獵狗」，喬佛里的護衛'],[2,9,'黑水河之役臨陣離去'],[3,8,'擄走艾莉亞'],[4,10,'決鬥重傷，被艾莉亞丟下'],[6,7,'重新出現，在河間地生活'],[8,5,'與魔山同歸於盡']],[8,5]],
+ ['mountain','court','格雷果·克里岡','Gregor "the Mountain" Clegane',[1,4],[[1,4,'人稱「魔山」，獵狗的哥哥'],[1,8,'奉泰溫之命掠奪河間地'],[4,8,'決鬥中殺死奧柏倫，自己也中毒'],[5,10,'被科本改造後成為瑟曦的御林鐵衛'],[8,5,'與獵狗同歸於盡']],[8,5]],
+ ['bronn','court','波隆','Bronn',[1,4],[[1,4,'傭兵'],[1,6,'在鷹巢城替提利昂決鬥'],[2,1,'都城守備隊隊長'],[5,2,'陪詹姆潛入多恩'],[8,6,'高庭公爵、財政大臣']]],
+ ['shae','court','雪伊','Shae',[1,8],[[1,8,'提利昂的情人'],[4,6,'在審判中作證指控提利昂'],[4,10,'被提利昂勒死']],[4,10]],
+ ['brienne','court','布蕾妮','Brienne of Tarth',[2,3],[[2,3,'塔斯島的女騎士，加入藍禮的護衛'],[2,5,'宣誓效忠凱特琳'],[4,4,'受詹姆之託尋找珊莎'],[6,2,'宣誓效忠珊莎'],[8,2,'被詹姆冊封為騎士'],[8,6,'御林鐵衛隊長']]],
+ ['podrick','court','波德瑞克·派恩','Podrick Payne',[2,3],[[2,3,'提利昂的侍從'],[4,4,'跟隨布蕾妮出發'],[8,6,'御林鐵衛']]],
+ ['syrio','court','西利歐·佛瑞爾','Syrio Forel',[1,3],[[1,3,'布拉佛斯的水舞劍士，艾莉亞的劍術老師'],[1,8,'為掩護艾莉亞斷後，下落不明']]],
+ ['qyburn','court','科本','Qyburn',[3,5],[[3,5,'被除名的學士，在赫倫堡行醫'],[4,10,'替瑟曦效力，救治魔山'],[6,10,'瑟曦的女王之手'],[8,5,'被魔山摔死']],[8,5]],
+ ['beric','court','貝里·唐德利恩','Beric Dondarrion',[3,5],[[3,5,'無旗兄弟會首領，多次死而復生'],[8,3,'為保護艾莉亞戰死']],[8,3]],
+ ['thoros','court','索羅斯','Thoros of Myr',[3,5],[[3,5,'紅袍僧，無旗兄弟會成員'],[7,6,'在長城外遭冰屍攻擊後身亡']],[7,6]],
+ // ---- Other powers ----
+ ['jaqen','other','賈昆·赫加爾','Jaqen H\'ghar',[2,2],[[2,2,'被押送北上的神秘囚犯'],[2,5,'答應替艾莉亞殺三個人'],[5,2,'布拉佛斯無面者，艾莉亞的導師']]],
+ ['sparrow','other','大麻雀','The High Sparrow',[5,3],[[5,3,'麻雀教團領袖'],[5,4,'被任命為總主教'],[6,10,'在大聖堂爆炸中身亡']],[6,10]],
+ ['raven','other','三眼烏鴉','The Three-Eyed Raven',[4,10],[[4,10,'住在樹根洞穴中的先知'],[6,5,'在洞穴中被夜王殺死']],[6,5]],
+ ['nightking','other','夜王','The Night King',[4,4],[[4,4,'異鬼的首領'],[7,6,'殺死並復活了一條龍'],[8,3,'在臨冬城被艾莉亞刺殺']],[8,3]]
+];
+/* R(a, b, type, from[s,e], label, until[s,e]?)  type: blood 血緣 / marriage 婚姻婚約 / sworn 誓忠、養子、師徒 / love 戀情 / other 其他 */
+var RAW_RELS=[
+ // Stark family
+ ['ned','catelyn','marriage',[1,1],'夫妻'],
+ ['ned','robb','blood',[1,1],'父子'],['ned','sansa','blood',[1,1],'父女'],['ned','arya','blood',[1,1],'父女'],['ned','bran','blood',[1,1],'父子'],['ned','rickon','blood',[1,1],'父子'],
+ ['catelyn','robb','blood',[1,1],'母子'],['catelyn','sansa','blood',[1,1],'母女'],['catelyn','arya','blood',[1,1],'母女'],['catelyn','bran','blood',[1,1],'母子'],['catelyn','rickon','blood',[1,1],'母子'],
+ ['ned','jon','blood',[1,1],'父子（私生子）',[6,10]],
+ ['ned','jon','other',[6,10],'舅甥；艾德假稱瓊恩是自己的私生子'],
+ ['lyanna','jon','blood',[6,10],'母子'],
+ ['rhaegar','jon','blood',[7,7],'父子（婚生）'],
+ ['jon','robb','blood',[1,1],'同父異母兄弟',[6,10]],['jon','arya','blood',[1,1],'同父異母兄妹，感情最好',[6,10]],
+ ['jon','robb','blood',[6,10],'表兄弟（一起長大）'],['jon','arya','blood',[6,10],'表兄妹（感情最好）'],
+ ['jon','sansa','blood',[6,10],'表兄妹（一起長大）'],
+ ['ned','lyanna','blood',[1,1],'兄妹'],['ned','benjen','blood',[1,1],'兄弟'],
+ ['robert','lyanna','marriage',[1,1],'婚約（她早已過世）'],
+ ['rhaegar','lyanna','other',[1,1],'勞勃的說法：雷加擄走萊安娜',[7,7]],
+ ['rhaegar','lyanna','marriage',[7,7],'秘密成婚'],
+ ['luwin','ned','sworn',[1,1],'臨冬城學士'],['rodrik','ned','sworn',[1,1],'臨冬城武術教頭'],
+ ['hodor','bran','sworn',[1,4],'背著布蘭的守護者'],
+ ['osha','bran','sworn',[1,5],'臨冬城中的僕人與保護者'],['osha','rickon','sworn',[2,10],'保護瑞肯逃亡'],
+ ['talisa','robb','marriage',[2,8],'夫妻'],['talisa','robb','love',[2,4],'相戀',[2,8]],
+ ['jojen','meera','blood',[3,2],'姊弟'],['meera','bran','sworn',[3,2],'護送布蘭北上'],['jojen','bran','other',[3,2],'引導布蘭的綠色先知'],
+ ['lyannam','jon','sworn',[6,7],'支持瓊恩為北境之王'],
+ ['theon','ned','sworn',[1,1],'臨冬城養子',[2,6]],
+ // Lannister family
+ ['tywin','cersei','blood',[1,7],'父女'],['tywin','jaime','blood',[1,7],'父子'],['tywin','tyrion','blood',[1,7],'父子（關係惡劣）'],
+ ['cersei','jaime','blood',[1,1],'雙胞胎姊弟'],['cersei','tyrion','blood',[1,1],'姊弟'],['jaime','tyrion','blood',[1,1],'兄弟'],
+ ['cersei','jaime','love',[1,1],'秘密戀情（被布蘭撞見）'],
+ ['robert','cersei','marriage',[1,1],'夫妻'],
+ ['cersei','joffrey','blood',[1,1],'母子'],['cersei','myrcella','blood',[1,1],'母女'],['cersei','tommen','blood',[1,1],'母子'],
+ ['robert','joffrey','blood',[1,1],'父子',[1,7]],['robert','myrcella','blood',[1,1],'父女',[1,7]],['robert','tommen','blood',[1,1],'父子',[1,7]],
+ ['robert','joffrey','other',[1,7],'名義上的父子'],['robert','myrcella','other',[1,7],'名義上的父女'],['robert','tommen','other',[1,7],'名義上的父子'],
+ ['jaime','joffrey','blood',[1,7],'生父（秘密）'],['jaime','myrcella','blood',[1,7],'生父（秘密）'],['jaime','tommen','blood',[1,7],'生父（秘密）'],
+ ['joffrey','tommen','blood',[1,1],'兄弟'],['joffrey','myrcella','blood',[1,1],'兄妹'],
+ ['joffrey','sansa','marriage',[1,2],'婚約',[2,10]],
+ ['tyrion','sansa','marriage',[3,8],'政治婚姻',[5,6]],
+ ['tyrion','shae','love',[1,8],'戀人',[4,6]],
+ ['tyrion','bronn','sworn',[1,6],'雇主與傭兵',[4,7]],['tyrion','podrick','sworn',[2,3],'主人與侍從',[4,4]],
+ ['jaime','brienne','other',[2,10],'押送途中結下情誼',[8,4]],['jaime','brienne','love',[8,4],'戀人'],
+ ['jaime','bronn','sworn',[5,2],'同行與雇傭'],
+ ['jaime','aerys','other',[1,2],'御林鐵衛弒殺國王'],
+ ['tyrion','varys','other',[2,3],'政治盟友'],
+ // Baratheon
+ ['robert','renly','blood',[1,3],'兄弟'],['robert','stannis','blood',[2,1],'兄弟'],['renly','stannis','blood',[2,1],'兄弟'],
+ ['robert','ned','sworn',[1,2],'國王與國王之手，多年摯友'],
+ ['robert','gendry','blood',[2,2],'父子（私生子）'],
+ ['stannis','selyse','marriage',[3,5],'夫妻'],['stannis','shireen','blood',[3,5],'父女'],['selyse','shireen','blood',[3,5],'母女'],
+ ['davos','stannis','sworn',[2,1],'忠臣',[5,10]],['davos','shireen','other',[3,5],'教她識字的忘年之交'],['davos','jon','sworn',[6,3],'顧問'],
+ ['melisandre','stannis','sworn',[2,1],'紅袍女祭司與國王',[5,10]],['melisandre','jon','other',[6,2],'讓他死而復生'],
+ ['renly','loras','love',[2,3],'秘密戀人'],['renly','margaery','marriage',[2,3],'夫妻'],
+ ['brienne','renly','sworn',[2,3],'彩虹護衛',[2,5]],
+ ['gendry','arya','other',[2,1],'逃亡同伴'],
+ ['barristan','robert','sworn',[1,4],'御林鐵衛隊長',[1,8]],
+ // Targaryen
+ ['viserys','dany','blood',[1,1],'兄妹'],['aerys','viserys','blood',[1,2],'父子'],['aerys','dany','blood',[1,2],'父女'],['aerys','rhaegar','blood',[1,2],'父子'],
+ ['rhaegar','viserys','blood',[1,2],'兄弟'],['rhaegar','dany','blood',[1,2],'兄妹'],
+ ['dany','drogo','marriage',[1,1],'夫妻'],
+ ['dany','jon','blood',[7,7],'姑姪'],['dany','jon','love',[7,7],'戀人'],['jon','dany','sworn',[7,7],'向女王稱臣'],
+ ['jorah','dany','sworn',[1,1],'誓忠騎士',[4,8]],['jorah','dany','sworn',[7,4],'誓忠騎士'],
+ ['jorah','varys','other',[1,8],'暗中通報消息'],
+ ['jorah','jeor','blood',[1,8],'父子'],
+ ['missandei','dany','sworn',[3,4],'通譯與顧問'],['greyworm','dany','sworn',[3,5],'無垢者指揮官'],['missandei','greyworm','love',[7,2],'戀人'],
+ ['daario','dany','sworn',[3,8],'傭兵隊長'],['daario','dany','love',[4,7],'情人',[6,10]],
+ ['barristan','dany','sworn',[3,1],'女王的護衛'],
+ ['tyrion','dany','sworn',[5,8],'顧問',[6,10]],['tyrion','dany','sworn',[6,10],'女王之手',[8,5]],
+ ['varys','dany','sworn',[6,10],'情報顧問',[8,5]],
+ ['aemon','dany','blood',[1,9],'同族長輩（曾伯祖）'],
+ // Arryn / Tully
+ ['jonarryn','lysa','marriage',[1,5],'夫妻'],['jonarryn','robin','blood',[1,5],'父子'],['lysa','robin','blood',[1,5],'母子'],
+ ['catelyn','lysa','blood',[1,5],'姊妹'],
+ ['littlefinger','lysa','marriage',[4,5],'夫妻'],['littlefinger','lysa','other',[4,5],'唆使萊莎毒殺瓊恩·艾林'],
+ ['jonarryn','robert','sworn',[1,2],'國王之手，勞勃的養父'],['jonarryn','ned','sworn',[1,2],'艾德的養父'],
+ ['hoster','catelyn','blood',[3,3],'父女'],['hoster','lysa','blood',[3,3],'父女'],['hoster','edmure','blood',[3,3],'父子'],
+ ['edmure','catelyn','blood',[3,3],'姊弟'],['blackfish','hoster','blood',[3,3],'兄弟'],['blackfish','catelyn','blood',[3,3],'叔姪'],
+ // Greyjoy
+ ['balon','theon','blood',[2,2],'父子'],['balon','yara','blood',[2,2],'父女'],['theon','yara','blood',[2,2],'姊弟'],
+ ['euron','balon','blood',[6,2],'兄弟'],['euron','yara','blood',[6,2],'叔姪'],['euron','theon','blood',[6,2],'叔姪'],
+ ['euron','cersei','other',[7,3],'結盟'],
+ ['theon','ramsay','other',[3,10],'被囚禁折磨',[5,10]],['theon','sansa','other',[5,10],'協助逃亡'],
+ // Martell
+ ['oberyn','ellaria','love',[4,1],'戀人'],['doran','oberyn','blood',[5,2],'兄弟'],['doran','trystane','blood',[5,6],'父子'],
+ ['trystane','myrcella','marriage',[5,6],'婚約'],
+ ['oberyn','mountain','other',[4,1],'追討姊姊伊莉亞的血債'],
+ ['oberyn','tyrion','other',[4,7],'審判中的決鬥代理人'],
+ // Tyrell
+ ['olenna','margaery','blood',[3,2],'祖孫'],['olenna','loras','blood',[3,2],'祖孫'],['margaery','loras','blood',[2,3],'兄妹'],
+ ['joffrey','margaery','marriage',[2,10],'婚約',[4,2]],['joffrey','margaery','marriage',[4,2],'夫妻'],
+ ['tommen','margaery','marriage',[5,3],'夫妻'],
+ ['loras','cersei','marriage',[3,6],'婚約',[5,6]],
+ // Bolton / Frey
+ ['roose','ramsay','blood',[3,10],'父子（私生子）'],
+ ['roose','robb','sworn',[2,4],'封臣',[3,9]],
+ ['ramsay','sansa','marriage',[5,6],'夫妻（被迫）'],
+ ['walder','robb','other',[1,9],'過河條件：羅柏須娶佛雷之女',[2,8]],
+ ['walder','robb','other',[2,8],'婚約被毀，懷恨在心'],
+ ['walder','catelyn','other',[1,9],'談判對象'],
+ // Night's Watch / Free Folk
+ ['jeor','jon','sworn',[1,6],'總司令與侍從',[3,4]],
+ ['sam','jon','other',[1,4],'誓言兄弟、摯友'],
+ ['aemon','jon','other',[1,5],'長輩與導師'],['aemon','sam','sworn',[3,10],'學士與助手',[5,7]],
+ ['thorne','jon','other',[1,3],'嚴厲教頭',[5,10]],['thorne','jon','other',[5,10],'刺殺瓊恩的叛徒'],
+ ['benjen','jon','blood',[1,1],'叔姪',[6,10]],['benjen','jon','blood',[6,10],'舅甥'],
+ ['jon','ygritte','love',[3,5],'戀人'],['jon','mance','other',[3,1],'假意投靠',[3,9]],
+ ['jon','tormund','other',[5,8],'盟友'],
+ ['craster','gilly','blood',[2,2],'父女（也是她的丈夫）'],
+ ['sam','gilly','other',[3,8],'保護她與嬰孩',[5,7]],['sam','gilly','love',[5,7],'伴侶'],
+ // Court
+ ['littlefinger','catelyn','other',[1,3],'在奔流城一起長大'],['littlefinger','ned','other',[1,7],'出賣艾德'],
+ ['littlefinger','sansa','other',[4,3],'帶走並操控珊莎',[7,7]],
+ ['hound','joffrey','sworn',[1,1],'貼身護衛',[2,9]],['hound','mountain','blood',[1,4],'兄弟（宿怨）'],
+ ['hound','arya','other',[3,8],'擄人與被擄，後來同行',[4,10]],
+ ['mountain','tywin','sworn',[1,8],'封臣、打手'],['mountain','cersei','sworn',[5,10],'御林鐵衛'],
+ ['qyburn','cersei','sworn',[4,10],'效忠瑟曦'],
+ ['varys','robert','sworn',[1,3],'情報總管'],
+ ['syrio','arya','sworn',[1,3],'劍術老師'],
+ ['brienne','catelyn','sworn',[2,5],'誓忠',[3,9]],['brienne','sansa','sworn',[6,2],'誓忠'],
+ ['podrick','brienne','sworn',[4,4],'侍從'],
+ ['shae','sansa','sworn',[2,5],'侍女',[4,6]],
+ ['beric','thoros','other',[3,5],'無旗兄弟會'],['thoros','beric','other',[3,5],'讓貝里死而復生'],
+ ['gendry','beric','other',[3,5],'兄弟會同伴',[3,7]],
+ // Other powers
+ ['jaqen','arya','other',[2,5],'承諾替她殺三個人',[5,2]],['jaqen','arya','sworn',[5,2],'無面者導師'],
+ ['sparrow','cersei','other',[5,7],'逮捕並審判她'],['sparrow','margaery','other',[5,6],'逮捕她'],
+ ['raven','bran','sworn',[4,10],'導師與傳承者'],
+ ['nightking','bran','other',[6,5],'在幻象中標記布蘭'],
+ ['arya','nightking','other',[8,3],'刺殺夜王']
+];
+/*DATA_END*/
+</script>
+<script>
+(function(){
+'use strict';
+var EPS={1:10,2:10,3:10,4:10,5:10,6:10,7:7,8:6};
+var TYPE_ZH={blood:'血緣',marriage:'婚姻／婚約',sworn:'誓忠／師徒',love:'戀情',other:'其他'};
+var KEY='gotmap.progress.v1';
+function ix(a){return a[0]*100+a[1];}
+function epTxt(a){return '第'+a[0]+'季第'+a[1]+'集';}
+// ---- normalize data into explicit structure ----
+var HMAP={};HOUSES.forEach(function(h,i){h.order=i;HMAP[h.id]=h;});
+var CHARS=RAW_CHARS.map(function(r){
+ var hs=typeof r[1]==='string'?[{from:r[4],house:r[1]}]:r[1].map(function(x){return {from:[x[0],x[1]],house:x[2]};});
+ return {id:r[0],houses:hs,zh:r[2],en:r[3],introduced:r[4],roles:r[5].map(function(x){return {from:[x[0],x[1]],text:x[2]};}),death:r[6]||null,revived:r[7]||null};
+});
+var CMAP={};CHARS.forEach(function(c,i){c.order=i;CMAP[c.id]=c;});
+var RELS=RAW_RELS.map(function(r,i){return {i:i,a:r[0],b:r[1],type:r[2],from:r[3],label:r[4],until:r[5]||null};});
+// ---- pure filter (also used by tests) ----
+function stateAt(cur){
+ var c=ix(cur),vis={},list=[];
+ CHARS.forEach(function(ch){
+  if(ix(ch.introduced)>c)return;
+  var role=null,hist=[];ch.roles.forEach(function(r){if(ix(r.from)<=c){role=r;hist.push(r);}});
+  var house=ch.houses[0].house;ch.houses.forEach(function(h){if(ix(h.from)<=c)house=h.house;});
+  var dead=!!(ch.death&&ix(ch.death)<=c&&!(ch.revived&&ix(ch.revived)<=c));
+  var o={id:ch.id,c:ch,house:house,role:role?role.text:'',hist:hist,dead:dead};vis[ch.id]=o;list.push(o);
+ });
+ var rels=RELS.filter(function(r){return vis[r.a]&&vis[r.b]&&ix(r.from)<=c&&!(r.until&&ix(r.until)<=c);});
+ var houses=HOUSES.filter(function(h){return list.some(function(o){return o.house===h.id;});});
+ return {cur:cur,vis:vis,list:list,rels:rels,houses:houses};
+}
+window.GOT={HOUSES:HOUSES,CHARS:CHARS,RELS:RELS,EPS:EPS,stateAt:stateAt,ix:ix};
+// ---- DOM ----
+var $=function(id){return document.getElementById(id);};
+var selS=$('selS'),selE=$('selE'),houseBar=$('housebar'),housesEl=$('houses'),mapEl=$('map'),base=$('base'),hi=$('hi'),sheet=$('sheet'),sheetBody=$('sheetBody');
+var cur=[1,3],S=null,selected=null,focusTimer=null;
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&EPS[sv[0]]&&sv[1]>=1&&sv[1]<=EPS[sv[0]])cur=[sv[0],sv[1]];}catch(e){}
+for(var s=1;s<=8;s++){var o=document.createElement('option');o.value=s;o.textContent='第'+s+'季';selS.appendChild(o);}
+function fillEps(){selE.innerHTML='';for(var e=1;e<=EPS[cur[0]];e++){var o=document.createElement('option');o.value=e;o.textContent='第'+e+'集';selE.appendChild(o);}selE.value=cur[1];}
+selS.value=cur[0];fillEps();
+selS.addEventListener('change',function(){cur=[+selS.value,Math.min(cur[1],EPS[+selS.value])];fillEps();apply();});
+selE.addEventListener('change',function(){cur=[cur[0],+selE.value];apply();});
+function esc(t){return String(t).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+function glyph(zh){return zh.charAt(0);}
+function avHTML(o,cls){var h=HMAP[o.house];return '<span class="av'+(cls||'')+'" style="background:'+h.c1+';color:'+h.c2+';border-color:'+h.c2+'">'+esc(glyph(o.c.zh))+'</span>';}
+function apply(){
+ try{localStorage.setItem(KEY,JSON.stringify(cur));}catch(e){}
+ $('progress').textContent='目前進度：'+epTxt(cur);
+ S=stateAt(cur);
+ // house bar
+ houseBar.innerHTML=S.houses.map(function(h){return '<button class="hbtn" data-h="'+h.id+'"><i style="background:'+h.c1+';border-color:'+h.c2+'"></i>'+esc(h.zh)+'</button>';}).join('');
+ // sections
+ var html='';
+ S.houses.forEach(function(h){
+  var members=S.list.filter(function(o){return o.house===h.id;});
+  html+='<section class="house" id="house-'+h.id+'" data-h="'+h.id+'"><div class="hhead"><span class="sigil" style="background:'+h.c1+';color:'+h.c2+';border-color:'+h.c2+'">'+esc(h.zh.charAt(0))+'</span><div><h2>'+esc(h.zh)+'<small>'+esc(h.en)+'</small></h2><div class="hsub">'+esc(h.sub)+'・家徽：'+esc(h.sig)+'</div></div></div><div class="grid">';
+  members.forEach(function(o){
+   html+='<button class="node'+(o.dead?' dead':'')+'" id="n-'+o.id+'" data-id="'+o.id+'"><span class="top">'+avHTML(o)+'<span><span class="nm">'+esc(o.c.zh)+'</span><span class="en">'+esc(o.c.en)+'</span></span></span><span class="role">'+esc(o.role)+'</span></button>';
+  });
+  html+='</div></section>';
+ });
+ housesEl.innerHTML=html;
+ if(selected&&!S.vis[selected])closeSheet();
+ if(selected)markSel();
+ schedule();
+ if(selected)renderSheet();
+}
+// ---- geometry ----
+var pending=false;
+function schedule(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;draw();});}
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){return function(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};}
+var P={};
+function measure(){
+ P={};var mr=mapEl.getBoundingClientRect();
+ S.list.forEach(function(o){var n=document.getElementById('n-'+o.id);if(!n)return;var a=n.querySelector('.av').getBoundingClientRect();P[o.id]={x:a.left-mr.left+a.width/2,y:a.top-mr.top+a.height/2,r:a.width/2};});
+ return mr;
+}
+function inkPath(r,A,B,W){
+ var dx=B.x-A.x,dy=B.y-A.y,dist=Math.sqrt(dx*dx+dy*dy)||1,R=rng(hash(r.a+r.b+r.type));
+ var c1,c2;
+ if(Math.abs(dy)<30){var lift=-(16+Math.min(30,dist*0.12));c1={x:A.x+dx*0.3,y:A.y+lift};c2={x:A.x+dx*0.7,y:B.y+lift};}
+ else{var mx=(A.x+B.x)/2,side=(mx<W/2?-1:1);if(Math.abs(dx)>W*0.35)side=(R()<.5?-1:1);
+  var bend=side*Math.min(W*0.42,22+Math.abs(dy)*0.12);c1={x:A.x+bend,y:A.y+dy*0.3};c2={x:B.x+bend,y:B.y-dy*0.3};}
+ // sample + jitter
+ var n=Math.max(6,Math.min(18,Math.round(dist/40))),pts=[];
+ for(var i=0;i<=n;i++){var t=i/n,u=1-t;
+  var x=u*u*u*A.x+3*u*u*t*c1.x+3*u*t*t*c2.x+t*t*t*B.x,y=u*u*u*A.y+3*u*u*t*c1.y+3*u*t*t*c2.y+t*t*t*B.y;
+  if(i>0&&i<n){x+=(R()-.5)*1.8;y+=(R()-.5)*1.8;}pts.push([x,y]);}
+ var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+ for(i=1;i<pts.length-1;i++){var mxp=(pts[i][0]+pts[i+1][0])/2,myp=(pts[i][1]+pts[i+1][1])/2;d+='Q'+pts[i][0].toFixed(1)+' '+pts[i][1].toFixed(1)+' '+mxp.toFixed(1)+' '+myp.toFixed(1);}
+ d+='L'+pts[pts.length-1][0].toFixed(1)+' '+pts[pts.length-1][1].toFixed(1);
+ var mid=pts[Math.floor(pts.length/2)];
+ return {d:d,mid:mid};
+}
+function strokeSVG(r,g,strong,dead){
+ var w=strong?1.5:1,op=dead?0.5:1,out='';
+ switch(r.type){
+  case 'blood':out='<path d="'+g.d+'" stroke="#3a2312" stroke-width="'+(1.9*w)+'" fill="none" stroke-linecap="round" opacity="'+op+'"/>';break;
+  case 'marriage':out='<path d="'+g.d+'" stroke="#3a2312" stroke-width="'+(4.4*w)+'" fill="none" opacity="'+op+'"/><path d="'+g.d+'" stroke="#efdfba" stroke-width="'+(1.7*w)+'" fill="none"/>';break;
+  case 'sworn':out='<path d="'+g.d+'" stroke="#3a2312" stroke-width="'+(2.8*w)+'" fill="none" stroke-linecap="round" stroke-dasharray="0.1 '+(6*w)+'" opacity="'+op+'"/>';break;
+  case 'love':out='<path d="'+g.d+'" stroke="#8a1c1c" stroke-width="'+(2*w)+'" fill="none" stroke-linecap="round" stroke-dasharray="7 4" opacity="'+op+'"/>';break;
+  default:out='<path d="'+g.d+'" stroke="#6b5a45" stroke-width="'+(1.5*w)+'" fill="none" stroke-dasharray="9 3 2 3" opacity="'+op+'"/>';
+ }
+ return '<g class="rl" data-t="'+r.type+'" data-a="'+r.a+'" data-b="'+r.b+'">'+out+'</g>';
+}
+function draw(){
+ if(!S)return;
+ var mr=measure(),W=mapEl.clientWidth,H=mapEl.scrollHeight;
+ [base,hi].forEach(function(svg){svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);});
+ var b='';
+ S.rels.forEach(function(r){var A=P[r.a],B=P[r.b];if(!A||!B)return;var g=inkPath(r,A,B,W);
+  var cross=S.vis[r.a].house!==S.vis[r.b].house;var dead=S.vis[r.a].dead||S.vis[r.b].dead;
+  b+='<g opacity="'+(cross?0.28:0.7)+'">'+strokeSVG(r,g,false,dead)+'</g>';});
+ base.innerHTML=b;
+ drawHi(W);
+ window.__stats={lines:base.querySelectorAll('g.rl').length,hiLines:hi.querySelectorAll('g.rl').length,chars:S.list.length,houses:S.houses.map(function(h){return h.zh;}),rels:S.rels.length,cur:cur.slice()};
+}
+function drawHi(W){
+ W=W||mapEl.clientWidth;var h='';
+ if(selected){var lbls='';
+  S.rels.forEach(function(r){if(r.a!==selected&&r.b!==selected)return;var A=P[r.a],B=P[r.b];if(!A||!B)return;var g=inkPath(r,A,B,W);
+   h+=strokeSVG(r,g,true,false);
+   var tx=g.mid[0],ty=g.mid[1];lbls+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="middle" dominant-baseline="middle" font-size="14" font-family="inherit" fill="#3a2312" stroke="#f3e5c4" stroke-width="4" paint-order="stroke" style="font-family:var(--serif)">'+esc(r.label)+'</text>';});
+  h+=lbls;}
+ hi.innerHTML=h;
+ if(window.__stats)window.__stats.hiLines=hi.querySelectorAll('g.rl').length;
+}
+// ---- selection ----
+function markSel(){
+ document.querySelectorAll('.node.sel,.node.rel').forEach(function(n){n.classList.remove('sel','rel');});
+ if(!selected){document.body.classList.remove('has-sel');return;}
+ document.body.classList.add('has-sel');
+ var n=document.getElementById('n-'+selected);if(n)n.classList.add('sel');
+ S.rels.forEach(function(r){var o=r.a===selected?r.b:(r.b===selected?r.a:null);if(o){var m=document.getElementById('n-'+o);if(m)m.classList.add('rel');}});
+}
+function select(id,scroll){
+ selected=id;markSel();drawHi();renderSheet();sheet.classList.add('open');
+ if(scroll){var n=document.getElementById('n-'+id);if(n){var y=n.getBoundingClientRect().top+window.scrollY-hdrH()-20;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}}
+}
+function closeSheet(){selected=null;sheet.classList.remove('open');markSel();drawHi();}
+function renderSheet(){
+ if(!selected||!S.vis[selected])return;var o=S.vis[selected],c=o.c,h=HMAP[o.house];
+ var status=o.dead?'† 已死亡（'+epTxt(c.death)+'）':(c.revived&&ix(c.revived)<=ix(cur)?'存活（曾死而復生）':'存活');
+ var rs=S.rels.filter(function(r){return r.a===selected||r.b===selected;});
+ var html='<div class="sh-head">'+avHTML(o)+'<div><div class="sh-name">'+esc(c.zh)+(o.dead?' †':'')+'</div><div class="sh-meta">'+esc(c.en)+'</div><div class="sh-meta">'+esc(h.zh)+'・'+status+'</div></div></div>';
+ html+='<div class="sh-role">'+esc(o.role)+'</div>';
+ html+='<h3>關係（'+rs.length+'）</h3><div class="rlist">';
+ if(!rs.length)html+='<div class="empty">目前進度下還沒有已揭露的關係。</div>';
+ rs.forEach(function(r){var oid=r.a===selected?r.b:r.a,p=S.vis[oid];
+  html+='<button class="rbtn'+(p.dead?' deadp':'')+'" data-go="'+oid+'">'+avHTML(p)+'<span><b>'+esc(p.c.zh)+(p.dead?' †':'')+'</b>　<span class="lb">'+esc(r.label)+'</span></span><span class="tg" style="margin-left:auto">'+TYPE_ZH[r.type]+'</span></button>';});
+ html+='</div><h3>經歷（至'+epTxt(cur)+'）</h3><ul class="hist">';
+ html+='<li><span>'+epTxt(c.introduced)+'</span>登場</li>';
+ o.hist.forEach(function(r){html+='<li><span>'+epTxt(r.from)+'</span>'+esc(r.text)+'</li>';});
+ if(o.dead&&ix(c.death)>ix(c.introduced))html+='<li><span>'+epTxt(c.death)+'</span>死亡 †</li>';
+ html+='</ul>';
+ sheetBody.innerHTML=html;sheet.scrollTop=0;
+}
+// ---- events ----
+housesEl.addEventListener('click',function(e){var n=e.target.closest('.node');if(!n)return;e.stopPropagation();var id=n.getAttribute('data-id');if(selected===id){closeSheet();return;}select(id,false);var r=n.getBoundingClientRect();if(r.bottom>window.innerHeight*0.42){window.scrollTo({top:Math.max(0,r.top+window.scrollY-hdrH()-10),behavior:'smooth'});}});
+mapEl.addEventListener('click',function(e){if(!e.target.closest('.node')&&selected)closeSheet();});
+sheet.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){select(b.getAttribute('data-go'),true);}});
+$('sheetClose').addEventListener('click',closeSheet);
+function hdrH(){return $('hdr').getBoundingClientRect().height;}
+houseBar.addEventListener('click',function(e){var b=e.target.closest('.hbtn');if(!b)return;var id=b.getAttribute('data-h');focusHouse(id);});
+function focusHouse(id){
+ var sec=document.getElementById('house-'+id);if(!sec)return;
+ if(selected)closeSheet();
+ var y=sec.getBoundingClientRect().top+window.scrollY-hdrH()-8;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+ document.querySelectorAll('section.house.focus').forEach(function(s){s.classList.remove('focus');});
+ sec.classList.add('focus');document.body.classList.add('house-focus');
+ clearTimeout(focusTimer);focusTimer=setTimeout(function(){sec.classList.remove('focus');document.body.classList.remove('house-focus');},2000);
+}
+window.GOT.focusHouse=focusHouse;window.GOT.select=select;
+function setHdr(){document.documentElement.style.setProperty('--hdr',hdrH()+'px');}
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){setHdr();schedule();},120);});
+if(window.ResizeObserver){new ResizeObserver(function(){schedule();}).observe(housesEl);}
+setHdr();apply();
+})();
+</script>
+</body>
+</html>
