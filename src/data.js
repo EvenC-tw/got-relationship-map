@@ -159,7 +159,7 @@ var RAW_RELS=[
  ['joffrey','tommen','blood',[1,1],'兄弟'],['joffrey','myrcella','blood',[1,1],'兄妹'],
  ['joffrey','sansa','marriage',[1,2],'婚約',[2,10]],
  ['tyrion','sansa','marriage',[3,8],'政治婚姻',[5,6]],
- ['tyrion','shae','love',[1,8],'戀人',[4,6]],
+ ['tyrion','shae','love',[1,8],'戀人',[4,6]],['tyrion','shae','other',[4,6],'出庭作證指控他'],['tyrion','bronn','other',[4,7],'拒絕替他決鬥，分道揚鑣',[5,8]],
  ['tyrion','bronn','sworn',[1,6],'雇主與傭兵',[4,7]],['tyrion','podrick','sworn',[2,3],'主人與侍從',[4,4]],
  ['jaime','brienne','other',[2,10],'押送途中結下情誼',[8,4]],['jaime','brienne','love',[8,4],'戀人'],
  ['jaime','bronn','sworn',[5,2],'同行與雇傭'],
