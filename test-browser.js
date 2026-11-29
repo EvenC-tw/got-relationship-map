@@ -34,11 +34,12 @@ const TIMER=`window.__time=function(fn){var t0=performance.now();fn();var sync=p
  await page.screenshot({path:__dirname+'/legend-open.png'});
  await page.tap('#legClose');await page.waitForTimeout(150);
  results.legend.closedAfterTap=await page.evaluate(()=>document.getElementById('legend').hidden);
- const gl=async()=>page.evaluate(()=>({open:!document.getElementById('glossary').hidden,items:[...document.querySelectorAll('.gl-item')].map(i=>i.getAttribute('data-term')+'('+i.querySelectorAll('p').length+')'),count:document.getElementById('glosCount').textContent,empty:(document.querySelector('#glosList .empty')||{}).textContent||null}));
+ const gl=async()=>page.evaluate(()=>{const items=[...document.querySelectorAll('.gl-item')];const w=document.querySelector('.gl-item[data-term="westeros"] p');const exp=window.GOT.termsAt(window.__stats.cur);return {open:!document.getElementById('glossary').hidden,items:items.length,expected:exp.length,onePerTerm:items.every(i=>i.querySelectorAll('p').length===1),westeros:w?w.textContent:null,chips:[...document.querySelectorAll('.chip')].map(c=>c.textContent+(c.disabled?'(off)':'')+(c.getAttribute('aria-pressed')==='true'?'*':'')),count:document.getElementById('glosCount').textContent,empty:(document.querySelector('#glosList .empty')||{}).textContent||null,chipsUnder44:[...document.querySelectorAll('.chip')].filter(c=>c.getBoundingClientRect().height<44).length};});
  results.glossary={};
  await page.tap('#glosBtn');await page.waitForTimeout(200);results.glossary.S1E3=await gl();
  await page.screenshot({path:__dirname+'/glossary-open.png'});
- await page.fill('#glosQ','乙');await page.waitForTimeout(100);results.glossary.S1E3_search乙=await gl();
+ await page.fill('#glosQ','長城');await page.waitForTimeout(100);results.glossary.S1E3_search長城=await gl();await page.fill('#glosQ','');
+ await page.tap('.chip[data-cat="生物"]');await page.waitForTimeout(100);results.glossary.S1E3_chip生物=await gl();results.glossary.S1E3_chip生物.allCat=await page.evaluate(()=>[...document.querySelectorAll('.gl-item')].every(i=>i.getAttribute('data-cat')==='生物'));await page.screenshot({path:__dirname+'/glossary-chip.png'});await page.tap('.chip[data-cat=""]');
  await page.fill('#glosQ','');
  await page.tap('#legBtn');await page.waitForTimeout(150);
  results.glossary.mutuallyExclusive=await page.evaluate(()=>document.getElementById('glossary').hidden&&!document.getElementById('legend').hidden);
@@ -91,7 +92,7 @@ const TIMER=`window.__time=function(fn){var t0=performance.now();fn();var sync=p
  await page.reload();await page.waitForTimeout(400);
  await page.selectOption('#selS','8');await page.selectOption('#selE','6');await page.waitForTimeout(200);
  await page.tap('#glosBtn');await page.waitForTimeout(200);results.glossary.S8E6=await gl();
- await page.fill('#glosQ','term b');await page.waitForTimeout(100);results.glossary.S8E6_searchTermB=await gl();
+ await page.fill('#glosQ','dragon');await page.waitForTimeout(100);results.glossary.S8E6_searchDragon=await gl();
  await page.selectOption('#selS','4');await page.selectOption('#selE','9');await page.waitForTimeout(200);
  await page.fill('#glosQ','');await page.waitForTimeout(100);results.glossary.S4E9_liveUpdate=await gl();
  await page.tap('#glosClose');await page.waitForTimeout(100);results.glossary.closed=await page.evaluate(()=>document.getElementById('glossary').hidden);

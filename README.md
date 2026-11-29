@@ -29,13 +29,20 @@ cp got-relationship-map.html index.html
 - `node check-simplified.js`：檢查是否出現簡體字
 - `node test-browser.js`（Chrome 路徑寫死為 Linux 的 `/usr/bin/google-chrome`）：以 390×844 測試第 1 季第 3 集、第 4 季第 9 集、最終集
 
-## 名詞解釋資料格式（`src/terms.js`）
+## 名詞解釋資料格式
 
-```js
-var TERMS=[
- {id:'kebab-case-id', name:'繁體中文名稱', en:'English name', introduced:[季,集],
-  texts:[{from:[季,集], text:'到這一集為止已知的說明'}, {from:[季,集], text:'後來揭露的補充'}]}
-];
+來源是 `src/got-glossary.source.json`（說書人提供），用 `node tools/import-glossary.js [來源.json]` 轉成 `src/terms.js`，再 `node src/build.js`。內容原樣保留，不在轉換時修改。
+
+```json
+[{"id":"kebab-case-id","zh":"繁體中文名稱","en":"English name","category":"地理",
+  "introduced":[季,集],
+  "segments":[{"from":[季,集],"text":"從這一集起的完整說明"}]}]
 ```
 
-`texts[0].from` 必須等於 `introduced`，`texts` 依集數遞增；只會顯示 `from` 不晚於目前進度的段落。目前檔內是三筆測試用範例，放入正式內容時請刪除。
+- `category`：地理、勢力組織、生物、制度文化、宗教魔法、物品、事件（名詞視窗上方有分類篩選）
+- `introduced` 之前不顯示；之後只顯示「最後一個 `from` 不晚於目前進度」的那一段（不累加）
+- `segments` 依集數嚴格遞增，第一段的 `from` 必須等於 `introduced`
+
+## 電腦版
+
+寬度 1024px 以上：左側是家族清單，中間是家族人物，右側固定顯示所選人物的關係圖。支援滑鼠 hover、Tab 鍵移動、Enter 開啟、Esc 關閉。`node test-desktop.js` 會在 1440×900 與 1920×1080 測試。
