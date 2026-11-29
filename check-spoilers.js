@@ -1,9 +1,11 @@
+let termTextsChecked=0;
 // Self-check: data integrity + spoiler safety for every episode S1E1–S8E6
 const fs=require('fs'),vm=require('vm');
 const html=fs.readFileSync(__dirname+'/got-relationship-map.html','utf8');
 const data=html.slice(html.indexOf('/*DATA_START*/'),html.indexOf('/*DATA_END*/'));
 const core=html.match(/var EPS=[\s\S]*?window\.GOT=\{[^\n]*\n/)[0];
-const ctx={window:{}};vm.createContext(ctx);vm.runInContext(data+'\n'+core,ctx);
+const terms=html.includes('/*TERMS_START*/')?html.slice(html.indexOf('/*TERMS_START*/'),html.indexOf('/*TERMS_END*/')):'var TERMS=[];';
+const ctx={window:{}};vm.createContext(ctx);vm.runInContext(data+'\n'+terms+'\n'+core,ctx);
 const G=ctx.window.GOT,ix=a=>a[0]*100+a[1],ep=a=>`S${a[0]}E${a[1]}`;
 let errors=[],warn=[];
 const ids=new Set();G.CHARS.forEach(c=>{if(ids.has(c.id))errors.push('dup id '+c.id);ids.add(c.id);});
@@ -14,6 +16,14 @@ G.CHARS.forEach(c=>{
  if(!c.roles.length||ix(c.roles[0].from)!==ix(c.introduced))errors.push(c.id+' first role must start at intro');
  if(c.death&&ix(c.death)<ix(c.introduced))errors.push(c.id+' death before intro');
  for(let i=1;i<c.roles.length;i++)if(ix(c.roles[i].from)<ix(c.roles[i-1].from))errors.push(c.id+' roles unsorted');
+});
+// glossary terms
+const tids=new Set();
+(G.TERMS||[]).forEach(t=>{
+ if(!t.id||!/^[a-z0-9-]+$/.test(t.id))errors.push('term bad id '+t.id);if(tids.has(t.id))errors.push('term dup id '+t.id);tids.add(t.id);
+ if(!t.name||!t.en||!Array.isArray(t.introduced)||!Array.isArray(t.texts)||!t.texts.length)errors.push('term malformed '+t.id);
+ else{if(ix(t.texts[0].from)!==ix(t.introduced))errors.push('term first text must start at introduced '+t.id);
+  t.texts.forEach((x,i)=>{if(ix(x.from)<ix(t.introduced))errors.push('term text before intro '+t.id);if(i&&ix(x.from)<ix(t.texts[i-1].from))errors.push('term texts unsorted '+t.id);});}
 });
 const types=new Set(['blood','marriage','sworn','love','other']);
 G.RELS.forEach(r=>{
@@ -35,6 +45,11 @@ for(let s=1;s<=8;s++)for(let e=1;e<=G.EPS[s];e++){
   o.hist.forEach(r=>{if(ix(r.from)>c)errors.push(ep(cur)+' role too early '+o.id);texts.push({who:o.id,t:r.text});});
   if(o.dead&&ix(o.c.death)>c)errors.push(ep(cur)+' death too early '+o.id);});
  st.rels.forEach(r=>{if(ix(r.from)>c)errors.push(ep(cur)+' rel too early');texts.push({who:r.a+'|'+r.b,t:r.label});});
+ const vt=G.termsAt(cur);let termTexts=0;
+ vt.forEach(t=>{const src=G.TERMS.find(x=>x.id===t.id);if(ix(src.introduced)>c)errors.push(ep(cur)+' term too early '+t.id);
+  texts.push({who:'term:'+t.id,t:t.name});t.texts.forEach(x=>{if(ix(x.from)>c)errors.push(ep(cur)+' term text too early '+t.id);texts.push({who:'term:'+t.id,t:x.text});termTexts++;});});
+ G.TERMS.forEach(t=>{if(ix(t.introduced)<=c&&!vt.some(v=>v.id===t.id))errors.push(ep(cur)+' term missing '+t.id);});
+ termTextsChecked+=termTexts;
  visibleTextCount+=texts.length;
  texts.forEach(x=>KW.forEach(([k,min,who])=>{if(x.t.includes(k)&&ix(min)>c&&(!who||x.who.split('|').includes(who)))errors.push(`${ep(cur)} keyword "${k}" (allowed from ${ep(min)}) in ${x.who}: ${x.t}`);}));
  // Jon-specific: nothing about Targaryen/Rhaegar/Lyanna-as-mother before reveals
@@ -48,7 +63,7 @@ for(let s=1;s<=8;s++)for(let e=1;e<=G.EPS[s];e++){
   if(pair==='jorah-varys'&&c<ix([1,8]))errors.push('Jorah spy leak '+ep(cur));});
 }
 // explicit S1E3 assertions
-const s13=G.stateAt([1,3]),t13=[];s13.list.forEach(o=>o.hist.forEach(r=>t13.push(o.id+': '+r.text)));s13.rels.forEach(r=>t13.push(r.a+'-'+r.b+': '+r.label));
+const s13=G.stateAt([1,3]),t13=[];G.termsAt([1,3]).forEach(t=>{t13.push('term '+t.id+': '+t.name);t.texts.forEach(x=>t13.push('term '+t.id+': '+x.text));});s13.list.forEach(o=>o.hist.forEach(r=>t13.push(o.id+': '+r.text)));s13.rels.forEach(r=>t13.push(r.a+'-'+r.b+': '+r.label));
 const forbid13=['萊安娜之子','伊耿','間諜','詹姆之子','詹姆所生','生父','生母','秘密成婚','瓦里斯回報','暗中通報','紅色婚禮','龍之母'];
 forbid13.forEach(w=>t13.forEach(t=>{if(t.includes(w))errors.push('S1E3 forbidden "'+w+'": '+t);}));
 t13.filter(t=>t.startsWith('jon')||/(^|-)jon[-:]/.test(t)).forEach(t=>{if(/雷加|坦格利安|萊安娜/.test(t))errors.push('S1E3 Jon text mentions '+t);});
@@ -58,6 +73,6 @@ if(mustAbsent13.length)errors.push('S1E3 should not show '+mustAbsent13);
 const deadAt=(id,e)=>G.stateAt(e).vis[id]&&G.stateAt(e).vis[id].dead;
 const deathChecks=[['ned',[1,8],false],['ned',[1,9],true],['robert',[1,6],false],['robert',[1,7],true],['viserys',[1,6],true],['robb',[3,8],false],['robb',[3,9],true],['joffrey',[4,2],true],['tywin',[4,9],false],['tywin',[4,10],true],['oberyn',[4,8],true],['jon',[5,10],true],['jon',[6,1],true],['jon',[6,2],false],['hodor',[6,5],true],['tommen',[6,10],true],['littlefinger',[7,6],false],['littlefinger',[7,7],true],['cersei',[8,4],false],['cersei',[8,5],true],['jaime',[8,5],true],['dany',[8,5],false],['dany',[8,6],true]];
 deathChecks.forEach(([id,e,exp])=>{if(!!deadAt(id,e)!==exp)errors.push(`death check ${id} at ${ep(e)} expected ${exp}`);});
-console.log(JSON.stringify({characters:G.CHARS.length,relationships:G.RELS.length,houses:G.HOUSES.length,episodesChecked:checkedEps.length,visibleTextsChecked:visibleTextCount,
+console.log(JSON.stringify({terms:G.TERMS.length,termsVisible:{S1E3:G.termsAt([1,3]).map(t=>t.id+'('+t.texts.length+')'),S4E9:G.termsAt([4,9]).map(t=>t.id+'('+t.texts.length+')'),S8E6:G.termsAt([8,6]).map(t=>t.id+'('+t.texts.length+')')},termTextsChecked,characters:G.CHARS.length,relationships:G.RELS.length,houses:G.HOUSES.length,episodesChecked:checkedEps.length,visibleTextsChecked:visibleTextCount,
  S1E3:{jonRole,jorahRole,rhaegarRole:rhaeRole,joffreyParents:joffRels,visibleChars:s13.list.length,rels:s13.rels.length},deathChecks:deathChecks.length,errors},null,1));
 process.exit(errors.length?1:0);

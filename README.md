@@ -6,7 +6,9 @@
 
 https://evenc-tw.github.io/got-relationship-map/
 
-預設進度為第 1 季第 3 集。你選擇的季集會存在瀏覽器的 localStorage。
+預設進度為第 1 季第 3 集。你選擇的季集與家族會存在瀏覽器的 localStorage。
+
+一次顯示一個家族；點人物會切換成以他為中心的關係圖（含跨家族關係）。右上角「名詞」可搜尋名詞解釋，「圖例」可看線條說明。
 
 ## 本機開啟
 
@@ -14,7 +16,7 @@ https://evenc-tw.github.io/got-relationship-map/
 
 ## 重新產生頁面
 
-`index.html` 由 `src/template.html` 與 `src/data.js` 組裝而成：
+`index.html` 由 `src/template.html`、`src/data.js`（人物與關係）與 `src/terms.js`（名詞解釋）組裝而成：
 
 ```bash
 node src/build.js
@@ -25,4 +27,15 @@ cp got-relationship-map.html index.html
 
 - `node check-spoilers.js`：檢查劇透時點
 - `node check-simplified.js`：檢查是否出現簡體字
-- `node test-browser.js`：以 390×844 測試第 1 季第 3 集、第 4 季第 9 集、最終集
+- `node test-browser.js`（Chrome 路徑寫死為 Linux 的 `/usr/bin/google-chrome`）：以 390×844 測試第 1 季第 3 集、第 4 季第 9 集、最終集
+
+## 名詞解釋資料格式（`src/terms.js`）
+
+```js
+var TERMS=[
+ {id:'kebab-case-id', name:'繁體中文名稱', en:'English name', introduced:[季,集],
+  texts:[{from:[季,集], text:'到這一集為止已知的說明'}, {from:[季,集], text:'後來揭露的補充'}]}
+];
+```
+
+`texts[0].from` 必須等於 `introduced`，`texts` 依集數遞增；只會顯示 `from` 不晚於目前進度的段落。目前檔內是三筆測試用範例，放入正式內容時請刪除。

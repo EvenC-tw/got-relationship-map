@@ -34,6 +34,16 @@ const TIMER=`window.__time=function(fn){var t0=performance.now();fn();var sync=p
  await page.screenshot({path:__dirname+'/legend-open.png'});
  await page.tap('#legClose');await page.waitForTimeout(150);
  results.legend.closedAfterTap=await page.evaluate(()=>document.getElementById('legend').hidden);
+ const gl=async()=>page.evaluate(()=>({open:!document.getElementById('glossary').hidden,items:[...document.querySelectorAll('.gl-item')].map(i=>i.getAttribute('data-term')+'('+i.querySelectorAll('p').length+')'),count:document.getElementById('glosCount').textContent,empty:(document.querySelector('#glosList .empty')||{}).textContent||null}));
+ results.glossary={};
+ await page.tap('#glosBtn');await page.waitForTimeout(200);results.glossary.S1E3=await gl();
+ await page.screenshot({path:__dirname+'/glossary-open.png'});
+ await page.fill('#glosQ','乙');await page.waitForTimeout(100);results.glossary.S1E3_search乙=await gl();
+ await page.fill('#glosQ','');
+ await page.tap('#legBtn');await page.waitForTimeout(150);
+ results.glossary.mutuallyExclusive=await page.evaluate(()=>document.getElementById('glossary').hidden&&!document.getElementById('legend').hidden);
+ await page.tap('#legClose');
+ results.glossary.buttonSizes=await page.evaluate(()=>['glosBtn','legBtn'].map(i=>{const r=document.getElementById(i).getBoundingClientRect();return i+':'+Math.round(r.width)+'x'+Math.round(r.height);}));
  for(const [s,e,who] of [[1,3,'jon'],[4,9,'tyrion'],[8,6,'jon']]){
   const tag=`s${s}e${e}`;
   const epT=await page.evaluate(([s,e])=>window.__time(()=>{const S=document.getElementById('selS'),E=document.getElementById('selE');S.value=s;S.dispatchEvent(new Event('change'));E.value=e;E.dispatchEvent(new Event('change'));}),[String(s),String(e)]);
@@ -79,6 +89,13 @@ const TIMER=`window.__time=function(fn){var t0=performance.now();fn();var sync=p
  }
  await page.evaluate(()=>window.GOT.focusHouse('lannister'));
  await page.reload();await page.waitForTimeout(400);
+ await page.selectOption('#selS','8');await page.selectOption('#selE','6');await page.waitForTimeout(200);
+ await page.tap('#glosBtn');await page.waitForTimeout(200);results.glossary.S8E6=await gl();
+ await page.fill('#glosQ','term b');await page.waitForTimeout(100);results.glossary.S8E6_searchTermB=await gl();
+ await page.selectOption('#selS','4');await page.selectOption('#selE','9');await page.waitForTimeout(200);
+ await page.fill('#glosQ','');await page.waitForTimeout(100);results.glossary.S4E9_liveUpdate=await gl();
+ await page.tap('#glosClose');await page.waitForTimeout(100);results.glossary.closed=await page.evaluate(()=>document.getElementById('glossary').hidden);
+ await page.selectOption('#selS','8');await page.selectOption('#selE','6');await page.waitForTimeout(200);
  results.persistAfterReload=await page.evaluate(()=>({progress:document.getElementById('progress').textContent,house:window.__stats.house}));
  // sweep every character's focused view at the 3 progress points
  const sweep={};
