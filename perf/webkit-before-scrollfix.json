@@ -1,0 +1,29 @@
+{
+ "house (Stark, S8E6) right after switching": {
+  "frames": 183,
+  "avgMs": 82.66,
+  "p95": 226,
+  "p99": 281,
+  "max": 549,
+  "framesOver20ms": 183,
+  "framesOver34ms": 183
+ },
+ "house (Stark, S8E6) steady": {
+  "frames": 246,
+  "avgMs": 65.38,
+  "p95": 76,
+  "p99": 92,
+  "max": 117,
+  "framesOver20ms": 246,
+  "framesOver34ms": 246
+ },
+ "focused view (Jon, S8E6)": {
+  "frames": 265,
+  "avgMs": 60.32,
+  "p95": 72,
+  "p99": 82,
+  "max": 104,
+  "framesOver20ms": 265,
+  "framesOver34ms": 265
+ }
+}

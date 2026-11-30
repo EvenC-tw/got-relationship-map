@@ -1,0 +1,211 @@
+{
+ "label": "before",
+ "houseStark_rightAfterSwitch": {
+  "frames": 307,
+  "p50": 16.7,
+  "p95": 16.7,
+  "p99": 16.8,
+  "max": 16.8,
+  "over20ms": 0,
+  "over34ms": 0,
+  "longTasks": 0,
+  "longTaskMs": 0,
+  "pipeline": {
+   "?": 288
+  },
+  "paints": {
+   "#document clip390x1904": 26,
+   "SECTION id='house-stark' class='house focus' clip390x1904": 3,
+   "SECTION id='house-stark' class='house' clip390x1904": 23
+  },
+  "rasterByLayer": {
+   "{\"l\":11}": 817.2390000000003
+  },
+  "traceMs": {
+   "RasterTask": 817.2,
+   "FunctionCall": 24.8,
+   "UpdateLayoutTree": 6.6,
+   "PrePaint": 16.4,
+   "Paint": 13.2,
+   "Layerize": 14.7,
+   "Commit": 58.7,
+   "UpdateLayer": 0.6,
+   "HitTest": 1.8,
+   "TimerFire": 0.2,
+   "PaintArtifactCompositor::Update": 10.6
+  },
+  "traceCount": {
+   "RasterTask": 173,
+   "FunctionCall": 280,
+   "UpdateLayoutTree": 32,
+   "PrePaint": 283,
+   "Paint": 52,
+   "Layerize": 263,
+   "Commit": 280,
+   "UpdateLayer": 167,
+   "HitTest": 8,
+   "TimerFire": 1,
+   "PaintArtifactCompositor::Update": 17
+  },
+  "mainThreadTasksOver50ms": 0,
+  "resizeEvents": 0,
+  "scrollEvents": 0,
+  "layers": {
+   "drawing": 0,
+   "biggest": [],
+   "totalMpx": 0
+  }
+ },
+ "houseStark_steady": {
+  "frames": 298,
+  "p50": 16.7,
+  "p95": 16.8,
+  "p99": 16.8,
+  "max": 16.8,
+  "over20ms": 0,
+  "over34ms": 0,
+  "longTasks": 0,
+  "longTaskMs": 0,
+  "pipeline": {
+   "?": 277
+  },
+  "paints": {},
+  "rasterByLayer": {},
+  "traceMs": {
+   "FunctionCall": 23.1,
+   "PrePaint": 9.5,
+   "Layerize": 2,
+   "Commit": 41.8,
+   "HitTest": 0.6,
+   "UpdateLayer": 0
+  },
+  "traceCount": {
+   "FunctionCall": 277,
+   "PrePaint": 281,
+   "Layerize": 263,
+   "Commit": 277,
+   "HitTest": 9,
+   "UpdateLayer": 17
+  },
+  "mainThreadTasksOver50ms": 0,
+  "resizeEvents": 0,
+  "scrollEvents": 0,
+  "layers": {
+   "drawing": 0,
+   "biggest": [],
+   "totalMpx": 0
+  }
+ },
+ "houseStark_toolbar": {
+  "frames": 342,
+  "p50": 16.7,
+  "p95": 16.8,
+  "p99": 16.8,
+  "max": 16.8,
+  "over20ms": 0,
+  "over34ms": 0,
+  "longTasks": 0,
+  "longTaskMs": 0,
+  "pipeline": {
+   "?": 323
+  },
+  "paints": {
+   "HTML clip390x1904": 1,
+   "HEADER id='hdr' clip24390x25904": 1,
+   "#document clip390x1904": 6,
+   "svg class='arcs' clip390x1904": 3
+  },
+  "rasterByLayer": {
+   "{\"l\":12}": 1.178,
+   "{\"l\":9}": 8.898,
+   "{\"l\":8}": 12.459,
+   "{\"l\":16}": 0.366,
+   "{\"l\":11}": 33.583,
+   "{\"l\":14}": 0.304,
+   "{\"l\":15}": 4.260000000000001
+  },
+  "traceMs": {
+   "Paint": 8.5,
+   "Layerize": 4.2,
+   "PaintArtifactCompositor::Update": 3.1,
+   "Commit": 41,
+   "UpdateLayer": 1.3,
+   "HitTest": 0.4,
+   "RasterTask": 61,
+   "FunctionCall": 39.6,
+   "PrePaint": 12.7,
+   "UpdateLayoutTree": 7.5,
+   "Layout": 4.6,
+   "EventDispatch": 0.2,
+   "TimerFire": 10.7
+  },
+  "traceCount": {
+   "Paint": 11,
+   "Layerize": 303,
+   "PaintArtifactCompositor::Update": 7,
+   "Commit": 319,
+   "UpdateLayer": 69,
+   "HitTest": 10,
+   "RasterTask": 92,
+   "FunctionCall": 321,
+   "PrePaint": 319,
+   "UpdateLayoutTree": 12,
+   "Layout": 15,
+   "EventDispatch": 3,
+   "TimerFire": 3
+  },
+  "mainThreadTasksOver50ms": 0,
+  "resizeEvents": 3,
+  "scrollEvents": 0,
+  "layers": {
+   "drawing": 7,
+   "biggest": [
+    "390x1904",
+    "390x1697",
+    "390x757",
+    "390x757"
+   ],
+   "totalMpx": 2.2
+  }
+ },
+ "focusJon_steady": {
+  "frames": 303,
+  "p50": 16.7,
+  "p95": 16.7,
+  "p99": 16.8,
+  "max": 16.8,
+  "over20ms": 0,
+  "over34ms": 0,
+  "longTasks": 0,
+  "longTaskMs": 0,
+  "pipeline": {
+   "?": 277
+  },
+  "paints": {},
+  "rasterByLayer": {},
+  "traceMs": {
+   "FunctionCall": 24.5,
+   "PrePaint": 7.2,
+   "Layerize": 0.9,
+   "Commit": 33.1,
+   "HitTest": 0.4,
+   "UpdateLayer": 0
+  },
+  "traceCount": {
+   "FunctionCall": 277,
+   "PrePaint": 281,
+   "Layerize": 262,
+   "Commit": 277,
+   "HitTest": 9,
+   "UpdateLayer": 14
+  },
+  "mainThreadTasksOver50ms": 0,
+  "resizeEvents": 0,
+  "scrollEvents": 0,
+  "layers": {
+   "drawing": 0,
+   "biggest": [],
+   "totalMpx": 0
+  }
+ }
+}

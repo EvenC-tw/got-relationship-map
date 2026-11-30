@@ -26,7 +26,11 @@ body{margin:0;font-family:var(--serif);font-size:15px;line-height:1.5;color:var(
   repeating-linear-gradient(97deg, rgba(110,70,30,.025) 0 2px, transparent 2px 7px),
   linear-gradient(180deg,#f0e0bc,#e7d1a2 40%,#ecd9b0 70%,#e2c793);
  min-height:100vh;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;box-shadow:inset 0 0 60px rgba(90,50,15,.35), inset 0 0 14px rgba(60,30,5,.35)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+ background:linear-gradient(90deg,rgba(60,30,5,.17),rgba(60,30,5,0) 14px),linear-gradient(270deg,rgba(60,30,5,.17),rgba(60,30,5,0) 14px),
+  linear-gradient(180deg,rgba(60,30,5,.17),rgba(60,30,5,0) 14px),linear-gradient(0deg,rgba(60,30,5,.17),rgba(60,30,5,0) 14px),
+  linear-gradient(90deg,rgba(90,50,15,.18),rgba(90,50,15,.06) 22px,rgba(90,50,15,0) 60px),linear-gradient(270deg,rgba(90,50,15,.18),rgba(90,50,15,.06) 22px,rgba(90,50,15,0) 60px),
+  linear-gradient(180deg,rgba(90,50,15,.18),rgba(90,50,15,.06) 22px,rgba(90,50,15,0) 60px),linear-gradient(0deg,rgba(90,50,15,.18),rgba(90,50,15,.06) 22px,rgba(90,50,15,0) 60px)}
 button,select{font-family:inherit;color:inherit}
 header{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,rgba(236,218,178,.98),rgba(228,205,158,.98));border-bottom:2px solid var(--edge);box-shadow:0 3px 10px rgba(70,40,10,.25)}
 .titlebar{display:flex;align-items:baseline;gap:8px;padding:8px 14px 2px}
@@ -78,7 +82,7 @@ select{min-height:44px;min-width:92px;font-size:16px;padding:6px 26px 6px 10px;b
 .legend .tip{grid-column:1/-1;color:var(--ink2)}
 /* default map: one column per house, family lines in the left gutter */
 section.house{position:relative;margin:14px 10px 6px;padding:6px 8px 10px;border-radius:12px;scroll-margin-top:calc(var(--hdr) + 8px);
- transition:opacity .35s, box-shadow .35s;border:1px solid var(--hedge,rgba(120,80,35,.25));background:linear-gradient(180deg,rgba(255,248,228,.22),rgba(255,248,228,.06))}
+ border:1px solid var(--hedge,rgba(120,80,35,.25));background:linear-gradient(180deg,rgba(255,248,228,.22),rgba(255,248,228,.06))}
 .hhead{display:flex;align-items:center;gap:10px;padding:4px 4px 8px;border-bottom:1px solid rgba(90,55,20,.3);margin-bottom:8px}
 .sigil{width:34px;height:34px;border-radius:50% 50% 46% 46%/40% 40% 60% 60%;border:2.5px solid;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex:0 0 auto}
 .hhead h2{margin:0;font-size:18px;letter-spacing:.06em}
@@ -100,7 +104,9 @@ section.house{position:relative;margin:14px 10px 6px;padding:6px 8px 10px;border
 .cnt{flex:0 0 auto;font-size:13px;color:var(--ink2);border:1px solid rgba(90,55,20,.4);border-radius:10px;padding:1px 7px;white-space:nowrap}
 .node.dead,.ecard.dead,.ego-center.dead{opacity:.55;filter:grayscale(.6)}
 .dead .nm::after{content:" †";color:var(--red)}
-section.house.focus{box-shadow:0 0 0 3px #b07a2a,0 0 22px rgba(176,122,42,.55)}
+/* perf: the switch highlight fades a pseudo-element's opacity (composited) instead of transitioning box-shadow on the whole section (full repaint every frame) */
+section.house::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 3px #b07a2a,0 0 22px rgba(176,122,42,.55);opacity:0;transition:opacity .35s}
+section.house.focus::after{opacity:1}
 footer{padding:18px 16px 40px;font-size:14px;color:#2e1b0c;text-align:center}
 /* focused ego-network view */
 #ego{position:fixed;left:0;right:0;top:var(--hdr);bottom:0;z-index:35;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;
@@ -141,6 +147,12 @@ body.ego-open{overflow:hidden}
  .hbtn[aria-pressed="true"]:hover,.legbtn[aria-expanded="true"]:hover{background:#4a2e18}
  select:hover{border-color:var(--ink)}
 }
+.about{margin:12px auto 0;max-width:640px;text-align:left}
+.about summary{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid rgba(90,55,20,.35);border-radius:22px;cursor:pointer;list-style:none;font-size:14px}
+.about summary::-webkit-details-marker{display:none}
+.about[open] summary{background:rgba(255,250,235,.5)}
+.about ul{margin:8px 0 0;padding-left:20px;line-height:1.6}
+.about a{color:#6b1515;text-underline-offset:2px}
 /* English-name notes: small, under the monospace name, one line each */
 .ety{margin-top:3px;font-size:14px;line-height:1.45;color:var(--ink2)}
 .ety-l+.ety-l{margin-top:1px}
@@ -149,7 +161,8 @@ body.ego-open{overflow:hidden}
 .gl-item .ety{margin-top:2px}
 .ego-center .ety{font-size:14px;margin:2px 0 3px}
 /* house identity background: muted tint + faint watermark; only CSS vars change on switch, the watermark fades in via opacity */
-#hbg{position:fixed;inset:0;z-index:0;pointer-events:none;
+/* perf: height:100vh (not inset:0) so the iOS toolbar showing/hiding does not resize and re-raster this layer */
+#hbg{position:fixed;top:0;left:0;right:0;height:100vh;z-index:0;pointer-events:none;contain:strict;
  background:radial-gradient(ellipse 95% 60% at 50% 34%,var(--ht1,transparent),transparent 78%),linear-gradient(180deg,var(--ht1b,transparent),var(--ht2,transparent))}
 #hbg .hmark{position:absolute;left:50%;top:calc(var(--hdr) + (100vh - var(--hdr)) * .5);width:min(84vw,440px);height:min(84vw,440px);transform:translate(-50%,-50%);
  color:var(--hmark,#5a3d24);opacity:.085;animation:hbgIn .45s ease-out both}
@@ -221,7 +234,13 @@ body.ego-open{overflow:hidden}
 <input class="gl-search" id="glosQ" type="search" placeholder="搜尋名詞（中文或英文）" aria-label="搜尋名詞" autocomplete="off">
 <div class="gl-chips" id="glosChips" role="group" aria-label="分類"></div><div class="gl-count" id="glosCount"></div><div class="gl-list" id="glosList"></div></div>
 <main id="map"><div id="houses"></div></main>
-<footer>依 HBO 影集《權力遊戲》第1季第1集至第8季第6集整理。防劇透：每項資訊只在其播出的那一集之後顯示。</footer>
+<footer>依 HBO 影集《權力遊戲》第1季第1集至第8季第6集整理。防劇透：每項資訊只在其播出的那一集之後顯示。
+<details class="about" id="about"><summary>關於／資料來源</summary>
+<ul>
+<li>名詞解釋的劇集事實主要查證自 <a href="https://gameofthrones.fandom.com/" rel="noopener" target="_blank">Game of Thrones Wiki</a>（Fandom），內容採 <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener" target="_blank">CC BY-SA 3.0</a> 授權。</li>
+<li>人物、關係與英文原名解說：依影集內容自行整理，未引用其他資料來源。</li>
+<li>《權力遊戲》（Game of Thrones）與《冰與火之歌》（A Song of Ice and Fire）的版權屬於 HBO 與喬治·R·R·馬丁（George R. R. Martin）。本站是非官方的粉絲整理，與 HBO 無關。家徽浮水印為自繪的簡化圖形，非官方圖像。</li>
+</ul></details></footer>
 <section id="ego" aria-label="人物關係圖（聚焦）"></section>
 <script>
 /*DATA_START*/
@@ -842,7 +861,9 @@ function focusHouse(id){
 window.GOT.focusHouse=focusHouse;window.GOT.select=renderEgo;window.GOT.close=closeEgo;
 function setHdr(){document.documentElement.style.setProperty('--hdr',hdrH()+'px');}
 var rt;function relayout(){setHdr();if(S){drawArcs();if(selected)drawEgo();}}
-window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(relayout,120);});
+// perf: iOS Safari fires resize whenever its toolbar shows/hides during a scroll; only the width affects the layout,
+// so height-only resizes no longer redraw every line (header size changes are caught by the ResizeObserver below)
+var lastW=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth===lastW)return;lastW=window.innerWidth;clearTimeout(rt);rt=setTimeout(relayout,120);});
 if(window.ResizeObserver){var ro=new ResizeObserver(function(){clearTimeout(rt);rt=setTimeout(relayout,60);});ro.observe($('hdr'));}
 var leg=$('legend'),legBtn=$('legBtn'),glos=$('glossary'),glosBtn=$('glosBtn'),glosQ=$('glosQ');
 function setGlos(on){glos.hidden=!on;glosBtn.setAttribute('aria-expanded',on);if(on){if(!leg.hidden)setLeg(false);renderGlossary();}}
