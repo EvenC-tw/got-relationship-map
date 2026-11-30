@@ -55,3 +55,4 @@ cp got-relationship-map.html index.html
 - 英文原名解說：`src/names.js` 的 `NAME_NOTES`（地名、組織頭銜、家訓、綽號），每筆有 `from`（最早可顯示的集數）與 `on`（顯示在哪個家族標題、人物中心卡或名詞）。綽號依劇中第一次出現的集數開放，`check-spoilers.js` 會檢查最早集數並掃描防劇透關鍵字。`node shots-names.js` 產生截圖。
 - 手機捲動效能：切換家族後的高亮改用偽元素 opacity 淡出（不再每格重繪整個家族區塊）、iOS 工具列伸縮造成的只改高度 resize 不再重畫所有關係線、背景層固定為 100vh、暗角改用漸層。量測腳本在 `perf/`（`profile-scroll.js` 4 倍 CPU 降速的 CDP trace、`raster-cost.js`、`look-diff.js`）。
 - 頁尾新增「關於／資料來源」。
+- 像素頭像：`src/avatars.js` 的 `AV_LOOKS`（16×16 自繪 SVG，`shape-rendering: crispEdges`，以 3 倍整數放大）。每位人物是 `[[from, 外觀], [from, 要改的欄位]...]`，會隨劇情改變的外觀（斷手、金手、剪髮、毀容、輪椅、加冕、換裝）依 `from` 集數切換；`check-spoilers.js` 的 `LOOK_MIN` 檢查這些外觀不會提早出現，死亡人物一律灰階。`node perf/sheet.js` 產生全部頭像總覽圖。

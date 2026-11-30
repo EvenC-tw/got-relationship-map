@@ -1,0 +1,207 @@
+{
+ "label": "avatars",
+ "houseStark_rightAfterSwitch": {
+  "frames": 305,
+  "p50": 16.7,
+  "p95": 16.7,
+  "p99": 16.8,
+  "max": 16.8,
+  "over20ms": 0,
+  "over34ms": 0,
+  "longTasks": 0,
+  "longTaskMs": 0,
+  "pipeline": {
+   "?": 286
+  },
+  "paints": {
+   "#document clip390x2018": 3,
+   "MAIN id='map' clip390x2018": 2,
+   "SECTION id='house-stark' class='house' clip390x2018": 1
+  },
+  "rasterByLayer": {
+   "{\"l\":11}": 29.038,
+   "{\"l\":19}": 0.883
+  },
+  "traceMs": {
+   "FunctionCall": 19.6,
+   "UpdateLayoutTree": 4.3,
+   "PrePaint": 8,
+   "Layerize": 4,
+   "Commit": 28.1,
+   "UpdateLayer": 0.6,
+   "HitTest": 2,
+   "Layout": 1.5,
+   "Paint": 3,
+   "PaintArtifactCompositor::Update": 2.7,
+   "RasterTask": 29.9,
+   "TimerFire": 0.2
+  },
+  "traceCount": {
+   "FunctionCall": 282,
+   "UpdateLayoutTree": 32,
+   "PrePaint": 285,
+   "Layerize": 248,
+   "Commit": 283,
+   "UpdateLayer": 61,
+   "HitTest": 9,
+   "Layout": 2,
+   "Paint": 6,
+   "PaintArtifactCompositor::Update": 3,
+   "RasterTask": 34,
+   "TimerFire": 1
+  },
+  "mainThreadTasksOver50ms": 0,
+  "resizeEvents": 0,
+  "scrollEvents": 0,
+  "layers": {
+   "drawing": 0,
+   "biggest": [],
+   "totalMpx": 0
+  }
+ },
+ "houseStark_steady": {
+  "frames": 298,
+  "p50": 16.7,
+  "p95": 16.7,
+  "p99": 16.8,
+  "max": 16.8,
+  "over20ms": 0,
+  "over34ms": 0,
+  "longTasks": 0,
+  "longTaskMs": 0,
+  "pipeline": {
+   "?": 279
+  },
+  "paints": {},
+  "rasterByLayer": {},
+  "traceMs": {
+   "FunctionCall": 14.6,
+   "PrePaint": 7.2,
+   "Layerize": 0.6,
+   "Commit": 30.8,
+   "HitTest": 1.1,
+   "UpdateLayer": 0
+  },
+  "traceCount": {
+   "FunctionCall": 278,
+   "PrePaint": 282,
+   "Layerize": 238,
+   "Commit": 278,
+   "HitTest": 9,
+   "UpdateLayer": 18
+  },
+  "mainThreadTasksOver50ms": 0,
+  "resizeEvents": 0,
+  "scrollEvents": 0,
+  "layers": {
+   "drawing": 0,
+   "biggest": [],
+   "totalMpx": 0
+  }
+ },
+ "houseStark_toolbar": {
+  "frames": 344,
+  "p50": 16.7,
+  "p95": 16.7,
+  "p99": 16.8,
+  "max": 16.8,
+  "over20ms": 0,
+  "over34ms": 0,
+  "longTasks": 0,
+  "longTaskMs": 0,
+  "pipeline": {
+   "?": 323
+  },
+  "paints": {
+   "FOOTER clip390x2018": 1,
+   "HEADER id='hdr' clip24390x26018": 1,
+   "BODY clip390x844": 1,
+   "#document clip390x2018": 3
+  },
+  "rasterByLayer": {
+   "{\"l\":12}": 0.542,
+   "{\"l\":9}": 9.244,
+   "{\"l\":8}": 12.155000000000003,
+   "{\"l\":16}": 0.388,
+   "{\"l\":11}": 28.560000000000002,
+   "{\"l\":14}": 0.325,
+   "{\"l\":15}": 29.824
+  },
+  "traceMs": {
+   "Paint": 2.7,
+   "Layerize": 4,
+   "PaintArtifactCompositor::Update": 3.4,
+   "Commit": 33.1,
+   "UpdateLayer": 0.7,
+   "HitTest": 2.2,
+   "RasterTask": 81,
+   "FunctionCall": 21.2,
+   "PrePaint": 9.6,
+   "UpdateLayoutTree": 5.9,
+   "Layout": 2.7,
+   "EventDispatch": 0.2
+  },
+  "traceCount": {
+   "Paint": 6,
+   "Layerize": 284,
+   "PaintArtifactCompositor::Update": 4,
+   "Commit": 319,
+   "UpdateLayer": 68,
+   "HitTest": 10,
+   "RasterTask": 83,
+   "FunctionCall": 318,
+   "PrePaint": 319,
+   "UpdateLayoutTree": 3,
+   "Layout": 6,
+   "EventDispatch": 3
+  },
+  "mainThreadTasksOver50ms": 0,
+  "resizeEvents": 3,
+  "scrollEvents": 0,
+  "layers": {
+   "drawing": 0,
+   "biggest": [],
+   "totalMpx": 0
+  }
+ },
+ "focusJon_steady": {
+  "frames": 304,
+  "p50": 16.7,
+  "p95": 16.7,
+  "p99": 16.8,
+  "max": 33.4,
+  "over20ms": 1,
+  "over34ms": 0,
+  "longTasks": 0,
+  "longTaskMs": 0,
+  "pipeline": {
+   "?": 279
+  },
+  "paints": {},
+  "rasterByLayer": {},
+  "traceMs": {
+   "FunctionCall": 13.9,
+   "PrePaint": 6.3,
+   "Layerize": 0.3,
+   "Commit": 34.9,
+   "HitTest": 0.9,
+   "UpdateLayer": 0.8
+  },
+  "traceCount": {
+   "FunctionCall": 277,
+   "PrePaint": 281,
+   "Layerize": 252,
+   "Commit": 277,
+   "HitTest": 9,
+   "UpdateLayer": 29
+  },
+  "mainThreadTasksOver50ms": 0,
+  "resizeEvents": 0,
+  "scrollEvents": 0,
+  "layers": {
+   "drawing": 0,
+   "biggest": [],
+   "totalMpx": 0
+  }
+ }
+}
