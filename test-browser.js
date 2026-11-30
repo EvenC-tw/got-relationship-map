@@ -74,7 +74,7 @@ const TIMER=`window.__time=function(fn){var t0=performance.now();fn();var sync=p
   st.focusMs=await page.evaluate(w=>window.__time(()=>document.getElementById('n-'+w).click()),who);
   st.focus=await page.evaluate(()=>({open:document.body.classList.contains('ego-open'),center:document.querySelector('#egoC .nm').textContent,role:document.querySelector('#egoC .role').textContent,neighbours:document.querySelectorAll('#ego .ecard').length,
    houseCardsHiddenBehind:document.querySelectorAll('#houses .node').length,
-   rows:[...document.querySelectorAll('#ego .ecard')].map(c=>c.querySelector('.nm').textContent+'（'+c.querySelector('.en').textContent+'）：'+[...c.querySelectorAll('.elabel')].map(l=>l.firstChild.textContent).join('／')),small:[...document.querySelectorAll('#ego .ecard,#egoBack')].filter(b=>b.getBoundingClientRect().height<44).length,domElements:document.getElementsByTagName('*').length}));
+   rows:[...document.querySelectorAll('#ego .ecard')].map(c=>c.querySelector('.nm').textContent+'（'+c.querySelector('.hs').textContent+'）：'+[...c.querySelectorAll('.elabel')].map(l=>l.firstChild.textContent).join('／')),small:[...document.querySelectorAll('#ego .ecard,#egoBack')].filter(b=>b.getBoundingClientRect().height<44).length,domElements:document.getElementsByTagName('*').length}));
   st.focusGeom=await page.evaluate(GEOM,'ego');
   await page.screenshot({path:`${__dirname}/${tag}-focus-${who}.png`});
   await page.evaluate(()=>document.getElementById('ego').scrollTop=600);await page.waitForTimeout(200);

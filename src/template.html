@@ -11,6 +11,7 @@
 :root{
  --ink:#3a2312; --ink2:#5a3d24; --paper:#efdfba; --paper3:#f6ead0; --edge:#b8915a; --red:#8a1c1c;
  --serif:'Songti TC','Noto Serif TC','Noto Serif CJK TC','PingFang TC','Hiragino Mincho ProN','Source Han Serif TC',serif;
+ --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono','DejaVu Sans Mono',monospace;
  --hdr:150px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -30,7 +31,7 @@ button,select{font-family:inherit;color:inherit}
 header{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,rgba(236,218,178,.98),rgba(228,205,158,.98));border-bottom:2px solid var(--edge);box-shadow:0 3px 10px rgba(70,40,10,.25)}
 .titlebar{display:flex;align-items:baseline;gap:8px;padding:8px 14px 2px}
 h1{font-size:19px;margin:0;letter-spacing:.08em;font-weight:700}
-h1 small{font-size:12px;font-weight:400;color:var(--ink2);margin-left:4px}
+h1 small{font-family:var(--mono);font-size:13px;font-weight:400;letter-spacing:0;color:var(--ink2);margin-left:4px}
 @media (max-width:420px){h1 small{display:none}}
 .ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:4px 14px 6px}
 .sel{display:inline-flex;align-items:center}
@@ -77,11 +78,11 @@ select{min-height:44px;min-width:92px;font-size:16px;padding:6px 26px 6px 10px;b
 .legend .tip{grid-column:1/-1;color:var(--ink2)}
 /* default map: one column per house, family lines in the left gutter */
 section.house{position:relative;margin:14px 10px 6px;padding:6px 8px 10px;border-radius:12px;scroll-margin-top:calc(var(--hdr) + 8px);
- transition:opacity .35s, box-shadow .35s;border:1px solid rgba(120,80,35,.25);background:linear-gradient(180deg,rgba(255,248,228,.22),rgba(255,248,228,.06))}
+ transition:opacity .35s, box-shadow .35s;border:1px solid var(--hedge,rgba(120,80,35,.25));background:linear-gradient(180deg,rgba(255,248,228,.22),rgba(255,248,228,.06))}
 .hhead{display:flex;align-items:center;gap:10px;padding:4px 4px 8px;border-bottom:1px solid rgba(90,55,20,.3);margin-bottom:8px}
 .sigil{width:34px;height:34px;border-radius:50% 50% 46% 46%/40% 40% 60% 60%;border:2.5px solid;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex:0 0 auto}
 .hhead h2{margin:0;font-size:18px;letter-spacing:.06em}
-.hhead h2 small{font-size:12px;font-weight:400;color:var(--ink2);margin-left:6px}
+.hhead h2 small{font-family:var(--mono);font-size:13.5px;font-weight:400;letter-spacing:0;color:var(--ink2);margin-left:6px}
 .hhead .hsub{font-size:14px;color:var(--ink2)}
 .col{position:relative;--g:14px}
 .col svg.arcs{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
@@ -91,14 +92,16 @@ section.house{position:relative;margin:14px 10px 6px;padding:6px 8px 10px;border
 .av{width:38px;height:38px;border-radius:50%;border:2.5px solid;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex:0 0 auto}
 .nt{flex:1 1 auto;min-width:0}
 .nm{font-size:15px;font-weight:700;line-height:1.25}
-.en{font-size:12px;color:var(--ink2);font-style:italic;margin-left:6px;font-weight:400}
+.en{font-family:var(--mono);font-size:13.5px;line-height:1.35;color:var(--ink2);font-style:normal;letter-spacing:-.01em;margin-left:6px;font-weight:400;overflow-wrap:anywhere}
+.hs{font-size:12px;color:var(--ink2);font-style:italic;margin-left:6px;font-weight:400}
+.ego-center .en{display:block;margin-left:0;font-size:15px}
 .node .en{display:block;margin-left:0}
 .role{display:block;font-size:14px;line-height:1.4;margin-top:2px;color:#4a3220}
 .cnt{flex:0 0 auto;font-size:13px;color:var(--ink2);border:1px solid rgba(90,55,20,.4);border-radius:10px;padding:1px 7px;white-space:nowrap}
 .node.dead,.ecard.dead,.ego-center.dead{opacity:.55;filter:grayscale(.6)}
 .dead .nm::after{content:" †";color:var(--red)}
 section.house.focus{box-shadow:0 0 0 3px #b07a2a,0 0 22px rgba(176,122,42,.55)}
-footer{padding:18px 16px 40px;font-size:14px;color:var(--ink2);text-align:center}
+footer{padding:18px 16px 40px;font-size:14px;color:#2e1b0c;text-align:center}
 /* focused ego-network view */
 #ego{position:fixed;left:0;right:0;top:var(--hdr);bottom:0;z-index:35;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;
  background:linear-gradient(180deg,#f3e4c2,#ead4a6);padding:0 12px calc(30px + env(safe-area-inset-bottom))}
@@ -138,6 +141,15 @@ body.ego-open{overflow:hidden}
  .hbtn[aria-pressed="true"]:hover,.legbtn[aria-expanded="true"]:hover{background:#4a2e18}
  select:hover{border-color:var(--ink)}
 }
+/* house identity background: muted tint + faint watermark; only CSS vars change on switch, the watermark fades in via opacity */
+#hbg{position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(ellipse 95% 60% at 50% 34%,var(--ht1,transparent),transparent 78%),linear-gradient(180deg,var(--ht1b,transparent),var(--ht2,transparent))}
+#hbg .hmark{position:absolute;left:50%;top:calc(var(--hdr) + (100vh - var(--hdr)) * .5);width:min(84vw,440px);height:min(84vw,440px);transform:translate(-50%,-50%);
+ color:var(--hmark,#5a3d24);opacity:.085;animation:hbgIn .45s ease-out both}
+@keyframes hbgIn{from{opacity:0}to{opacity:.085}}
+@media (prefers-reduced-motion:reduce){#hbg .hmark{animation:none}}
+#map,footer{position:relative;z-index:1}
+#ego{background-image:linear-gradient(var(--ht1b,transparent),var(--ht1b,transparent)),linear-gradient(180deg,#f3e4c2,#ead4a6)}
 /* ---- desktop: house sidebar on the left, reading column in the middle, focused view as a right side panel ---- */
 @media (min-width:1024px){
  :root{--side:232px;--panel:min(600px,40vw)}
@@ -155,9 +167,11 @@ body.ego-open{overflow:hidden}
  .hhead h2{font-size:21px}
  .node{min-height:64px;padding:9px 12px}
  .nm{font-size:16px}.role{font-size:15px}
+ h1 small{font-size:14px}.hhead h2 small{font-size:15px}.en{font-size:14.5px}.ego-center .en{font-size:16px}
  body,body.ego-open{overflow:auto;padding-right:var(--panel)}
  #ego{display:block;left:auto;right:0;width:var(--panel);border-left:2px solid var(--edge);box-shadow:-6px 0 18px rgba(60,30,5,.25);padding:0 18px 30px}
  .ego-center .nm{font-size:21px}
+ #hbg .hmark{left:calc(var(--side) + (100vw - var(--side) - var(--panel)) / 2);width:min(520px,calc(100vw - var(--side) - var(--panel) - 80px));height:min(520px,calc(100vw - var(--side) - var(--panel) - 80px))}
  #ego:empty{display:flex;align-items:center;justify-content:center;text-align:center;padding:40px}
  #ego:empty::before{content:"點選任一人物\A這裡會顯示他的所有關係（含跨家族）";white-space:pre-line;font-size:17px;line-height:1.8;color:var(--ink2);border:1.5px dashed var(--edge);border-radius:14px;padding:28px 24px;background:rgba(255,250,235,.4)}
  .legend,#glossary{left:auto;right:16px;width:min(520px,calc(100vw - var(--side) - 32px))}
@@ -173,6 +187,7 @@ body.ego-open{overflow:hidden}
 </style>
 </head>
 <body>
+<div id="hbg" aria-hidden="true"></div>
 <header id="hdr">
  <div class="titlebar"><h1>維斯特洛人物關係圖<small>Game of Thrones</small></h1><button class="legbtn" id="glosBtn" aria-expanded="false" aria-controls="glossary">名詞</button><button class="legbtn" id="legBtn" aria-expanded="false" aria-controls="legend">圖例</button></div>
  <div class="ctrls">
@@ -239,7 +254,7 @@ function termsAt(cur){var c=ix(cur);return TERMS.filter(function(t){return ix(t.
 window.GOT={HOUSES:HOUSES,CHARS:CHARS,RELS:RELS,EPS:EPS,TERMS:TERMS,TERM_CATS:TERM_CATS,stateAt:stateAt,termsAt:termsAt,ix:ix};
 var $=function(id){return document.getElementById(id);};
 var selS=$('selS'),selE=$('selE'),houseBar=$('housebar'),housesEl=$('houses'),egoEl=$('ego');
-var cur=[1,3],S=null,selected=null,focusTimer=null,curHouse=null,HKEY='gotmap.house.v1';
+var cur=[1,1],S=null,selected=null,focusTimer=null,curHouse=null,HKEY='gotmap.house.v1';
 try{curHouse=localStorage.getItem(HKEY);}catch(e){}
 function shownHouses(){return S.houses.filter(function(h){return h.id===curHouse;});}
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&EPS[sv[0]]&&sv[1]>=1&&sv[1]<=EPS[sv[0]])cur=[sv[0],sv[1]];}catch(e){}
@@ -279,7 +294,41 @@ function apply(){
  if(selected){if(S.vis[selected])renderEgo(selected,false);else closeEgo();}
  updateStats();
 }
+// ---- house background: muted tint + faint hand-drawn sigil watermark (simple original shapes, not copied art) ----
+function starPts(n,r1,r2,cx,cy,rot){var p=[];for(var i=0;i<n*2;i++){var r=i%2?r2:r1,a=(rot||0)+Math.PI*i/n-Math.PI/2;p.push((cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1));}return 'M'+p.join(' L')+'Z';}
+function circ(cx,cy,r){return 'M'+(cx-r)+' '+cy+'a'+r+' '+r+' 0 1 0 '+(2*r)+' 0a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0Z';}
+var SIG_F=function(d){return '<path fill-rule="evenodd" d="'+d+'"/>';},SIG_S=function(d,w){return '<path fill="none" stroke="currentColor" stroke-width="'+(w||7)+'" stroke-linecap="round" stroke-linejoin="round" d="'+d+'"/>';};
+var SIGILS={
+ stark:function(){return SIG_F('M100 172L70 130L46 120L40 72L28 22L72 56L100 50L128 56L172 22L160 72L154 120L130 130Z M70 86L90 96L72 101Z M130 86L110 96L128 101Z M90 138L110 138L100 152Z');},
+ lannister:function(){return SIG_F(starPts(18,92,66,100,100)+' '+circ(100,100,48)+' M78 88L94 92L80 98Z M122 88L106 92L120 98Z M88 112L112 112L100 126Z');},
+ baratheon:function(){return SIG_F('M100 178L84 132L78 104L58 94L70 84L88 88L100 80L112 88L130 84L142 94L122 104L116 132Z')+SIG_S('M88 84C72 60 62 40 68 14M76 58L50 46M70 36L48 20M112 84C128 60 138 40 132 14M124 58L150 46M130 36L152 20');},
+ targaryen:function(){return SIG_F('M56 176Q100 124 144 176Z M64 160L16 104L30 160Z M136 160L184 104L170 160Z M30 66L52 58L44 80Z M100 22L114 40L86 40Z M170 66L148 58L156 80Z')+SIG_S('M82 156Q58 110 44 72M100 146Q100 92 100 40M118 156Q142 110 156 72',9);},
+ arryn:function(){return SIG_F(circ(100,96,74)+' '+circ(122,84,66))+SIG_F('M52 124L100 150L148 124L124 128L100 138L76 128Z M100 112L110 128L100 140L90 128Z');},
+ tully:function(){return SIG_F('M34 128Q92 46 164 88Q112 132 34 128Z M34 128L10 100L14 152Z '+circ(144,90,5))+SIG_S('M16 172Q46 156 76 172T136 172T196 172',6);},
+ greyjoy:function(){return SIG_F('M66 82Q100 14 134 82Q134 112 100 118Q66 112 66 82Z '+circ(86,86,6)+' '+circ(114,86,6))+SIG_S('M72 112Q48 138 66 166Q76 184 52 190M86 116Q78 150 92 172Q100 188 84 194M114 116Q122 150 108 172Q100 188 116 194M128 112Q152 138 134 166Q124 184 148 190M68 104Q34 116 30 150M132 104Q166 116 170 150',8);},
+ martell:function(){return SIG_F(starPts(16,74,50,100,100)+' '+circ(100,100,34))+SIG_S('M26 174L164 36',8)+SIG_F('M176 24L150 34L166 50Z');},
+ tyrell:function(){var d='';for(var i=0;i<5;i++){var a=Math.PI*2*i/5-Math.PI/2;d+=circ(+(100+40*Math.cos(a)).toFixed(1),+(86+40*Math.sin(a)).toFixed(1),30)+' ';}return '<path d="'+d+'"/>'+SIG_S('M100 86m-16 0a16 16 0 1 0 32 0a16 16 0 1 0-32 0',5)+SIG_S('M100 130Q96 160 104 194M102 160Q124 150 136 160Q120 172 102 166',7);},
+ bolton:function(){return SIG_S('M40 20L160 180M160 20L40 180',5)+SIG_F(circ(100,158,15))+SIG_S('M100 142L100 70M100 128L58 152M100 128L142 152M100 70L56 30M100 70L144 30',10);},
+ frey:function(){return SIG_F('M34 178L34 70L30 70L30 50L40 50L40 60L48 60L48 50L58 50L58 60L66 60L66 50L76 50L76 70L72 70L72 178Z M128 178L128 70L124 70L124 50L134 50L134 60L142 60L142 50L152 50L152 60L160 60L160 50L170 50L170 70L166 70L166 178Z M72 124Q100 100 128 124L128 140L72 140Z')+SIG_S('M20 190Q60 180 100 190T180 190',5);},
+ nw:function(){var d='';for(var r=0;r<5;r++)for(var c=-1;c<5;c++){var x=24+c*40+(r%2?20:0),y=60+r*22;var x0=Math.max(24,x),x1=Math.min(176,x+36);if(x1-x0>8)d+='M'+x0+' '+y+'H'+x1+'V'+(y+18)+'H'+x0+'Z';}return SIG_F(d);},
+ free:function(){return SIG_F('M8 176L68 72L128 176Z M76 176L132 88L192 176Z M54 96L68 72L82 96L74 92L68 100L62 92Z');},
+ court:function(){var s='';for(var i=0;i<11;i++){var a=(-75+15*i)*Math.PI/180;s+='M100 150L'+(100+92*Math.sin(a)).toFixed(1)+' '+(150-92*Math.cos(a)).toFixed(1);}return SIG_S(s,5)+SIG_F('M60 140H140V164H60Z M68 164H80V192H68Z M120 164H132V192H120Z');},
+ other:function(){return SIG_F(starPts(8,86,20,100,100)+' '+circ(100,100,10))+SIG_S(circ(100,100,62).replace(/Z$/,''),3);}
+};
+function hexRgb(h){h=h.replace('#','');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16);});}
+function mixRgb(a,b,t){return a.map(function(v,i){return Math.round(v*(1-t)+b[i]*t);});}
+var hbgEl=null,hbgFor=null;
+function applyHouseTheme(id){
+ if(id===hbgFor||!HMAP[id])return;hbgFor=id;var h=HMAP[id];
+ var grey=[140,130,116],m1=mixRgb(hexRgb(h.c1),grey,.42),m2=mixRgb(hexRgb(h.c2),grey,.5),mk=mixRgb(m1,[58,35,18],.3);
+ var rs=document.documentElement.style;
+ rs.setProperty('--ht1','rgba('+m1+',.22)');rs.setProperty('--ht1b','rgba('+m1+',.09)');rs.setProperty('--ht2','rgba('+m2+',.1)');rs.setProperty('--hedge','rgba('+m1+',.45)');rs.setProperty('--hmark','rgb('+mk+')');
+ if(!hbgEl)hbgEl=document.getElementById('hbg');
+ hbgEl.setAttribute('data-h',id);
+ hbgEl.innerHTML='<svg class="hmark" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true" focusable="false">'+(SIGILS[id]||SIGILS.other)()+'</svg>';
+}
 function renderHouse(){
+ applyHouseTheme(curHouse);
  var html='';
  shownHouses().forEach(function(h){
   var members=S.list.filter(function(o){return o.house===h.id;});
@@ -349,13 +398,13 @@ function renderEgo(id,scrollTop){
  rows.sort(function(a,b){return TYPE_ORDER[a.type]-TYPE_ORDER[b.type]||a.rels[0].i-b.rels[0].i;});
  var n=rows.length,ntypes={};rows.forEach(function(r){ntypes[r.type]=1;});var L=n?(26+Object.keys(ntypes).length*EGO_STEP):0;
  var html='<div class="ego-top"><button class="back" id="egoBack">'+(isDesk()?'✕ 關閉':'‹ 返回全圖')+'</button><span class="t">以此人為中心・點其他人可換中心</span></div>';
- html+='<div class="ego-center'+(o.dead?' dead':'')+'" id="egoC">'+avHTML(o)+'<div><div class="nm">'+esc(c.zh)+'</div><div class="meta">'+esc(c.en)+'</div><div class="meta">'+esc(h.zh)+'・'+status+'</div><div class="role">'+esc(o.role)+'</div></div></div>';
+ html+='<div class="ego-center'+(o.dead?' dead':'')+'" id="egoC">'+avHTML(o)+'<div><div class="nm">'+esc(c.zh)+'</div><div class="en">'+esc(c.en)+'</div><div class="meta">'+esc(h.zh)+'・'+status+'</div><div class="role">'+esc(o.role)+'</div></div></div>';
  html+='<div class="ego-net" id="egoNet" style="--L:'+L+'px"><svg id="egoSvg"></svg>';
  if(!n)html+='<div class="empty">目前進度下，這個人物還沒有已揭露的關係。</div>';
  var lastType=null;
  rows.forEach(function(row){var p=S.vis[row.id];
   if(row.type!==lastType){html+='<div class="egrp" style="margin-left:'+L+'px">'+sample(row.type)+TYPE_ZH[row.type]+'</div>';lastType=row.type;}
-  html+='<button class="ecard'+(p.dead?' dead':'')+'" data-go="'+row.id+'" data-type="'+row.type+'">'+avHTML(p)+'<span class="nt"><span class="elabels">'+row.rels.map(function(r){return '<span class="elabel">'+esc(r.label)+'<em>'+TYPE_ZH[r.type]+'</em></span>';}).join('')+'</span><span class="nm">'+esc(p.c.zh)+'</span><span class="en">'+esc(HMAP[p.house].zh)+'</span><span class="role">'+esc(p.role)+'</span></span></button>';
+  html+='<button class="ecard'+(p.dead?' dead':'')+'" data-go="'+row.id+'" data-type="'+row.type+'">'+avHTML(p)+'<span class="nt"><span class="elabels">'+row.rels.map(function(r){return '<span class="elabel">'+esc(r.label)+'<em>'+TYPE_ZH[r.type]+'</em></span>';}).join('')+'</span><span class="nm">'+esc(p.c.zh)+'</span><span class="hs">'+esc(HMAP[p.house].zh)+'</span><span class="role">'+esc(p.role)+'</span></span></button>';
  });
  html+='</div><div class="ego-hist"><h3>經歷（至'+epTxt(cur)+'）</h3><ul class="hist"><li><span>'+epTxt(c.introduced)+'</span>登場</li>';
  o.hist.forEach(function(r){html+='<li><span>'+epTxt(r.from)+'</span>'+esc(r.text)+'</li>';});
