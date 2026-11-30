@@ -60,3 +60,8 @@ cp got-relationship-map.html index.html
 ## 像素頭像 v2
 - 32×32 格手繪像素頭像（程式繪製、內嵌 SVG，依顏色以水平 run 合併成 path），含臉部明暗、膚色、眼眉、髮型輪廓、鬍子與肩部服裝。
 - 外觀隨集數切換並受防雷鎖定；邊框為家族色，已死亡角色轉為灰階。
+
+## 照片像素頭像（v3）
+- 每位角色改用演員真實照片：裁切臉部後縮成 48×48 像素、28 色（`portraits/` 內的 Python 流程：fetch → candidates → pick → render → build_portraits）。
+- 照片優先取自 Wikimedia Commons 自由授權圖；作者、授權與來源網址記錄在 `portraits/credits.json`，並在頁尾「關於／資料來源 → 頭像來源」依目前進度顯示（未登場角色不列出）。
+- 只有換角的角色才有第二張照片，同樣受防雷鎖定；死亡角色以灰階顯示，邊框維持家族色。沒有合適照片的角色沿用自繪像素頭像。

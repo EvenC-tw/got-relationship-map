@@ -6,7 +6,7 @@ const go=async(w,h,m,ep,house,who,name)=>{const ctx=await b.newContext({viewport
  await p.goto('file://'+__dirname+'/got-relationship-map.html');await p.waitForTimeout(2600);
  if(who){await p.evaluate(i=>document.getElementById('n-'+i).click(),who);await p.waitForTimeout(400);}
  await p.screenshot({path:__dirname+'/'+name});await ctx.close();};
-await go(390,844,true,[1,3],'stark',null,'avatars-v2-phone-s1e3-stark.png');
-await go(390,844,true,[1,3],'nw','jon','avatars-v2-phone-s1e3-focus-jon.png');
-await go(1440,900,false,[1,3],'lannister','tyrion','avatars-v2-desktop-1440-s1e3-lannister.png');
+await go(390,844,true,[1,3],'stark',null,'portraits-phone-s1e3-stark.png');
+await go(390,844,true,[1,3],'nw','jon','portraits-phone-s1e3-focus-jon.png');
+await go(1440,900,false,[1,3],'lannister','tyrion','portraits-desktop-1440-s1e3-lannister.png');
 await b.close();})();

@@ -1,0 +1,1427 @@
+[
+ {
+  "id": "ned",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Sean Bean",
+  "free": true,
+  "title": "Sean Bean TIFF 2015.jpg",
+  "author": "Bill Ingalls",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Sean_Bean_TIFF_2015.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "catelyn",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Michelle Fairley",
+  "free": true,
+  "title": "Michelle Fairley by Gage Skidmore 2.jpg",
+  "author": "Gage Skidmore",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Michelle_Fairley_by_Gage_Skidmore_2.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "robb",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Richard Madden",
+  "free": true,
+  "title": "Richard Madden 2009 cropped.jpg",
+  "author": "Jac Mac from Northern Ireland",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Richard_Madden_2009_cropped.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "sansa",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Sophie Turner",
+  "free": true,
+  "title": "Sophie Turner SDCC 2014 (cropped).jpg",
+  "author": "Gage Skidmore",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sophie_Turner_SDCC_2014_(cropped).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "arya",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Maisie Williams",
+  "free": true,
+  "title": "Maisie Williams 2011.jpg",
+  "author": "Jac Mac from Scotland",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Maisie_Williams_2011.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "bran",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Isaac Hempstead Wright",
+  "free": true,
+  "title": "Isaac Hempstead-Wright (November 2011).jpg",
+  "author": "Tamara Craiu",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Isaac_Hempstead-Wright_(November_2011).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "rickon",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Art Parkinson",
+  "free": false,
+  "title": "Rickon_Stark_s1_having_fun.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Rickon_Stark_s1_having_fun.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "jon",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Kit Harington",
+  "free": true,
+  "title": "Kit Harington Comic-Con 2011.jpg",
+  "author": "Hilary from United Kingdom",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kit_Harington_Comic-Con_2011.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "lyanna",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Aisling Franciosi",
+  "free": true,
+  "title": "Aisling Franciosi (cropped1).jpg",
+  "author": "Mark McCaughrean",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aisling_Franciosi_(cropped1).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "luwin",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Donald Sumpter",
+  "free": true,
+  "title": "Donald Sumpter.jpg",
+  "author": "Ian Smith from London, England",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Donald_Sumpter.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "rodrik",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Ron Donachie",
+  "free": true,
+  "title": "Ron Donachie.jpg",
+  "author": "Nick Brooker",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ron_Donachie.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "hodor",
+  "from": [
+   1,
+   3
+  ],
+  "actor": "Kristian Nairn",
+  "free": true,
+  "title": "Kristian Nairn (28472942792).jpg",
+  "author": "Gage Skidmore from Peoria, AZ, United States of America",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kristian_Nairn_(28472942792).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "osha",
+  "from": [
+   1,
+   5
+  ],
+  "actor": "Natalia Tena",
+  "free": true,
+  "title": "Natalia Tena 2012 cropped.jpg",
+  "author": "Eva Rinaldi",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Natalia_Tena_2012_cropped.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "talisa",
+  "from": [
+   2,
+   4
+  ],
+  "actor": "Oona Chaplin",
+  "free": true,
+  "title": "Oona Chaplin.png",
+  "author": "Kmhkmh",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Oona_Chaplin.png",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "jojen",
+  "from": [
+   3,
+   2
+  ],
+  "actor": "Thomas Brodie-Sangster",
+  "free": true,
+  "title": "Thomas Brodie-Sangster by Gage Skidmore 2.jpg",
+  "author": "Gage Skidmore",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Thomas_Brodie-Sangster_by_Gage_Skidmore_2.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "meera",
+  "from": [
+   3,
+   2
+  ],
+  "actor": "Ellie Kendrick",
+  "free": true,
+  "title": "Ellie Kendrick in 2018.jpg",
+  "author": "Malachi108",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ellie_Kendrick_in_2018.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "lyannam",
+  "from": [
+   6,
+   7
+  ],
+  "actor": "Bella Ramsey",
+  "free": true,
+  "title": "Bella Ramsey at the 2022 TIFF Premiere of Catherine Called Birdy (52358884651) (cropped).jpg",
+  "author": "GabboT",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bella_Ramsey_at_the_2022_TIFF_Premiere_of_Catherine_Called_Birdy_(52358884651)_(cropped).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "tywin",
+  "from": [
+   1,
+   7
+  ],
+  "actor": "Charles Dance",
+  "free": true,
+  "title": "Charles dance gcc 2018.jpg",
+  "author": "German Comic Con",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Charles_dance_gcc_2018.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "cersei",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Lena Headey",
+  "free": true,
+  "title": "Headey, Lena (2007).jpg",
+  "author": "pinguino k from North Hollywood, USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Headey,_Lena_(2007).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "jaime",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Nikolaj Coster-Waldau",
+  "free": true,
+  "title": "Nikolaj Coster-Waldau 2012 (cropped).jpg",
+  "author": "Peabody Awards",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nikolaj_Coster-Waldau_2012_(cropped).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "tyrion",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Peter Dinklage",
+  "free": true,
+  "title": "Peter Dinklage (9348075009).jpg",
+  "author": "Gage Skidmore from Peoria, AZ, United States of America",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Peter_Dinklage_(9348075009).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "joffrey",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Jack Gleeson",
+  "free": true,
+  "title": "Jack Gleeson (August 2012).jpg",
+  "author": "Verónica Paz",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jack_Gleeson_(August_2012).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "myrcella",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Aimee Richardson",
+  "free": true,
+  "title": "Aimee Richardson by Gage Skidmore.jpg",
+  "author": "Gage Skidmore",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aimee_Richardson_by_Gage_Skidmore.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "myrcella",
+  "from": [
+   5,
+   4
+  ],
+  "actor": "Nell Tiger Free",
+  "free": true,
+  "title": "Nell Tiger Free 2.jpg",
+  "author": "Amy Martin Photography",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nell_Tiger_Free_2.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "tommen",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Callum Wharry",
+  "free": false,
+  "title": "TommenSeason2Cropped.PNG",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:TommenSeason2Cropped.PNG",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "tommen",
+  "from": [
+   4,
+   3
+  ],
+  "actor": "Dean-Charles Chapman",
+  "free": true,
+  "title": "Dean-Charles Chapman - Comic Con Germany 2022 - 253 (cropped).jpg",
+  "author": "Raboe001",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dean-Charles_Chapman_-_Comic_Con_Germany_2022_-_253_(cropped).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "robert",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Mark Addy",
+  "free": true,
+  "title": "Mark Addy.JPG",
+  "author": "Caporaletti1983",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Mark_Addy.JPG",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "renly",
+  "from": [
+   1,
+   3
+  ],
+  "actor": "Gethin Anthony",
+  "free": true,
+  "title": "Gethin anthony 2019 1.jpg",
+  "author": "German Comic Con",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gethin_anthony_2019_1.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "stannis",
+  "from": [
+   2,
+   1
+  ],
+  "actor": "Stephen Dillane",
+  "free": true,
+  "title": "Stephen Dillane at Dinard 2012.jpg",
+  "author": "Tiphaine Buccino",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stephen_Dillane_at_Dinard_2012.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "selyse",
+  "from": [
+   3,
+   5
+  ],
+  "actor": "Tara Fitzgerald",
+  "free": true,
+  "title": "Tara Fitzgerald (cropped).jpg",
+  "author": "Tracy Howl from London, UK",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tara_Fitzgerald_(cropped).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "shireen",
+  "from": [
+   3,
+   5
+  ],
+  "actor": "Kerry Ingram",
+  "free": true,
+  "title": "Kerry Ingram.jpg",
+  "author": "Mark Oliver",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kerry_Ingram.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "davos",
+  "from": [
+   2,
+   1
+  ],
+  "actor": "Liam Cunningham",
+  "free": true,
+  "title": "Liam Cunningham.jpg",
+  "author": "Floris Looijesteijn",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Liam_Cunningham.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "melisandre",
+  "from": [
+   2,
+   1
+  ],
+  "actor": "Carice van Houten",
+  "free": true,
+  "title": "Carice van Houten 2013-2 vágott.jpeg",
+  "author": "Floris Looijesteijn",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Carice_van_Houten_2013-2_v%C3%A1gott.jpeg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "gendry",
+  "from": [
+   1,
+   4
+  ],
+  "actor": "Joe Dempsie",
+  "free": true,
+  "title": "Joseph Dempsie lkkkkkkkkkkkkkl.jpg",
+  "author": "Imanolvillegas",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Joseph_Dempsie_lkkkkkkkkkkkkkl.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "dany",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Emilia Clarke",
+  "free": true,
+  "title": "Emilia Clarke (9347957209) (cropped).jpg",
+  "author": "Gage Skidmore",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Emilia_Clarke_(9347957209)_(cropped).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "viserys",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Harry Lloyd",
+  "free": true,
+  "title": "Harry Lloyd 2010.jpg",
+  "author": "https://www.flickr.com/photos/kstatelibrarian/",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Harry_Lloyd_2010.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "rhaegar",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Wilf Scolding",
+  "free": true,
+  "title": "Wilf scolding 2021 1.jpg",
+  "author": "German Comic Con",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wilf_scolding_2021_1.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "aerys",
+  "from": [
+   1,
+   2
+  ],
+  "actor": "David Rintoul",
+  "free": true,
+  "title": "David Rintoul (7 Avril 2009) cropped.jpg",
+  "author": "John Thaxter",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:David_Rintoul_(7_Avril_2009)_cropped.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "drogo",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Jason Momoa",
+  "free": true,
+  "title": "FSC2014 - Jason Momoa Q&A panel 25.jpg",
+  "author": "Super Festivals",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:FSC2014_-_Jason_Momoa_Q%26A_panel_25.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "jorah",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Iain Glen",
+  "free": true,
+  "title": "Iain Glen.jpg",
+  "author": "uberpixelphoto (Alan Chang)",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Iain_Glen.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "missandei",
+  "from": [
+   3,
+   4
+  ],
+  "actor": "Nathalie Emmanuel",
+  "free": true,
+  "title": "Nathalie Emmanuel.JPG",
+  "author": "JonasDiekmann",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nathalie_Emmanuel.JPG",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "greyworm",
+  "from": [
+   3,
+   5
+  ],
+  "actor": "Jacob Anderson",
+  "free": true,
+  "title": "Jacob Anderson (35770966150).jpg",
+  "author": "Gage Skidmore from Peoria, AZ, United States of America",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jacob_Anderson_(35770966150).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "daario",
+  "from": [
+   3,
+   8
+  ],
+  "actor": "Ed Skrein",
+  "free": true,
+  "title": "Ed Skrein (21366540989).jpg",
+  "author": "Gordon Correll",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ed_Skrein_(21366540989).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "daario",
+  "from": [
+   4,
+   1
+  ],
+  "actor": "Michiel Huisman",
+  "free": true,
+  "title": "Michielhuisman2015 (cropped).jpg",
+  "author": "Sebahed at English Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Michielhuisman2015_(cropped).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "barristan",
+  "from": [
+   1,
+   4
+  ],
+  "actor": "Ian McElhinney",
+  "free": true,
+  "title": "Ian McElhinney.jpg",
+  "author": "Sam from UK",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ian_McElhinney.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "jonarryn",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "John Standing",
+  "free": true,
+  "title": "Sir John Standing.jpg",
+  "author": "Allan warren",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sir_John_Standing.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "lysa",
+  "from": [
+   1,
+   5
+  ],
+  "actor": "Kate Dickie",
+  "free": true,
+  "title": "Kate Dickie (34879082364).jpg",
+  "author": "Gage Skidmore from Peoria, AZ, United States of America",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kate_Dickie_(34879082364).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "robin",
+  "from": [
+   1,
+   5
+  ],
+  "actor": "Lino Facioli",
+  "free": true,
+  "title": "Lino Facioli.jpg",
+  "author": "Pete Bartlett from London, UK",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lino_Facioli.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "edmure",
+  "from": [
+   3,
+   3
+  ],
+  "actor": "Tobias Menzies",
+  "free": true,
+  "title": "Outlander premiere episode screening at 92nd Street Y in New York 17 (crop).jpg",
+  "author": "Christine Ring",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Outlander_premiere_episode_screening_at_92nd_Street_Y_in_New_York_17_(crop).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "blackfish",
+  "from": [
+   3,
+   3
+  ],
+  "actor": "Clive Russell",
+  "free": true,
+  "title": "Clive Russell.jpg",
+  "author": "CelebHeights.com",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Clive_Russell.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "theon",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Alfie Allen",
+  "free": true,
+  "title": "Alfie Allen 2009.jpg",
+  "author": "Jac Mac from Scotland",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Alfie_Allen_2009.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "balon",
+  "from": [
+   2,
+   2
+  ],
+  "actor": "Patrick Malahide",
+  "free": true,
+  "title": "Patrick Malahide in 2012.png",
+  "author": "Simon Richards",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Patrick_Malahide_in_2012.png",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "yara",
+  "from": [
+   2,
+   2
+  ],
+  "actor": "Gemma Whelan",
+  "free": true,
+  "title": "Gemma Whelan (cropped).jpg",
+  "author": "PPL Projects - www.pplphotography.nl",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gemma_Whelan_(cropped).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "euron",
+  "from": [
+   6,
+   2
+  ],
+  "actor": "Pilou Asbæk",
+  "free": true,
+  "title": "Ghost In The Shell World Premiere Red Carpet- Pilou Asbæk (36734941733).jpg",
+  "author": "Dick Thomas Johnson from Tokyo, Japan",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ghost_In_The_Shell_World_Premiere_Red_Carpet-_Pilou_Asb%C3%A6k_(36734941733).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "oberyn",
+  "from": [
+   4,
+   1
+  ],
+  "actor": "Pedro Pascal",
+  "free": true,
+  "title": "Pedro Pascal SDCC 2014.jpg",
+  "author": "Gage Skidmore",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pedro_Pascal_SDCC_2014.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "ellaria",
+  "from": [
+   4,
+   1
+  ],
+  "actor": "Indira Varma",
+  "free": true,
+  "title": "Stuttgart 2022 -Comic Con Germany-Indira Varma- by-RaBoe 001 (cropped).jpg",
+  "author": "Raboe001",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stuttgart_2022_-Comic_Con_Germany-Indira_Varma-_by-RaBoe_001_(cropped).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "doran",
+  "from": [
+   5,
+   2
+  ],
+  "actor": "Alexander Siddig",
+  "free": true,
+  "title": "Alexander Siddig in Toronto Film Festival (2012).jpg",
+  "author": "GabboT",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Alexander_Siddig_in_Toronto_Film_Festival_(2012).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "trystane",
+  "from": [
+   5,
+   6
+  ],
+  "actor": "Toby Sebastian",
+  "free": true,
+  "title": "Toby Sebastian.jpg",
+  "author": "Paul Easton",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Toby_Sebastian.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "olenna",
+  "from": [
+   3,
+   2
+  ],
+  "actor": "Diana Rigg",
+  "free": true,
+  "title": "Diana Rigg signing an autograph in 2011.jpg",
+  "author": "BennyOnTheLoose",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Diana_Rigg_signing_an_autograph_in_2011.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "margaery",
+  "from": [
+   2,
+   3
+  ],
+  "actor": "Natalie Dormer",
+  "free": true,
+  "title": "Natalie Dormer (8464853890).jpg",
+  "author": "Sean Reynolds from Liverpool, United Kingdom",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Natalie_Dormer_(8464853890).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "loras",
+  "from": [
+   1,
+   4
+  ],
+  "actor": "Finn Jones",
+  "free": true,
+  "title": "Finn Jones 2014.jpg",
+  "author": "Sam",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Finn_Jones_2014.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "roose",
+  "from": [
+   2,
+   4
+  ],
+  "actor": "Michael McElhatton",
+  "free": true,
+  "title": "Michael McElhatton at diff 2012.jpg",
+  "author": "Dublin Film Festival",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Michael_McElhatton_at_diff_2012.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "ramsay",
+  "from": [
+   3,
+   10
+  ],
+  "actor": "Iwan Rheon",
+  "free": true,
+  "title": "Iwan Rheon.jpg",
+  "author": "Paul Bird",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Iwan_Rheon.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "walder",
+  "from": [
+   1,
+   9
+  ],
+  "actor": "David Bradley",
+  "free": true,
+  "title": "David Bradley (9365437728).jpg",
+  "author": "Gage Skidmore from Peoria, AZ, United States of America",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:David_Bradley_(9365437728).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "jeor",
+  "from": [
+   1,
+   3
+  ],
+  "actor": "James Cosmo",
+  "free": true,
+  "title": "James Cosmo 2014 (cropped).jpg",
+  "author": "Patrick Subotkiewiez",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:James_Cosmo_2014_(cropped).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "sam",
+  "from": [
+   1,
+   4
+  ],
+  "actor": "John Bradley",
+  "free": true,
+  "title": "John Bradley by Gage Skidmore.jpg",
+  "author": "Gage Skidmore",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Bradley_by_Gage_Skidmore.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "aemon",
+  "from": [
+   1,
+   5
+  ],
+  "actor": "Peter Vaughan",
+  "free": false,
+  "title": "Aemon-Castle-Black.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Aemon-Castle-Black.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "thorne",
+  "from": [
+   1,
+   3
+  ],
+  "actor": "Owen Teale",
+  "free": true,
+  "title": "Owen Teale 2.jpg",
+  "author": "Sam from UK",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Owen_Teale_2.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "benjen",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Joseph Mawle",
+  "free": true,
+  "title": "Joseph Mawle in Shell 2012.jpg",
+  "author": "Dublin International Film Festival",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Joseph_Mawle_in_Shell_2012.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "mance",
+  "from": [
+   3,
+   1
+  ],
+  "actor": "Ciarán Hinds",
+  "free": true,
+  "title": "Ciarán Hinds in 2022.jpg",
+  "author": "WelcomeScreenUK",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ciar%C3%A1n_Hinds_in_2022.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "tormund",
+  "from": [
+   3,
+   1
+  ],
+  "actor": "Kristofer Hivju",
+  "free": true,
+  "title": "Kristofer Hivju faceshot.jpg",
+  "author": "Patrik Nygren",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kristofer_Hivju_faceshot.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "ygritte",
+  "from": [
+   2,
+   6
+  ],
+  "actor": "Rose Leslie",
+  "free": true,
+  "title": "Rose Leslie (March 2013) (headshot).jpg",
+  "author": "Suzi Pratt",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rose_Leslie_(March_2013)_(headshot).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "craster",
+  "from": [
+   2,
+   2
+  ],
+  "actor": "Robert Pugh",
+  "free": false,
+  "title": "CrasterHD3x03.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:CrasterHD3x03.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "gilly",
+  "from": [
+   2,
+   2
+  ],
+  "actor": "Hannah Murray",
+  "free": true,
+  "title": "Hannah Murray by Gage Skidmore.jpg",
+  "author": "Gage Skidmore",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hannah_Murray_by_Gage_Skidmore.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "varys",
+  "from": [
+   1,
+   3
+  ],
+  "actor": "Conleth Hill",
+  "free": true,
+  "title": "Conleth Hill (28472857502).jpg",
+  "author": "Gage Skidmore from Peoria, AZ, United States of America",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Conleth_Hill_(28472857502).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "littlefinger",
+  "from": [
+   1,
+   3
+  ],
+  "actor": "Aidan Gillen",
+  "free": true,
+  "title": "Aidan Gillen.jpg",
+  "author": "Raura",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aidan_Gillen.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "pycelle",
+  "from": [
+   1,
+   3
+  ],
+  "actor": "Julian Glover",
+  "free": true,
+  "title": "Julian Glover at Noris Force Con (cropped).jpg",
+  "author": "User:Jo!Hannes",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Julian_Glover_at_Noris_Force_Con_(cropped).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "hound",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Rory McCann",
+  "free": true,
+  "title": "Rory McCann (January 2013).jpg",
+  "author": "Claire Firkins",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rory_McCann_(January_2013).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "mountain",
+  "from": [
+   1,
+   4
+  ],
+  "actor": "Conan Stevens",
+  "free": true,
+  "title": "Conan Stevens (2012).jpg",
+  "author": "DatarkNZ from Tauranga, New Zealand",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Conan_Stevens_(2012).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "mountain",
+  "from": [
+   2,
+   1
+  ],
+  "actor": "Ian Whyte",
+  "free": true,
+  "title": "Ian Whyte 2013.jpg",
+  "author": "Michael Koschinski",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ian_Whyte_2013.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "mountain",
+  "from": [
+   4,
+   7
+  ],
+  "actor": "Hafþór Júlíus Björnsson",
+  "free": true,
+  "title": "Björnsson Arnold Classic 2017 (cropped).jpg",
+  "author": "Paula R. Lively from Zanesville",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bj%C3%B6rnsson_Arnold_Classic_2017_(cropped).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "bronn",
+  "from": [
+   1,
+   4
+  ],
+  "actor": "Jerome Flynn",
+  "free": true,
+  "title": "Jerome Flynn 2013 (cropped).jpg",
+  "author": "dalekhelen",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jerome_Flynn_2013_(cropped).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "shae",
+  "from": [
+   1,
+   8
+  ],
+  "actor": "Sibel Kekilli",
+  "free": true,
+  "title": "Sibel Kekilli (Berlinale 2012) 3.jpg",
+  "author": "Siebbi",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sibel_Kekilli_(Berlinale_2012)_3.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "brienne",
+  "from": [
+   2,
+   3
+  ],
+  "actor": "Gwendoline Christie",
+  "free": true,
+  "title": "Gwendoline Christie.jpg",
+  "author": "Gage Skidmore",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gwendoline_Christie.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "podrick",
+  "from": [
+   2,
+   3
+  ],
+  "actor": "Daniel Portman",
+  "free": true,
+  "title": "Daniel Portman GCCDORTMUND 2016 (cropped-J1).JPG",
+  "author": "Rogi Lensing",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Daniel_Portman_GCCDORTMUND_2016_(cropped-J1).JPG",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "syrio",
+  "from": [
+   1,
+   3
+  ],
+  "actor": "Miltos Yerolemou",
+  "free": true,
+  "title": "Miltos Yerolemou 2.jpg",
+  "author": "Roger Murmann from Eppertshausen, Deutschland",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Miltos_Yerolemou_2.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "qyburn",
+  "from": [
+   3,
+   5
+  ],
+  "actor": "Anton Lesser",
+  "free": true,
+  "title": "Anton Lesser (2011).jpg",
+  "author": "Philip Vial",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Anton_Lesser_(2011).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "beric",
+  "from": [
+   3,
+   5
+  ],
+  "actor": "Richard Dormer",
+  "free": true,
+  "title": "Richard Dormer (2009) (headshot).jpg",
+  "author": "nico fell photography from Northern Ireland",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Richard_Dormer_(2009)_(headshot).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "thoros",
+  "from": [
+   3,
+   5
+  ],
+  "actor": "Paul Kaye",
+  "free": true,
+  "title": "Paul Kaye in 2018.jpg",
+  "author": "Malachi108",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Paul_Kaye_in_2018.jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "jaqen",
+  "from": [
+   2,
+   2
+  ],
+  "actor": "Tom Wlaschiha",
+  "free": true,
+  "title": "Tom Wlaschiha June 2013 (headshot).jpg",
+  "author": "Frantogian",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tom_Wlaschiha_June_2013_(headshot).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "sparrow",
+  "from": [
+   5,
+   3
+  ],
+  "actor": "Jonathan Pryce",
+  "free": true,
+  "title": "Jonathan Pryce 2016 (28577280662) (cropped).jpg",
+  "author": "Greg2600",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jonathan_Pryce_2016_(28577280662)_(cropped).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "raven",
+  "from": [
+   4,
+   10
+  ],
+  "actor": "Struan Rodger",
+  "free": false,
+  "title": "Struan-Rodger.jpg",
+  "author": "不明（演員照片）",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Struan-Rodger.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "raven",
+  "from": [
+   6,
+   2
+  ],
+  "actor": "Max von Sydow",
+  "free": true,
+  "title": "Max von Sydow Cannes 2016 (cropped).jpg",
+  "author": "Georges Biard",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Max_von_Sydow_Cannes_2016_(cropped).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "nightking",
+  "from": [
+   4,
+   4
+  ],
+  "actor": "Richard Brake",
+  "free": true,
+  "title": "Richard Brake (53039359656).jpg",
+  "author": "Gage Skidmore from Surprise, AZ, United States of America",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Richard_Brake_(53039359656).jpg",
+  "via": "Wikimedia Commons"
+ },
+ {
+  "id": "nightking",
+  "from": [
+   6,
+   5
+  ],
+  "actor": "Vladimír Furdík",
+  "free": true,
+  "title": "Vladimir-furdik.jpg",
+  "author": "CelebHeights.com",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vladimir-furdik.jpg",
+  "via": "Wikimedia Commons"
+ }
+]

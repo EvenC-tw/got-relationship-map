@@ -7,7 +7,8 @@ const core=html.match(/var EPS=[\s\S]*?window\.GOT=\{[^\n]*\n/)[0];
 const terms=html.includes('/*TERMS_START*/')?html.slice(html.indexOf('/*TERMS_START*/'),html.indexOf('/*TERMS_END*/')):'var TERMS=[];';
 const names=html.includes('/*NAMES_START*/')?html.slice(html.indexOf('/*NAMES_START*/'),html.indexOf('/*NAMES_END*/')):'var NAME_NOTES=[];';
 const avs=html.includes('/*AVATARS_START*/')?html.slice(html.indexOf('/*AVATARS_START*/'),html.indexOf('/*AVATARS_END*/')):'var AV_LOOKS={},AV_PAL={};';
-const ctx={window:{}};vm.createContext(ctx);vm.runInContext(data+'\n'+terms+'\n'+names+'\n'+avs+'\n'+core,ctx);
+const pts=html.includes('/*PORTRAITS_START*/')?html.slice(html.indexOf('/*PORTRAITS_START*/'),html.indexOf('/*PORTRAITS_END*/')):'var PORTRAITS={},PORTRAIT_CREDITS=[];';
+const ctx={window:{}};vm.createContext(ctx);vm.runInContext(data+'\n'+terms+'\n'+names+'\n'+avs+'\n'+pts+'\n'+core,ctx);
 const G=ctx.window.GOT,ix=a=>a[0]*100+a[1],ep=a=>`S${a[0]}E${a[1]}`;
 let errors=[],warn=[];
 const ids=new Set();G.CHARS.forEach(c=>{if(ids.has(c.id))errors.push('dup id '+c.id);ids.add(c.id);});
@@ -53,8 +54,19 @@ const LOOK_MIN=[
  ['joffrey','crown',sp=>hasX(sp,'crown'),[1,7]],['tommen','crown',sp=>hasX(sp,'crown'),[4,5]],['renly','crown',sp=>hasX(sp,'crown'),[2,3]],
  ['sansa','dark dress',sp=>sp.c&&sp.c[1]==='#1e1a1c',[4,8]],['barristan','robe',sp=>sp.c&&sp.c[0]==='robe',[3,10]],
  ['daario','second look',sp=>sp.h&&sp.h[1]==='dbrown',[4,1]],['dany','dark coat',sp=>sp.c&&sp.c[1]==='#2a2426',[7,1]],['viserys','molten crown',sp=>hasX(sp,'moltencrown'),[1,6]]];
-let lookChecks=0;const lookChanges=[];
-G.CHARS.forEach(c=>{const L=AVL[c.id];if(!L||!L.length){errors.push('avatar missing '+c.id);return;}
+let lookChecks=0,creditChecks=0;const lookChanges=[];
+// photo portraits: first look at intro, increasing, credit recorded; later photos only from their (safe) episode
+const PT=G.PORTRAITS||{},PC=G.PORTRAIT_CREDITS||[],FREE=/^(CC BY(-SA)? [0-9.]+( [a-z]+)?|CC0|Public domain)$/i;
+const PHOTO_MIN={tommen:[4,3],myrcella:[5,4],daario:[4,1],mountain:[2,1],raven:[6,2],nightking:[6,5]};
+let photoChars=0,photoLooks=0;
+G.CHARS.forEach(c=>{const L=PT[c.id];if(!L)return;photoChars++;
+ if(ix(L[0][0])!==ix(c.introduced))errors.push(`portrait ${c.id} first look ${ep(L[0][0])} must start at intro ${ep(c.introduced)}`);
+ L.forEach((st,i)=>{photoLooks++;if(i&&ix(st[0])<=ix(L[i-1][0]))errors.push('portrait looks not increasing '+c.id);if(st[0][1]<1||st[0][1]>G.EPS[st[0][0]])errors.push('portrait bad episode '+c.id);
+  if(i){lookChanges.push(c.id+'@'+ep(st[0]));if(!PHOTO_MIN[c.id]||ix(st[0])<ix(PHOTO_MIN[c.id]))errors.push('portrait later look not reviewed or too early '+c.id+'@'+ep(st[0]));}
+  if(!/^iVBORw0KGgo/.test(st[1]))errors.push('portrait not a png '+c.id);
+  const k=PC[st[2]];if(!k||!k[0]||!k[1]||!k[2]||!k[4])errors.push('portrait credit missing '+c.id);else if(k[5]&&!FREE.test(k[2]))errors.push('portrait marked free with non-free license '+c.id+' '+k[2]);});});
+Object.keys(PT).forEach(id=>{if(!G.CHARS.some(c=>c.id===id))errors.push('portrait for unknown character '+id);});
+G.CHARS.forEach(c=>{if(PT[c.id])return;const L=AVL[c.id];if(!L||!L.length){errors.push('avatar missing '+c.id);return;}
  if(ix(L[0][0])!==ix(c.introduced))errors.push(`avatar ${c.id} first look ${ep(L[0][0])} must start at intro ${ep(c.introduced)}`);
  L.forEach((st,i)=>{if(i&&ix(st[0])<=ix(L[i-1][0]))errors.push('avatar looks not increasing '+c.id);if(st[0][1]<1||st[0][1]>G.EPS[st[0][0]])errors.push('avatar bad episode '+c.id);if(i)lookChanges.push(c.id+'@'+ep(st[0]));});});
 Object.keys(AVL).forEach(id=>{if(!G.CHARS.some(c=>c.id===id))errors.push('avatar for unknown character '+id);});
@@ -89,11 +101,15 @@ for(let s=1;s<=8;s++)for(let e=1;e<=G.EPS[s];e++){
   texts.push({who:'term:'+t.id,t:t.zh});texts.push({who:'term:'+t.id,t:t.text});termTexts++;
   nameIndex.forEach(([n,ch])=>{if(t.text.includes(n)&&ix(ch.introduced)>ix(t.from))termWarn.add(`${t.id} ${ep(t.from)} mentions ${n} (map introduces ${ch.id} at ${ep(ch.introduced)})`);});});
  G.TERMS.forEach(t=>{if(ix(t.introduced)<=c&&!vt.some(v=>v.id===t.id))errors.push(ep(cur)+' term missing '+t.id);});
- st.list.forEach(o=>{const lk=G.lookAt(o.id,cur);lookChecks++;if(!lk){errors.push(ep(cur)+' no avatar look '+o.id);return;}
+ st.list.forEach(o=>{const ai=G.avatarInfo(o.id,cur,o.dead);lookChecks++;if(!ai){errors.push(ep(cur)+' no avatar '+o.id);return;}
+  if(ai.gray!==!!o.dead)errors.push(ep(cur)+' avatar grayscale flag wrong '+o.id);
+  if(ai.photo){if(ix(ai.from)>c)errors.push(ep(cur)+' portrait too early '+o.id);return;}
+  const lk=G.lookAt(o.id,cur);if(!lk){errors.push(ep(cur)+' no avatar look '+o.id);return;}
   if(ix(lk.from)>c)errors.push(ep(cur)+' avatar look too early '+o.id);
   LOOK_MIN.forEach(([id,what,pred,min])=>{if(id===o.id&&pred(lk.spec)&&c<ix(min))errors.push(`${ep(cur)} avatar ${id} shows ${what} before ${ep(min)}`);});
   const svg=G.avatarSVG(o.id,cur,o.dead);if(!svg.includes('crispEdges'))errors.push('avatar svg '+o.id);
   if(o.dead&&/fill="#(?!([0-9a-f]{2})\1\1)/.test(svg))errors.push(ep(cur)+' dead avatar not grayscale '+o.id);});
+ G.creditsAt(cur).forEach(k=>{creditChecks++;const ch=G.CHARS.find(x=>x.id===k.id);if(ix(ch.introduced)>c)errors.push(ep(cur)+' credit for unseen character '+k.id);if(k.from&&ix(k.from)>c)errors.push(ep(cur)+' credit for future look '+k.id);});
  // notes actually renderable at this episode: notesAt() for every visible house / character / term
  const shown=[];st.houses.forEach(h=>G.notesAt(cur,'house',h.id).forEach(n=>shown.push([n,'house:'+h.id])));
  st.list.forEach(o=>G.notesAt(cur,'char',o.id).forEach(n=>shown.push([n,o.id])));vt.forEach(t=>G.notesAt(cur,'term',t.id).forEach(n=>shown.push([n,'term:'+t.id])));
@@ -125,6 +141,6 @@ if(mustAbsent13.length)errors.push('S1E3 should not show '+mustAbsent13);
 const deadAt=(id,e)=>G.stateAt(e).vis[id]&&G.stateAt(e).vis[id].dead;
 const deathChecks=[['ned',[1,8],false],['ned',[1,9],true],['robert',[1,6],false],['robert',[1,7],true],['viserys',[1,6],true],['robb',[3,8],false],['robb',[3,9],true],['joffrey',[4,2],true],['tywin',[4,9],false],['tywin',[4,10],true],['oberyn',[4,8],true],['jon',[5,10],true],['jon',[6,1],true],['jon',[6,2],false],['hodor',[6,5],true],['tommen',[6,10],true],['littlefinger',[7,6],false],['littlefinger',[7,7],true],['cersei',[8,4],false],['cersei',[8,5],true],['jaime',[8,5],true],['dany',[8,5],false],['dany',[8,6],true]];
 deathChecks.forEach(([id,e,exp])=>{if(!!deadAt(id,e)!==exp)errors.push(`death check ${id} at ${ep(e)} expected ${exp}`);});
-console.log(JSON.stringify({terms:G.TERMS.length,termsVisible:{S1E3:G.termsAt([1,3]).length,S4E9:G.termsAt([4,9]).length,S8E6:G.termsAt([8,6]).length},termWarnings:[...termWarn],avatarLookChecks:lookChecks,avatarLookChanges:lookChanges,lookMinRules:LOOK_MIN.length,nameNotes:NN.length,noteTextsChecked,noteFirstShown,noteWarnings:warn,S1E1notes:{jon:G.notesAt([1,1],'char','jon').map(n=>n.id),dany:G.notesAt([1,1],'char','dany').map(n=>n.id)},S1E3notes:{jon:G.notesAt([1,3],'char','jon').map(n=>n.id),dany:G.notesAt([1,3],'char','dany').map(n=>n.id),jaime:G.notesAt([1,3],'char','jaime').map(n=>n.id)},termTextsChecked,characters:G.CHARS.length,relationships:G.RELS.length,houses:G.HOUSES.length,episodesChecked:checkedEps.length,visibleTextsChecked:visibleTextCount,
+console.log(JSON.stringify({terms:G.TERMS.length,termsVisible:{S1E3:G.termsAt([1,3]).length,S4E9:G.termsAt([4,9]).length,S8E6:G.termsAt([8,6]).length},termWarnings:[...termWarn],avatarLookChecks:lookChecks,creditChecks,photoChars,photoLooks,avatarLookChanges:lookChanges,lookMinRules:LOOK_MIN.length,nameNotes:NN.length,noteTextsChecked,noteFirstShown,noteWarnings:warn,S1E1notes:{jon:G.notesAt([1,1],'char','jon').map(n=>n.id),dany:G.notesAt([1,1],'char','dany').map(n=>n.id)},S1E3notes:{jon:G.notesAt([1,3],'char','jon').map(n=>n.id),dany:G.notesAt([1,3],'char','dany').map(n=>n.id),jaime:G.notesAt([1,3],'char','jaime').map(n=>n.id)},termTextsChecked,characters:G.CHARS.length,relationships:G.RELS.length,houses:G.HOUSES.length,episodesChecked:checkedEps.length,visibleTextsChecked:visibleTextCount,
  S1E3:{jonRole,jorahRole,rhaegarRole:rhaeRole,joffreyParents:joffRels,visibleChars:s13.list.length,rels:s13.rels.length},deathChecks:deathChecks.length,errors},null,1));
 process.exit(errors.length?1:0);

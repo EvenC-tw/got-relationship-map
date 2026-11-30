@@ -159,6 +159,7 @@ body.ego-open{overflow:hidden}
 .ego-center .av.pixav{width:70px;height:70px;border-radius:13px;border-width:3px}
 .ego-center .av.pixav .pix{width:64px;height:64px}
 .ecard .av.pixav{width:52px;height:52px}
+.av.pixav .pix.gray{filter:grayscale(1)}
 /* English-name notes: small, under the monospace name, one line each */
 .ety{margin-top:3px;font-size:14px;line-height:1.45;color:var(--ink2)}
 .ety-l+.ety-l{margin-top:1px}
@@ -245,6 +246,8 @@ body.ego-open{overflow:hidden}
 <ul>
 <li>名詞解釋的劇集事實主要查證自 <a href="https://gameofthrones.fandom.com/" rel="noopener" target="_blank">Game of Thrones Wiki</a>（Fandom），內容採 <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener" target="_blank">CC BY-SA 3.0</a> 授權。</li>
 <li>人物、關係與英文原名解說：依影集內容自行整理，未引用其他資料來源。</li>
+<li>人物頭像：以演員的真實照片裁切臉部，縮成 48×48 像素、28 色的像素圖（屬改作）。照片優先採用 <a href="https://commons.wikimedia.org/" rel="noopener" target="_blank">Wikimedia Commons</a> 的自由授權圖（CC BY、CC BY-SA、CC0 或公有領域），依各授權標示作者；CC BY-SA 圖的像素化版本以相同授權釋出。找不到自由授權照片的少數角色，改用經 Game of Thrones Wiki 取得的影集劇照或演員照片，版權屬原權利人（HBO 等），僅作粉絲非營利用途。
+<details class="pcred" id="pcred"><summary id="pcredSum">頭像來源</summary><ol id="pcredList"></ol></details></li>
 <li>《權力遊戲》（Game of Thrones）與《冰與火之歌》（A Song of Ice and Fire）的版權屬於 HBO 與喬治·R·R·馬丁（George R. R. Martin）。本站是非官方的粉絲整理，與 HBO 無關。家徽浮水印為自繪的簡化圖形，非官方圖像。</li>
 </ul></details></footer>
 <section id="ego" aria-label="人物關係圖（聚焦）"></section>
@@ -253,6 +256,8 @@ body.ego-open{overflow:hidden}
 /*@@TERMS@@*/
 /*@@NAMES@@*/
 /*@@AVATARS@@*/
+/*@@PORTRAITS@@*/
+if(typeof PORTRAITS==="undefined"){var PORTRAITS={},PORTRAIT_CREDITS=[];}
 if(typeof AV_LOOKS==='undefined'){var AV_LOOKS={},AV_PAL={};}
 if(typeof NAME_NOTES==='undefined')var NAME_NOTES=[];
 if(typeof TERMS==="undefined")var TERMS=[];
@@ -442,8 +447,16 @@ function avatarSVG(id,cur,dead){var lk=lookAt(id,cur);if(!lk)return '';var key=i
  var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">';for(var k in runs)s+='<path fill="'+k+'" d="'+runs[k].join('')+'"/>';s+='</svg>';return AVC[key]=s;}
 var AVU={};
 function avatarURI(id,cur,dead){var s=avatarSVG(id,cur,dead);if(!s)return '';return AVU[s]||(AVU[s]='data:image/svg+xml,'+s.replace(/#/g,'%23').replace(/</g,'%3C').replace(/>/g,'%3E').replace(/"/g,"'"));}
+// ---- photo portraits: real headshots pixelated to 48x48 (28 colours), same episode gating as the looks above ----
+function portraitAt(id,cur){var L=PORTRAITS[id];if(!L)return null;var c=ix(cur),p=null;L.forEach(function(st){if(ix(st[0])<=c)p=st;});return p?{from:p[0],b64:p[1],credit:p[2]}:null;}
+var PHU={};
+function avatarInfo(id,cur,dead){var p=portraitAt(id,cur);if(p){var k=id+'|'+p.from;return {photo:true,from:p.from,credit:p.credit,gray:!!dead,uri:PHU[k]||(PHU[k]='data:image/png;base64,'+p.b64)};}
+ var u=avatarURI(id,cur,dead);return u?{photo:false,gray:!!dead,uri:u}:null;}
+function creditsAt(cur){var c=ix(cur),out=[];CHARS.forEach(function(ch){if(ix(ch.introduced)>c)return;var L=PORTRAITS[ch.id];
+ if(!L){if(AV_LOOKS[ch.id])out.push({id:ch.id,zh:ch.zh,none:true});return;}
+ L.forEach(function(st){if(ix(st[0])<=c){var k=PORTRAIT_CREDITS[st[2]];out.push({id:ch.id,zh:ch.zh,from:st[0],first:ix(st[0])===ix(ch.introduced),actor:k[0],author:k[1],license:k[2],licenseUrl:k[3],page:k[4],free:!!k[5],via:k[6]});}});});return out;}
 function termsAt(cur){var c=ix(cur);return TERMS.filter(function(t){return ix(t.introduced)<=c;}).map(function(t){var seg=null;t.segments.forEach(function(x){if(ix(x.from)<=c)seg=x;});return {id:t.id,zh:t.zh,en:t.en,category:t.category,from:seg.from,text:seg.text};});}
-window.GOT={AV_LOOKS:AV_LOOKS,lookAt:lookAt,avatarSVG:avatarSVG,avatarURI:avatarURI,NAME_NOTES:NAME_NOTES,notesAt:notesAt,HOUSES:HOUSES,CHARS:CHARS,RELS:RELS,EPS:EPS,TERMS:TERMS,TERM_CATS:TERM_CATS,stateAt:stateAt,termsAt:termsAt,ix:ix};
+window.GOT={PORTRAITS:PORTRAITS,PORTRAIT_CREDITS:PORTRAIT_CREDITS,portraitAt:portraitAt,avatarInfo:avatarInfo,creditsAt:creditsAt,AV_LOOKS:AV_LOOKS,lookAt:lookAt,avatarSVG:avatarSVG,avatarURI:avatarURI,NAME_NOTES:NAME_NOTES,notesAt:notesAt,HOUSES:HOUSES,CHARS:CHARS,RELS:RELS,EPS:EPS,TERMS:TERMS,TERM_CATS:TERM_CATS,stateAt:stateAt,termsAt:termsAt,ix:ix};
 var $=function(id){return document.getElementById(id);};
 var selS=$('selS'),selE=$('selE'),houseBar=$('housebar'),housesEl=$('houses'),egoEl=$('ego');
 var cur=[1,1],S=null,selected=null,focusTimer=null,curHouse=null,HKEY='gotmap.house.v1';
@@ -456,8 +469,8 @@ selS.value=cur[0];fillEps();
 selS.addEventListener('change',function(){cur=[+selS.value,Math.min(cur[1],EPS[+selS.value])];fillEps();apply();});
 selE.addEventListener('change',function(){cur=[cur[0],+selE.value];apply();});
 function esc(t){return String(t).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
-function avHTML(o){var h=HMAP[o.house],uri=avatarURI(o.id,cur,o.dead);if(!uri)return '<span class="av" style="background:'+h.c1+';color:'+h.c2+';border-color:'+h.c2+'">'+esc(o.c.zh.charAt(0))+'</span>';
- return '<span class="av pixav" style="border-color:'+(o.dead?'#8a8a86':h.c1)+';--avbg:'+(o.dead?'#d9d6cf':avBg(h))+'"><img class="pix" src="'+uri+'" alt="'+esc(o.c.zh)+'的像素頭像" width="32" height="32" decoding="sync"></span>';}
+function avHTML(o){var h=HMAP[o.house],ai=avatarInfo(o.id,cur,o.dead),uri=ai&&ai.uri;if(!uri)return '<span class="av" style="background:'+h.c1+';color:'+h.c2+';border-color:'+h.c2+'">'+esc(o.c.zh.charAt(0))+'</span>';
+ return '<span class="av pixav" style="border-color:'+(o.dead?'#8a8a86':h.c1)+';--avbg:'+(o.dead?'#d9d6cf':avBg(h))+'"><img class="pix'+(ai.photo?' photo':'')+(ai.gray?' gray':'')+'" src="'+uri+'" alt="'+esc(o.c.zh)+(ai.photo?'的像素化照片頭像':'的像素頭像')+'" width="48" height="48" decoding="sync"></span>';}
 var AVBG={};function avBg(h){if(AVBG[h.id])return AVBG[h.id];var n=parseInt(h.c1.slice(1),16),m=[n>>16,n>>8&255,n&255].map(function(v){return Math.round(v*.22+236*.78);});return AVBG[h.id]='rgb('+m.join(',')+')';}
 function relsOf(id){return S.rels.filter(function(r){return r.a===id||r.b===id;});}
 // ---- line styles ----
@@ -487,7 +500,15 @@ function apply(){
  if(!$('glossary').hidden)renderGlossary();
  if(selected){if(S.vis[selected])renderEgo(selected,false);else closeEgo();}
  updateStats();
+ renderCredits();
 }
+// portrait credits: only for characters/looks already shown at the current episode (no spoilers in the footer either)
+function renderCredits(){var L=creditsAt(cur),fr=0,ot=0;L.forEach(function(k){if(k.none)return;if(k.free)fr++;else ot++;});
+ $('pcredSum').textContent='頭像來源（目前進度可見 '+(fr+ot)+' 張：自由授權 '+fr+'、其他來源 '+ot+'）';
+ if(!$('pcred').open||!$('about').open){$('pcredList').innerHTML='';return;}
+ $('pcredList').innerHTML=L.map(function(k){if(k.none)return '<li>'+esc(k.zh)+'：沒有合適的照片，沿用自繪像素頭像</li>';
+  return '<li>'+esc(k.zh)+(k.first?'':'（'+epTxt(k.from)+'起）')+'｜<span class="en">'+esc(k.actor)+'</span>｜'+(k.free?'攝影：':'權利人：')+'<span class="en">'+esc(k.author)+'</span>｜'+(k.licenseUrl?'<a href="'+esc(k.licenseUrl)+'" rel="noopener" target="_blank">'+esc(k.license)+'</a>':esc(k.license))+'｜<a href="'+esc(k.page)+'" rel="noopener" target="_blank">'+(k.free?'Wikimedia Commons':'Game of Thrones Wiki')+'</a></li>';}).join('');}
+$('pcred').addEventListener('toggle',renderCredits);$('about').addEventListener('toggle',renderCredits);
 // ---- house background: muted tint + faint hand-drawn sigil watermark (simple original shapes, not copied art) ----
 function starPts(n,r1,r2,cx,cy,rot){var p=[];for(var i=0;i<n*2;i++){var r=i%2?r2:r1,a=(rot||0)+Math.PI*i/n-Math.PI/2;p.push((cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1));}return 'M'+p.join(' L')+'Z';}
 function circ(cx,cy,r){return 'M'+(cx-r)+' '+cy+'a'+r+' '+r+' 0 1 0 '+(2*r)+' 0a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0Z';}
