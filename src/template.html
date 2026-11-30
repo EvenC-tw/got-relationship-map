@@ -141,6 +141,13 @@ body.ego-open{overflow:hidden}
  .hbtn[aria-pressed="true"]:hover,.legbtn[aria-expanded="true"]:hover{background:#4a2e18}
  select:hover{border-color:var(--ink)}
 }
+/* English-name notes: small, under the monospace name, one line each */
+.ety{margin-top:3px;font-size:14px;line-height:1.45;color:var(--ink2)}
+.ety-l+.ety-l{margin-top:1px}
+.ety-en{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:-.01em;color:#4a3220}
+.ety .m{font-family:var(--mono);font-size:.94em;letter-spacing:-.01em}
+.gl-item .ety{margin-top:2px}
+.ego-center .ety{font-size:14px;margin:2px 0 3px}
 /* house identity background: muted tint + faint watermark; only CSS vars change on switch, the watermark fades in via opacity */
 #hbg{position:fixed;inset:0;z-index:0;pointer-events:none;
  background:radial-gradient(ellipse 95% 60% at 50% 34%,var(--ht1,transparent),transparent 78%),linear-gradient(180deg,var(--ht1b,transparent),var(--ht2,transparent))}
@@ -172,6 +179,7 @@ body.ego-open{overflow:hidden}
  #ego{display:block;left:auto;right:0;width:var(--panel);border-left:2px solid var(--edge);box-shadow:-6px 0 18px rgba(60,30,5,.25);padding:0 18px 30px}
  .ego-center .nm{font-size:21px}
  #hbg .hmark{left:calc(var(--side) + (100vw - var(--side) - var(--panel)) / 2);width:min(520px,calc(100vw - var(--side) - var(--panel) - 80px));height:min(520px,calc(100vw - var(--side) - var(--panel) - 80px))}
+ .ety{font-size:14px}.ety-en{font-size:13.5px}.ego-center .ety{font-size:14.5px}
  #ego:empty{display:flex;align-items:center;justify-content:center;text-align:center;padding:40px}
  #ego:empty::before{content:"點選任一人物\A這裡會顯示他的所有關係（含跨家族）";white-space:pre-line;font-size:17px;line-height:1.8;color:var(--ink2);border:1.5px dashed var(--edge);border-radius:14px;padding:28px 24px;background:rgba(255,250,235,.4)}
  .legend,#glossary{left:auto;right:16px;width:min(520px,calc(100vw - var(--side) - 32px))}
@@ -218,6 +226,8 @@ body.ego-open{overflow:hidden}
 <script>
 /*@@DATA@@*/
 /*@@TERMS@@*/
+/*@@NAMES@@*/
+if(typeof NAME_NOTES==='undefined')var NAME_NOTES=[];
 if(typeof TERMS==="undefined")var TERMS=[];
 if(typeof TERM_CATS==="undefined")var TERM_CATS=[];
 </script>
@@ -250,8 +260,11 @@ function stateAt(cur){
  var houses=HOUSES.filter(function(h){return list.some(function(o){return o.house===h.id;});});
  return {cur:cur,vis:vis,list:list,rels:rels,houses:houses};
 }
+function notesAt(cur,kind,id){var c=ix(cur);return NAME_NOTES.filter(function(n){return ix(n.from)<=c&&n.on[kind]&&n.on[kind].indexOf(id)>=0;});}
+// ascii runs (English) are set in the monospace face
+function noteHTML(list){if(!list.length)return '';return '<div class="ety">'+list.map(function(n){return '<div class="ety-l" data-note="'+n.id+'"><span class="ety-en">'+esc(n.en)+'</span>：'+esc(n.text).replace(/[A-Za-z][A-Za-z\u0027&#;!., -]*[A-Za-z!]/g,function(m){return '<span class="m">'+m+'</span>';})+'</div>';}).join('')+'</div>';}
 function termsAt(cur){var c=ix(cur);return TERMS.filter(function(t){return ix(t.introduced)<=c;}).map(function(t){var seg=null;t.segments.forEach(function(x){if(ix(x.from)<=c)seg=x;});return {id:t.id,zh:t.zh,en:t.en,category:t.category,from:seg.from,text:seg.text};});}
-window.GOT={HOUSES:HOUSES,CHARS:CHARS,RELS:RELS,EPS:EPS,TERMS:TERMS,TERM_CATS:TERM_CATS,stateAt:stateAt,termsAt:termsAt,ix:ix};
+window.GOT={NAME_NOTES:NAME_NOTES,notesAt:notesAt,HOUSES:HOUSES,CHARS:CHARS,RELS:RELS,EPS:EPS,TERMS:TERMS,TERM_CATS:TERM_CATS,stateAt:stateAt,termsAt:termsAt,ix:ix};
 var $=function(id){return document.getElementById(id);};
 var selS=$('selS'),selE=$('selE'),houseBar=$('housebar'),housesEl=$('houses'),egoEl=$('ego');
 var cur=[1,1],S=null,selected=null,focusTimer=null,curHouse=null,HKEY='gotmap.house.v1';
@@ -332,7 +345,7 @@ function renderHouse(){
  var html='';
  shownHouses().forEach(function(h){
   var members=S.list.filter(function(o){return o.house===h.id;});
-  html+='<section class="house" id="house-'+h.id+'" data-h="'+h.id+'"><div class="hhead"><span class="sigil" style="background:'+h.c1+';color:'+h.c2+';border-color:'+h.c2+'">'+esc(h.zh.charAt(0))+'</span><div><h2>'+esc(h.zh)+'<small>'+esc(h.en)+'</small></h2><div class="hsub">'+esc(h.sub)+'・家徽：'+esc(h.sig)+'・'+members.length+' 人</div></div></div><div class="col" data-h="'+h.id+'"><svg class="arcs"></svg>';
+  html+='<section class="house" id="house-'+h.id+'" data-h="'+h.id+'"><div class="hhead"><span class="sigil" style="background:'+h.c1+';color:'+h.c2+';border-color:'+h.c2+'">'+esc(h.zh.charAt(0))+'</span><div><h2>'+esc(h.zh)+'<small>'+esc(h.en)+'</small></h2><div class="hsub">'+esc(h.sub)+'・家徽：'+esc(h.sig)+'・'+members.length+' 人</div>'+noteHTML(notesAt(cur,'house',h.id))+'</div></div><div class="col" data-h="'+h.id+'"><svg class="arcs"></svg>';
   members.forEach(function(o){
    var n=relsOf(o.id).length;
    html+='<button class="node'+(o.dead?' dead':'')+'" id="n-'+o.id+'" data-id="'+o.id+'">'+avHTML(o)+'<span class="nt"><span class="nm">'+esc(o.c.zh)+'</span><span class="en">'+esc(o.c.en)+'</span><span class="role">'+esc(o.role)+'</span></span><span class="cnt">關係 '+n+' ›</span></button>';
@@ -398,7 +411,7 @@ function renderEgo(id,scrollTop){
  rows.sort(function(a,b){return TYPE_ORDER[a.type]-TYPE_ORDER[b.type]||a.rels[0].i-b.rels[0].i;});
  var n=rows.length,ntypes={};rows.forEach(function(r){ntypes[r.type]=1;});var L=n?(26+Object.keys(ntypes).length*EGO_STEP):0;
  var html='<div class="ego-top"><button class="back" id="egoBack">'+(isDesk()?'✕ 關閉':'‹ 返回全圖')+'</button><span class="t">以此人為中心・點其他人可換中心</span></div>';
- html+='<div class="ego-center'+(o.dead?' dead':'')+'" id="egoC">'+avHTML(o)+'<div><div class="nm">'+esc(c.zh)+'</div><div class="en">'+esc(c.en)+'</div><div class="meta">'+esc(h.zh)+'・'+status+'</div><div class="role">'+esc(o.role)+'</div></div></div>';
+ html+='<div class="ego-center'+(o.dead?' dead':'')+'" id="egoC">'+avHTML(o)+'<div><div class="nm">'+esc(c.zh)+'</div><div class="en">'+esc(c.en)+'</div>'+noteHTML(notesAt(cur,'char',o.id))+'<div class="meta">'+esc(h.zh)+'・'+status+'</div><div class="role">'+esc(o.role)+'</div></div></div>';
  html+='<div class="ego-net" id="egoNet" style="--L:'+L+'px"><svg id="egoSvg"></svg>';
  if(!n)html+='<div class="empty">目前進度下，這個人物還沒有已揭露的關係。</div>';
  var lastType=null;
@@ -471,7 +484,7 @@ function renderGlossary(){
  var list=all.filter(function(t){if(glosCat&&t.category!==glosCat)return false;if(!q)return true;return (t.zh+' '+t.en+' '+t.text).toLowerCase().indexOf(q)>=0;});
  $('glosCount').textContent=TERMS.length?('目前進度（'+epTxt(cur)+'）可看的名詞：'+all.length+' 條'+((q||glosCat)?'，顯示 '+list.length+' 條':'')):'';
  $('glosList').innerHTML=!TERMS.length?'<div class="empty">名詞內容整理中。</div>':(!list.length?'<div class="empty">'+(all.length?'找不到符合的名詞。':'目前進度還沒有可解釋的名詞。')+'</div>':
-  list.map(function(t){return '<div class="gl-item" data-term="'+esc(t.id)+'" data-cat="'+esc(t.category)+'"><span class="nm">'+esc(t.zh)+'</span><span class="en">'+esc(t.en)+'</span><span class="cat">'+esc(t.category)+'</span><p>'+esc(t.text)+'</p></div>';}).join(''));
+  list.map(function(t){return '<div class="gl-item" data-term="'+esc(t.id)+'" data-cat="'+esc(t.category)+'"><span class="nm">'+esc(t.zh)+'</span><span class="en">'+esc(t.en)+'</span><span class="cat">'+esc(t.category)+'</span>'+noteHTML(notesAt(cur,'term',t.id))+'<p>'+esc(t.text)+'</p></div>';}).join(''));
 }
 $('glosChips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b||b.disabled)return;e.stopPropagation();glosCat=b.getAttribute('data-cat');renderGlossary();});
 glosBtn.addEventListener('click',function(e){e.stopPropagation();setGlos(glos.hidden);});

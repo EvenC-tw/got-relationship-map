@@ -52,3 +52,4 @@ cp got-relationship-map.html index.html
 - 英文原名改用等寬字體（`ui-monospace, 'SF Mono', Menlo, Consolas, monospace`），手機 13.5px、電腦 14.5px（中心人物 15／16px）。`node test-mono.js` 檢查字體、溢出與首次進入的預設進度。
 - 首次進入（沒有儲存進度）預設為第1季第1集；已儲存的進度會保留。
 - 選取家族時，背景會出現低對比的家族色調與自繪家徽浮水印（`SIGILS`，純 SVG、非官方圖像）。`node test-contrast.js` 檢查每個家族的文字對比（WCAG AA），`node shots-theme.js <前綴>` 產生截圖。
+- 英文原名解說：`src/names.js` 的 `NAME_NOTES`（地名、組織頭銜、家訓、綽號），每筆有 `from`（最早可顯示的集數）與 `on`（顯示在哪個家族標題、人物中心卡或名詞）。綽號依劇中第一次出現的集數開放，`check-spoilers.js` 會檢查最早集數並掃描防劇透關鍵字。`node shots-names.js` 產生截圖。

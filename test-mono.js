@@ -7,9 +7,9 @@ for(const [w,h,m] of [[390,844,true],[1440,900,false],[1920,1080,false]]){
  await p.goto(URL);await p.waitForTimeout(500);
  const r={freshProgress:await p.evaluate(()=>document.getElementById('progress').textContent),freshSelect:await p.evaluate(()=>[...document.querySelectorAll('select')].map(s=>s.value).join(','))};
  const CHECK=()=>{const bad=[];let n=0;const fonts=new Set(),sizes=new Set();
-  document.querySelectorAll('.en,h1 small,.hhead h2 small').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width)return;n++;const cs=getComputedStyle(e);fonts.add(cs.fontFamily.split(',')[0]);sizes.add(cs.fontSize);
+  document.querySelectorAll('.en,h1 small,.hhead h2 small,.ety-en,.ety .m').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width)return;n++;const cs=getComputedStyle(e);fonts.add(cs.fontFamily.split(',')[0]);sizes.add(cs.fontSize);
    if(e.scrollWidth>e.clientWidth+1&&cs.display!=='inline')bad.push('overflow '+e.textContent);
-   const box=e.closest('.node,.ecard,.ego-center,.gl-item,.hhead,h1');if(box){const q=box.getBoundingClientRect();if(r.right>q.right+1||r.left<q.left-1||r.bottom>q.bottom+1)bad.push('outside '+e.textContent);}
+   const box=e.closest('.node,.ecard,.ego-center,.gl-item,.hhead,h1,.ety-l');if(box){const q=box.getBoundingClientRect();if(r.right>q.right+1||r.left<q.left-1||r.bottom>q.bottom+1)bad.push('outside '+e.textContent);}
    if(!/mono|Menlo|SF Mono/i.test(cs.fontFamily))bad.push('not mono '+e.textContent);});
   return {n,bad,fonts:[...fonts],sizes:[...sizes]};};
  const agg={n:0,bad:[],sizes:new Set()};const add=x=>{agg.n+=x.n;agg.bad.push(...x.bad);x.sizes.forEach(s=>agg.sizes.add(s));agg.font=x.fonts};

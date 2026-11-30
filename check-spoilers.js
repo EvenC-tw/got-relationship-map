@@ -5,7 +5,8 @@ const html=fs.readFileSync(__dirname+'/got-relationship-map.html','utf8');
 const data=html.slice(html.indexOf('/*DATA_START*/'),html.indexOf('/*DATA_END*/'));
 const core=html.match(/var EPS=[\s\S]*?window\.GOT=\{[^\n]*\n/)[0];
 const terms=html.includes('/*TERMS_START*/')?html.slice(html.indexOf('/*TERMS_START*/'),html.indexOf('/*TERMS_END*/')):'var TERMS=[];';
-const ctx={window:{}};vm.createContext(ctx);vm.runInContext(data+'\n'+terms+'\n'+core,ctx);
+const names=html.includes('/*NAMES_START*/')?html.slice(html.indexOf('/*NAMES_START*/'),html.indexOf('/*NAMES_END*/')):'var NAME_NOTES=[];';
+const ctx={window:{}};vm.createContext(ctx);vm.runInContext(data+'\n'+terms+'\n'+names+'\n'+core,ctx);
 const G=ctx.window.GOT,ix=a=>a[0]*100+a[1],ep=a=>`S${a[0]}E${a[1]}`;
 let errors=[],warn=[];
 const ids=new Set();G.CHARS.forEach(c=>{if(ids.has(c.id))errors.push('dup id '+c.id);ids.add(c.id);});
@@ -27,6 +28,19 @@ const tids=new Set(),CATS=G.TERM_CATS||[];
   t.segments.forEach((x,i)=>{if(!x.text)errors.push('term empty text '+t.id);if(i&&ix(x.from)<=ix(t.segments[i-1].from))errors.push('term segments not strictly increasing '+t.id);
    if(x.from[1]<1||x.from[1]>G.EPS[x.from[0]])errors.push('term bad episode '+t.id);});}
 });
+// English-name notes: integrity + minimum episodes for nicknames/titles (when first earned/used on screen)
+const NN=G.NAME_NOTES||[],nids=new Set(),KINDS=['place','group','words','nickname','surname'];
+const NOTE_MIN={'kingslayer':[1,3],'the-imp':[1,1],'littlefinger':[1,3],'the-spider':[1,3],'khaleesi':[1,2],'mother-of-dragons':[2,1],'lord-snow':[1,3],'onion-knight':[2,1],'blackfish':[3,3],'mad-king':[1,2],'the-mountain':[1,4],'grey-worm':[3,5],'giantsbane':[3,1],'high-sparrow':[5,3],'sand':[4,1],'of-tarth':[2,3],'of-myr':[3,5],'unsullied':[3,1],'faceless-men':[5,3],'kingsguard':[1,3],'castle-black':[1,3]};
+const houseFirst={};for(let s=1;s<=8;s++)for(let e=1;e<=G.EPS[s];e++)G.stateAt([s,e]).houses.forEach(h=>{if(!houseFirst[h.id])houseFirst[h.id]=[s,e];});
+NN.forEach(n=>{if(!/^[a-z0-9-]+$/.test(n.id)||nids.has(n.id))errors.push('note bad/dup id '+n.id);nids.add(n.id);
+ if(!KINDS.includes(n.kind)||!n.en||!n.text||!Array.isArray(n.from)||!n.on)errors.push('note malformed '+n.id);
+ if(n.from[1]<1||n.from[1]>G.EPS[n.from[0]])errors.push('note bad episode '+n.id);
+ if(NOTE_MIN[n.id]&&ix(n.from)<ix(NOTE_MIN[n.id]))errors.push(`note ${n.id} from ${ep(n.from)} earlier than allowed ${ep(NOTE_MIN[n.id])}`);
+ if(['nickname','surname'].includes(n.kind)&&!(n.on.char||[]).length)errors.push('nickname note without character '+n.id);
+ (n.on.char||[]).forEach(id=>{const c=G.CHARS.find(x=>x.id===id);if(!c)errors.push('note bad char '+n.id+' '+id);else if(ix(n.from)<ix(c.introduced))warn.push(`note ${n.id} from ${ep(n.from)} before ${id} is introduced (${ep(c.introduced)}); shown from intro`);});
+ (n.on.term||[]).forEach(id=>{if(!(G.TERMS||[]).some(t=>t.id===id))errors.push('note bad term '+n.id+' '+id);});
+ (n.on.house||[]).forEach(id=>{if(!hids.has(id))errors.push('note bad house '+n.id+' '+id);});});
+let noteTextsChecked=0;const noteFirstShown={};
 // heuristic: a term text that names a character before that character is introduced in the map data (warning, for human review)
 const nameIndex=G.CHARS.flatMap(c=>{const full=c.zh,given=full.split('·')[0];return [[full,c],...(given.length>=2&&given!==full?[[given,c]]:[])];});
 const termWarn=new Set();
@@ -57,6 +71,12 @@ for(let s=1;s<=8;s++)for(let e=1;e<=G.EPS[s];e++){
   texts.push({who:'term:'+t.id,t:t.zh});texts.push({who:'term:'+t.id,t:t.text});termTexts++;
   nameIndex.forEach(([n,ch])=>{if(t.text.includes(n)&&ix(ch.introduced)>ix(t.from))termWarn.add(`${t.id} ${ep(t.from)} mentions ${n} (map introduces ${ch.id} at ${ep(ch.introduced)})`);});});
  G.TERMS.forEach(t=>{if(ix(t.introduced)<=c&&!vt.some(v=>v.id===t.id))errors.push(ep(cur)+' term missing '+t.id);});
+ // notes actually renderable at this episode: notesAt() for every visible house / character / term
+ const shown=[];st.houses.forEach(h=>G.notesAt(cur,'house',h.id).forEach(n=>shown.push([n,'house:'+h.id])));
+ st.list.forEach(o=>G.notesAt(cur,'char',o.id).forEach(n=>shown.push([n,o.id])));vt.forEach(t=>G.notesAt(cur,'term',t.id).forEach(n=>shown.push([n,'term:'+t.id])));
+ shown.forEach(([n,who])=>{if(ix(n.from)>c)errors.push(ep(cur)+' note too early '+n.id);if(!noteFirstShown[n.id])noteFirstShown[n.id]=ep(cur);
+  if(NOTE_MIN[n.id]&&c<ix(NOTE_MIN[n.id]))errors.push(ep(cur)+' note shown before allowed '+n.id);texts.push({who,t:n.en+' '+n.text});noteTextsChecked++;});
+ NN.forEach(n=>{if(ix(n.from)>c&&shown.some(x=>x[0]===n))errors.push(ep(cur)+' gated note visible '+n.id);});
  termTextsChecked+=termTexts;
  visibleTextCount+=texts.length;
  texts.forEach(x=>KW.forEach(([k,min,who])=>{if(x.t.includes(k)&&ix(min)>c&&(!who||x.who.split('|').includes(who)))errors.push(`${ep(cur)} keyword "${k}" (allowed from ${ep(min)}) in ${x.who}: ${x.t}`);}));
@@ -72,7 +92,8 @@ for(let s=1;s<=8;s++)for(let e=1;e<=G.EPS[s];e++){
 }
 // explicit S1E3 assertions
 const s13=G.stateAt([1,3]),t13=[];G.termsAt([1,3]).forEach(t=>{t13.push('term '+t.id+': '+t.zh);t13.push('term '+t.id+': '+t.text);});s13.list.forEach(o=>o.hist.forEach(r=>t13.push(o.id+': '+r.text)));s13.rels.forEach(r=>t13.push(r.a+'-'+r.b+': '+r.label));
-const forbid13=['萊安娜之子','伊耿','間諜','詹姆之子','詹姆所生','生父','生母','秘密成婚','瓦里斯回報','暗中通報','紅色婚禮','龍之母'];
+G.notesAt([1,3],'char','jon').concat(...['dany','jaime','tyrion','varys','davos'].map(id=>s13.vis[id]?G.notesAt([1,3],'char',id):[])).forEach(n=>t13.push((n.on.char||[])[0]+': '+n.en+' '+n.text));
+const forbid13=['Mother of Dragons','Onion','Spider','萊安娜之子','伊耿','間諜','詹姆之子','詹姆所生','生父','生母','秘密成婚','瓦里斯回報','暗中通報','紅色婚禮','龍之母'];
 forbid13.forEach(w=>t13.forEach(t=>{if(t.includes(w))errors.push('S1E3 forbidden "'+w+'": '+t);}));
 t13.filter(t=>t.startsWith('jon')||/(^|-)jon[-:]/.test(t)).forEach(t=>{if(/雷加|坦格利安|萊安娜/.test(t))errors.push('S1E3 Jon text mentions '+t);});
 const jonRole=s13.vis.jon.role,jorahRole=s13.vis.jorah.role,joffRels=s13.rels.filter(r=>r.b==='joffrey').map(r=>r.a+':'+r.label),rhaeRole=s13.vis.rhaegar.role;
@@ -81,6 +102,6 @@ if(mustAbsent13.length)errors.push('S1E3 should not show '+mustAbsent13);
 const deadAt=(id,e)=>G.stateAt(e).vis[id]&&G.stateAt(e).vis[id].dead;
 const deathChecks=[['ned',[1,8],false],['ned',[1,9],true],['robert',[1,6],false],['robert',[1,7],true],['viserys',[1,6],true],['robb',[3,8],false],['robb',[3,9],true],['joffrey',[4,2],true],['tywin',[4,9],false],['tywin',[4,10],true],['oberyn',[4,8],true],['jon',[5,10],true],['jon',[6,1],true],['jon',[6,2],false],['hodor',[6,5],true],['tommen',[6,10],true],['littlefinger',[7,6],false],['littlefinger',[7,7],true],['cersei',[8,4],false],['cersei',[8,5],true],['jaime',[8,5],true],['dany',[8,5],false],['dany',[8,6],true]];
 deathChecks.forEach(([id,e,exp])=>{if(!!deadAt(id,e)!==exp)errors.push(`death check ${id} at ${ep(e)} expected ${exp}`);});
-console.log(JSON.stringify({terms:G.TERMS.length,termsVisible:{S1E3:G.termsAt([1,3]).length,S4E9:G.termsAt([4,9]).length,S8E6:G.termsAt([8,6]).length},termWarnings:[...termWarn],termTextsChecked,characters:G.CHARS.length,relationships:G.RELS.length,houses:G.HOUSES.length,episodesChecked:checkedEps.length,visibleTextsChecked:visibleTextCount,
+console.log(JSON.stringify({terms:G.TERMS.length,termsVisible:{S1E3:G.termsAt([1,3]).length,S4E9:G.termsAt([4,9]).length,S8E6:G.termsAt([8,6]).length},termWarnings:[...termWarn],nameNotes:NN.length,noteTextsChecked,noteFirstShown,noteWarnings:warn,S1E1notes:{jon:G.notesAt([1,1],'char','jon').map(n=>n.id),dany:G.notesAt([1,1],'char','dany').map(n=>n.id)},S1E3notes:{jon:G.notesAt([1,3],'char','jon').map(n=>n.id),dany:G.notesAt([1,3],'char','dany').map(n=>n.id),jaime:G.notesAt([1,3],'char','jaime').map(n=>n.id)},termTextsChecked,characters:G.CHARS.length,relationships:G.RELS.length,houses:G.HOUSES.length,episodesChecked:checkedEps.length,visibleTextsChecked:visibleTextCount,
  S1E3:{jonRole,jorahRole,rhaegarRole:rhaeRole,joffreyParents:joffRels,visibleChars:s13.list.length,rels:s13.rels.length},deathChecks:deathChecks.length,errors},null,1));
 process.exit(errors.length?1:0);

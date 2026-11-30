@@ -8,7 +8,7 @@ for(const [w,h,m] of [[390,844,true],[1440,900,false]]){const ctx=await b.newCon
  await p.addInitScript(()=>localStorage.setItem('gotmap.progress.v1','[8,6]'));await p.goto('file://'+__dirname+'/got-relationship-map.html');await p.waitForTimeout(400);
  const hs=await p.evaluate(()=>[...document.querySelectorAll('.hbtn')].map(x=>x.dataset.h));const res={};
  for(const hh of hs){await p.evaluate(x=>window.GOT.focusHouse(x),hh);await p.waitForTimeout(600);if(process.argv[2]==='notheme')await p.evaluate(()=>{document.getElementById('hbg').style.display='none';document.documentElement.style.removeProperty('--hedge');document.documentElement.style.removeProperty('--ht1b');});
-  const items=await p.evaluate(()=>{const sel='#houses .nm,#houses .en,#houses .role,#houses .hsub,#houses h2,.cnt,footer';const r=[];
+  const items=await p.evaluate(()=>{const sel='#houses .nm,#houses .en,#houses .role,#houses .hsub,#houses .ety-l,#houses h2,.cnt,footer';const r=[];
    document.querySelectorAll(sel).forEach(e=>{if(e.closest('.dead'))return;const b=e.getBoundingClientRect();if(b.width<2||b.bottom<0||b.top>innerHeight)return;
     const c=getComputedStyle(e).color.match(/[\d.]+/g).map(Number);r.push({t:e.className||e.tagName,c,x:b.left,y:b.top,w:b.width,h:b.height,px:parseFloat(getComputedStyle(e).fontSize)});});
    const st=document.createElement('style');st.id='hide';st.textContent='*{color:transparent!important;text-shadow:none!important}';document.head.appendChild(st);return r;});
