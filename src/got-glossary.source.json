@@ -1795,5 +1795,1373 @@
     "text": "彌林反抗丹妮莉絲的秘密組織；在競技場大舉行刺，丹妮莉絲騎卓耿脫困。"
    }
   ]
+ },
+ {
+  "category": "地理",
+  "en": "Pentos",
+  "id": "pentos",
+  "introduced": [
+   1,
+   1
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     1
+    ],
+    "text": "狹海對岸的自由貿易城邦之一，坦格利安兄妹流亡時寄居於此，伊利里歐總督在此安排丹妮莉絲的婚事。"
+   }
+  ],
+  "zh": "潘托斯"
+ },
+ {
+  "category": "地理",
+  "en": "Vaes Dothrak",
+  "id": "vaes-dothrak",
+  "introduced": [
+   1,
+   6
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     6
+    ],
+    "text": "多斯拉克人的聖城，卡拉薩在此聚集；城內禁止流血，丹妮莉絲在此通過吃馬心臟的儀式。"
+   }
+  ],
+  "zh": "維斯·多斯拉克"
+ },
+ {
+  "category": "地理",
+  "en": "The Eyrie",
+  "id": "eyrie",
+  "introduced": [
+   1,
+   5
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     5
+    ],
+    "text": "艾林家族的高山城堡，建在巨人之槍的山巔，設有令人膽寒的月門；萊莎母子退守於此。"
+   }
+  ],
+  "zh": "鷹巢城"
+ },
+ {
+  "category": "地理",
+  "en": "Riverrun",
+  "id": "riverrun",
+  "introduced": [
+   1,
+   8
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     8
+    ],
+    "text": "河間地徒利家族的城堡，位於紅叉河與騰石河交會處，是北境軍隊南下的重要據點。"
+   }
+  ],
+  "zh": "奔流城"
+ },
+ {
+  "category": "地理",
+  "en": "Casterly Rock",
+  "id": "casterly-rock",
+  "introduced": [
+   1,
+   1
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     1
+    ],
+    "text": "蘭尼斯特家族的祖堡，建在西境的巨岩之中，以金礦與財富聞名。"
+   }
+  ],
+  "zh": "凱岩城"
+ },
+ {
+  "category": "地理",
+  "en": "Highgarden",
+  "id": "highgarden",
+  "introduced": [
+   2,
+   3
+  ],
+  "segments": [
+   {
+    "from": [
+     2,
+     3
+    ],
+    "text": "河灣地提利爾家族的城堡，周圍土地肥沃，是七國糧倉。"
+   }
+  ],
+  "zh": "高庭"
+ },
+ {
+  "category": "地理",
+  "en": "Harrenhal",
+  "id": "harrenhal",
+  "introduced": [
+   2,
+   4
+  ],
+  "segments": [
+   {
+    "from": [
+     2,
+     4
+    ],
+    "text": "河間地的巨型城堡，百年前被龍焰燒熔，傳說受到詛咒；戰爭期間多次易主。"
+   }
+  ],
+  "zh": "赫倫堡"
+ },
+ {
+  "category": "地理",
+  "en": "Qarth",
+  "id": "qarth",
+  "introduced": [
+   2,
+   4
+  ],
+  "segments": [
+   {
+    "from": [
+     2,
+     4
+    ],
+    "text": "厄索斯南方的富裕貿易城市，由十三巨子統治，丹妮莉絲曾在此尋求船隻與盟友。"
+   }
+  ],
+  "zh": "魁爾斯"
+ },
+ {
+  "category": "地理",
+  "en": "Astapor",
+  "id": "astapor",
+  "introduced": [
+   3,
+   1
+  ],
+  "segments": [
+   {
+    "from": [
+     3,
+     1
+    ],
+    "text": "奴隸灣的城邦，以訓練無垢者聞名；丹妮莉絲在此以一條龍換取整支無垢者軍隊，隨即解放他們。"
+   }
+  ],
+  "zh": "阿斯塔波"
+ },
+ {
+  "category": "地理",
+  "en": "Yunkai",
+  "id": "yunkai",
+  "introduced": [
+   3,
+   7
+  ],
+  "segments": [
+   {
+    "from": [
+     3,
+     7
+    ],
+    "text": "奴隸灣的黃色城邦，丹妮莉絲兵臨城下後，城內的奴隸被解放。"
+   }
+  ],
+  "zh": "淵凱"
+ },
+ {
+  "category": "地理",
+  "en": "Meereen",
+  "id": "meereen",
+  "introduced": [
+   4,
+   3
+  ],
+  "segments": [
+   {
+    "from": [
+     4,
+     3
+    ],
+    "text": "奴隸灣最大的城邦，丹妮莉絲攻下後在此統治，試圖廢除奴隸制度。"
+   }
+  ],
+  "zh": "彌林"
+ },
+ {
+  "category": "地理",
+  "en": "Eastwatch-by-the-Sea",
+  "id": "eastwatch",
+  "introduced": [
+   1,
+   3
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     3
+    ],
+    "text": "長城東端靠海的守夜人城堡，是守夜人三座有人駐守的據點之一。"
+   }
+  ],
+  "zh": "東海望"
+ },
+ {
+  "category": "地理",
+  "en": "Hardhome",
+  "id": "hardhome",
+  "introduced": [
+   5,
+   7
+  ],
+  "segments": [
+   {
+    "from": [
+     5,
+     7
+    ],
+    "text": "長城之外自由民的聚落，瓊恩率船隊前往撤離，卻遭到異鬼大軍襲擊。"
+   }
+  ],
+  "zh": "艱難堡"
+ },
+ {
+  "category": "地理",
+  "en": "Storm's End",
+  "id": "storms-end",
+  "introduced": [
+   2,
+   1
+  ],
+  "segments": [
+   {
+    "from": [
+     2,
+     1
+    ],
+    "text": "風暴地拜拉席恩家族的城堡，傳說由築城者布蘭登建造，城牆能抵擋風暴。"
+   }
+  ],
+  "zh": "風息堡"
+ },
+ {
+  "category": "地理",
+  "en": "Sunspear",
+  "id": "sunspear",
+  "introduced": [
+   4,
+   1
+  ],
+  "segments": [
+   {
+    "from": [
+     4,
+     1
+    ],
+    "text": "多恩馬泰爾家族的居城，位於維斯特洛最南端。"
+   }
+  ],
+  "zh": "陽戟城"
+ },
+ {
+  "category": "地理",
+  "en": "Oldtown",
+  "id": "oldtown",
+  "introduced": [
+   6,
+   1
+  ],
+  "segments": [
+   {
+    "from": [
+     6,
+     1
+    ],
+    "text": "河灣地的古老城市，學城所在地，學士們在此鍛造頸鏈、收藏典籍。"
+   }
+  ],
+  "zh": "舊鎮"
+ },
+ {
+  "category": "地理",
+  "en": "Red Keep",
+  "id": "red-keep",
+  "introduced": [
+   1,
+   3
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     3
+    ],
+    "text": "君臨的王室城堡，以紅色砂岩建造，鐵王座所在的王座廳就在其中。"
+   }
+  ],
+  "zh": "紅堡"
+ },
+ {
+  "category": "地理",
+  "en": "The Twins",
+  "id": "the-twins",
+  "introduced": [
+   1,
+   9
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     9
+    ],
+    "text": "佛雷家族把守的雙塔城堡與橋樑，是軍隊渡過綠叉河的要道，過橋往往要付出代價。"
+   }
+  ],
+  "zh": "孿河城"
+ },
+ {
+  "category": "地理",
+  "en": "The Dreadfort",
+  "id": "dreadfort",
+  "introduced": [
+   2,
+   4
+  ],
+  "segments": [
+   {
+    "from": [
+     2,
+     4
+    ],
+    "text": "北境波頓家族的城堡，名字來自其剝皮的家徽與陰森名聲。"
+   }
+  ],
+  "zh": "恐怖堡"
+ },
+ {
+  "category": "地理",
+  "en": "Pyke",
+  "id": "pyke",
+  "introduced": [
+   2,
+   2
+  ],
+  "segments": [
+   {
+    "from": [
+     2,
+     2
+    ],
+    "text": "鐵群島葛雷喬伊家族的居城，建在海蝕岩柱之上，以吊橋相連。"
+   }
+  ],
+  "zh": "派克島"
+ },
+ {
+  "category": "地理",
+  "en": "Bear Island",
+  "id": "bear-island",
+  "introduced": [
+   1,
+   8
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     8
+    ],
+    "text": "北境西岸的島嶼，莫爾蒙家族的領地，島民尚武。"
+   }
+  ],
+  "zh": "熊島"
+ },
+ {
+  "category": "地理",
+  "en": "Tower of Joy",
+  "id": "tower-of-joy",
+  "introduced": [
+   6,
+   3
+  ],
+  "segments": [
+   {
+    "from": [
+     6,
+     3
+    ],
+    "text": "多恩邊境的一座塔樓，布蘭在幻象中看見年輕的艾德在此與御林鐵衛決鬥。"
+   }
+  ],
+  "zh": "極樂塔"
+ },
+ {
+  "category": "物品",
+  "en": "Needle",
+  "id": "needle",
+  "introduced": [
+   1,
+   2
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     2
+    ],
+    "text": "瓊恩送給艾莉亞的細劍，艾莉亞以「縫衣針」命名，陪她走過逃亡歲月。"
+   }
+  ],
+  "zh": "縫衣針"
+ },
+ {
+  "category": "物品",
+  "en": "Longclaw",
+  "id": "longclaw",
+  "introduced": [
+   1,
+   9
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     9
+    ],
+    "text": "莫爾蒙家族的瓦雷利亞鋼劍，傑奧總司令將它贈給瓊恩，劍柄改刻冰原狼頭。"
+   }
+  ],
+  "zh": "長爪"
+ },
+ {
+  "category": "物品",
+  "en": "Ice",
+  "id": "ice-sword",
+  "introduced": [
+   1,
+   1
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     1
+    ],
+    "text": "史塔克家族的瓦雷利亞鋼巨劍，艾德以它親自執行死刑。"
+   }
+  ],
+  "zh": "寒冰"
+ },
+ {
+  "category": "物品",
+  "en": "Oathkeeper",
+  "id": "oathkeeper",
+  "introduced": [
+   4,
+   1
+  ],
+  "segments": [
+   {
+    "from": [
+     4,
+     1
+    ],
+    "text": "以寒冰熔鑄而成的瓦雷利亞鋼劍之一，詹姆將它交給布蕾妮，囑她守護珊莎。"
+   }
+  ],
+  "zh": "守誓劍"
+ },
+ {
+  "category": "物品",
+  "en": "Heartsbane",
+  "id": "heartsbane",
+  "introduced": [
+   6,
+   6
+  ],
+  "segments": [
+   {
+    "from": [
+     6,
+     6
+    ],
+    "text": "塔利家族的瓦雷利亞鋼劍，山姆從角陵帶走它。"
+   }
+  ],
+  "zh": "碎心"
+ },
+ {
+  "category": "物品",
+  "en": "Dragon Eggs",
+  "id": "dragon-eggs",
+  "introduced": [
+   1,
+   1
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     1
+    ],
+    "text": "伊利里歐送給丹妮莉絲的新婚禮物，三顆看似化石的龍蛋，後來在火葬堆中孵化。"
+   }
+  ],
+  "zh": "龍蛋"
+ },
+ {
+  "category": "物品",
+  "en": "Milk of the Poppy",
+  "id": "milk-of-the-poppy",
+  "introduced": [
+   1,
+   3
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     3
+    ],
+    "text": "學士用來止痛與安眠的藥劑，劑量過高會使人昏沉。"
+   }
+  ],
+  "zh": "罌粟花奶"
+ },
+ {
+  "category": "物品",
+  "en": "The Strangler",
+  "id": "the-strangler",
+  "introduced": [
+   4,
+   2
+  ],
+  "segments": [
+   {
+    "from": [
+     4,
+     2
+    ],
+    "text": "一種罕見毒藥，溶於酒中會使人窒息而死，症狀狀似噎住。"
+   }
+  ],
+  "zh": "勒死者"
+ },
+ {
+  "category": "事件",
+  "en": "Robert's Rebellion",
+  "id": "roberts-rebellion",
+  "introduced": [
+   1,
+   1
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     1
+    ],
+    "text": "十幾年前推翻坦格利安王朝的戰爭：雷加被指擄走萊安娜，艾德與勞勃起兵，勞勃在三叉戟河殺死雷加後登上鐵王座。"
+   }
+  ],
+  "zh": "勞勃的叛亂"
+ },
+ {
+  "category": "事件",
+  "en": "Battle of the Blackwater",
+  "id": "battle-of-blackwater",
+  "introduced": [
+   2,
+   9
+  ],
+  "segments": [
+   {
+    "from": [
+     2,
+     9
+    ],
+    "text": "史坦尼斯率艦隊進攻君臨，提利昂以野火燒毀大半艦隊，泰溫與提利爾援軍及時趕到解圍。"
+   }
+  ],
+  "zh": "黑水河之役"
+ },
+ {
+  "category": "事件",
+  "en": "Purple Wedding",
+  "id": "purple-wedding",
+  "introduced": [
+   4,
+   2
+  ],
+  "segments": [
+   {
+    "from": [
+     4,
+     2
+    ],
+    "text": "喬佛里與瑪格麗的婚宴，喬佛里在眾目睽睽下中毒身亡，提利昂被指為兇手。"
+   }
+  ],
+  "zh": "紫色婚禮"
+ },
+ {
+  "category": "事件",
+  "en": "Battle of the Bastards",
+  "id": "battle-of-the-bastards",
+  "introduced": [
+   6,
+   9
+  ],
+  "segments": [
+   {
+    "from": [
+     6,
+     9
+    ],
+    "text": "瓊恩與珊莎率軍在臨冬城外對決拉姆斯，谷地騎士及時抵達扭轉戰局，史塔克家奪回臨冬城。"
+   }
+  ],
+  "zh": "私生子之戰"
+ },
+ {
+  "category": "事件",
+  "en": "Field of Fire",
+  "id": "field-of-fire",
+  "introduced": [
+   7,
+   4
+  ],
+  "segments": [
+   {
+    "from": [
+     7,
+     4
+    ],
+    "text": "丹妮莉絲騎卓耿率多斯拉克騎兵突襲蘭尼斯特運糧隊，龍焰燒遍戰場。"
+   }
+  ],
+  "zh": "烈火燎原"
+ },
+ {
+  "category": "事件",
+  "en": "Great Council",
+  "id": "great-council",
+  "introduced": [
+   8,
+   6
+  ],
+  "segments": [
+   {
+    "from": [
+     8,
+     6
+    ],
+    "text": "大戰後各方領主在龍穴集會，推舉布蘭為王，北境獲得獨立。"
+   }
+  ],
+  "zh": "龍穴會議"
+ },
+ {
+  "category": "地理",
+  "en": "Kingsroad",
+  "id": "kingsroad",
+  "introduced": [
+   1,
+   2
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     2
+    ],
+    "text": "貫穿維斯特洛南北的主幹道，從長城一路通往君臨與風息堡。"
+   }
+  ],
+  "zh": "國王大道"
+ },
+ {
+  "category": "地理",
+  "en": "Mole's Town",
+  "id": "mole-town",
+  "introduced": [
+   3,
+   9
+  ],
+  "segments": [
+   {
+    "from": [
+     3,
+     9
+    ],
+    "text": "黑城堡南方的小村，守夜人常去的酒館與妓院所在地。"
+   }
+  ],
+  "zh": "鼴鼠鎮"
+ },
+ {
+  "category": "地理",
+  "en": "Craster's Keep",
+  "id": "crasters-keep",
+  "introduced": [
+   2,
+   2
+  ],
+  "segments": [
+   {
+    "from": [
+     2,
+     2
+    ],
+    "text": "長城之外卡斯特的居所，守夜人北上時曾在此借宿。"
+   }
+  ],
+  "zh": "卡斯特堡壘"
+ },
+ {
+  "category": "地理",
+  "en": "White Harbor",
+  "id": "white-harbor",
+  "introduced": [
+   1,
+   8
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     8
+    ],
+    "text": "北境最大的港口城市，曼德勒家族的領地。"
+   }
+  ],
+  "zh": "白港"
+ },
+ {
+  "category": "地理",
+  "en": "Horn Hill",
+  "id": "horn-hill",
+  "introduced": [
+   6,
+   6
+  ],
+  "segments": [
+   {
+    "from": [
+     6,
+     6
+    ],
+    "text": "河灣地塔利家族的城堡，山姆的家鄉。"
+   }
+  ],
+  "zh": "角陵"
+ },
+ {
+  "category": "地理",
+  "en": "Last Hearth",
+  "id": "last-hearth",
+  "introduced": [
+   6,
+   7
+  ],
+  "segments": [
+   {
+    "from": [
+     6,
+     7
+    ],
+    "text": "北境安柏家族的城堡，是抵禦長城之外威脅的第一道防線。"
+   }
+  ],
+  "zh": "最後的壁爐城"
+ },
+ {
+  "category": "地理",
+  "en": "Karhold",
+  "id": "karhold",
+  "introduced": [
+   6,
+   7
+  ],
+  "segments": [
+   {
+    "from": [
+     6,
+     7
+    ],
+    "text": "北境卡史塔克家族的城堡。"
+   }
+  ],
+  "zh": "卡霍城"
+ },
+ {
+  "category": "地理",
+  "en": "Lannisport",
+  "id": "lannisport",
+  "introduced": [
+   1,
+   7
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     7
+    ],
+    "text": "凱岩城旁的港口城市，是西境的貿易門戶。"
+   }
+  ],
+  "zh": "蘭尼斯港"
+ },
+ {
+  "category": "地理",
+  "en": "Gulltown",
+  "id": "gulltown",
+  "introduced": [
+   1,
+   5
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     5
+    ],
+    "text": "艾林谷的港口城市，谷地對外貿易的門戶。"
+   }
+  ],
+  "zh": "海鷗鎮"
+ },
+ {
+  "category": "地理",
+  "en": "The Trident",
+  "id": "trident",
+  "introduced": [
+   1,
+   2
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     2
+    ],
+    "text": "河間地的大河，由紅叉河、藍叉河與綠叉河匯流而成，勞勃曾在此殺死雷加。"
+   }
+  ],
+  "zh": "三叉戟河"
+ },
+ {
+  "category": "地理",
+  "en": "Blackwater Bay",
+  "id": "blackwater-bay",
+  "introduced": [
+   2,
+   9
+  ],
+  "segments": [
+   {
+    "from": [
+     2,
+     9
+    ],
+    "text": "君臨外海的海灣，黑水河在此入海，是進攻君臨的艦隊必經之地。"
+   }
+  ],
+  "zh": "黑水灣"
+ },
+ {
+  "category": "地理",
+  "en": "Fist of the First Men",
+  "id": "fist-of-first-men",
+  "introduced": [
+   2,
+   10
+  ],
+  "segments": [
+   {
+    "from": [
+     2,
+     10
+    ],
+    "text": "長城之外的一座古老山丘要塞，守夜人遠征軍曾在此紮營。"
+   }
+  ],
+  "zh": "先民拳峰"
+ },
+ {
+  "category": "勢力組織",
+  "en": "The Citadel",
+  "id": "citadel",
+  "introduced": [
+   6,
+   10
+  ],
+  "segments": [
+   {
+    "from": [
+     6,
+     10
+    ],
+    "text": "舊鎮的學士總部，學士在此受訓、鍛造代表學識的頸鏈環節。"
+   }
+  ],
+  "zh": "學城"
+ },
+ {
+  "category": "地理",
+  "en": "Great Sept of Baelor",
+  "id": "great-sept",
+  "introduced": [
+   1,
+   9
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     9
+    ],
+    "text": "君臨的七神信仰中心，艾德在聖堂台階前被處決。"
+   }
+  ],
+  "zh": "貝勒大聖堂"
+ },
+ {
+  "category": "勢力組織",
+  "en": "Golden Company",
+  "id": "golden-company",
+  "introduced": [
+   7,
+   7
+  ],
+  "segments": [
+   {
+    "from": [
+     7,
+     7
+    ],
+    "text": "厄索斯最著名的傭兵團，瑟曦出資雇傭他們渡海來援。"
+   }
+  ],
+  "zh": "黃金團"
+ },
+ {
+  "category": "勢力組織",
+  "en": "Second Sons",
+  "id": "second-sons",
+  "introduced": [
+   3,
+   8
+  ],
+  "segments": [
+   {
+    "from": [
+     3,
+     8
+    ],
+    "text": "厄索斯的傭兵團，達里奧原本是其隊長之一，後來轉投丹妮莉絲。"
+   }
+  ],
+  "zh": "次子團"
+ },
+ {
+  "category": "生物",
+  "en": "Stone Men",
+  "id": "stone-men",
+  "introduced": [
+   5,
+   5
+  ],
+  "segments": [
+   {
+    "from": [
+     5,
+     5
+    ],
+    "text": "灰鱗病末期患者被放逐到瓦雷利亞廢墟一帶，神智喪失、極具攻擊性。"
+   }
+  ],
+  "zh": "石民"
+ },
+ {
+  "category": "物品",
+  "en": "Shade of the Evening",
+  "id": "shade-of-the-evening",
+  "introduced": [
+   2,
+   5
+  ],
+  "segments": [
+   {
+    "from": [
+     2,
+     5
+    ],
+    "text": "魁爾斯男巫飲用的深藍色藥酒，據說能開啟幻象。"
+   }
+  ],
+  "zh": "夜影之水"
+ },
+ {
+  "category": "物品",
+  "en": "Moon Tea",
+  "id": "moon-tea",
+  "introduced": [
+   4,
+   1
+  ],
+  "segments": [
+   {
+    "from": [
+     4,
+     1
+    ],
+    "text": "用來避免或結束懷孕的藥茶，在貴族圈中暗地流傳。"
+   }
+  ],
+  "zh": "月茶"
+ },
+ {
+  "category": "勢力組織",
+  "en": "Free Folk Army",
+  "id": "wildling-army",
+  "introduced": [
+   3,
+   1
+  ],
+  "segments": [
+   {
+    "from": [
+     3,
+     1
+    ],
+    "text": "曼斯·雷德聯合各部族組成的龐大隊伍，意圖南下越過長城躲避異鬼。"
+   }
+  ],
+  "zh": "自由民大軍"
+ },
+ {
+  "id": "dragonpit",
+  "zh": "龍穴",
+  "en": "Dragonpit",
+  "category": "地理",
+  "introduced": [
+   7,
+   7
+  ],
+  "segments": [
+   {
+    "from": [
+     7,
+     7
+    ],
+    "text": "君臨城外的古老圓形建築，坦格利安家曾在此圈養巨龍；各方勢力曾在此談判。"
+   }
+  ]
+ },
+ {
+  "id": "scorpion",
+  "zh": "獵龍弩炮",
+  "en": "Scorpion",
+  "category": "物品",
+  "introduced": [
+   7,
+   2
+  ],
+  "segments": [
+   {
+    "from": [
+     7,
+     2
+    ],
+    "text": "科本為瑟曦打造的巨型弩炮，專門用來對付丹妮莉絲的龍。"
+   }
+  ]
+ },
+ {
+  "id": "battle-of-winterfell",
+  "zh": "臨冬城之戰",
+  "en": "Battle of Winterfell",
+  "category": "事件",
+  "introduced": [
+   8,
+   3
+  ],
+  "segments": [
+   {
+    "from": [
+     8,
+     3
+    ],
+    "text": "生者聯軍在臨冬城迎戰夜王的死者大軍，艾莉亞在神木林刺殺夜王，屍鬼隨之崩解。"
+   }
+  ]
+ },
+ {
+  "id": "house-of-black-and-white",
+  "zh": "黑白之院",
+  "en": "House of Black and White",
+  "category": "地理",
+  "introduced": [
+   5,
+   2
+  ],
+  "segments": [
+   {
+    "from": [
+     5,
+     2
+    ],
+    "text": "布拉佛斯無面者的神殿，艾莉亞在此接受訓練，學習成為無名之人。"
+   }
+  ]
+ },
+ {
+  "id": "volantis",
+  "zh": "瓦蘭提斯",
+  "en": "Volantis",
+  "category": "地理",
+  "introduced": [
+   5,
+   3
+  ],
+  "segments": [
+   {
+    "from": [
+     5,
+     3
+    ],
+    "text": "厄索斯最古老的自由貿易城邦，提利昂與瓦里斯東行途中經過此地。"
+   }
+  ]
+ },
+ {
+  "id": "water-gardens",
+  "zh": "水花園",
+  "en": "Water Gardens",
+  "category": "地理",
+  "introduced": [
+   5,
+   2
+  ],
+  "segments": [
+   {
+    "from": [
+     5,
+     2
+    ],
+    "text": "多恩馬泰爾家的宮殿花園，彌賽菈與崔斯坦在此生活。"
+   }
+  ]
+ },
+ {
+  "id": "kingsmoot",
+  "zh": "選王大會",
+  "en": "Kingsmoot",
+  "category": "制度文化",
+  "introduced": [
+   6,
+   5
+  ],
+  "segments": [
+   {
+    "from": [
+     6,
+     5
+    ],
+    "text": "鐵民推選新王的集會，攸倫在會上擊敗雅拉，當上鐵群島之王。"
+   }
+  ]
+ },
+ {
+  "id": "sand-snakes",
+  "zh": "沙蛇",
+  "en": "Sand Snakes",
+  "category": "勢力組織",
+  "introduced": [
+   5,
+   2
+  ],
+  "segments": [
+   {
+    "from": [
+     5,
+     2
+    ],
+    "text": "奧柏倫的私生女們的合稱，以武器與毒藥聞名，誓言為父報仇。"
+   }
+  ]
+ },
+ {
+  "id": "moat-cailin",
+  "zh": "卡林灣",
+  "en": "Moat Cailin",
+  "category": "地理",
+  "introduced": [
+   4,
+   2
+  ],
+  "segments": [
+   {
+    "from": [
+     4,
+     2
+    ],
+    "text": "頸澤的要塞，守住北境門戶，波頓家曾派席恩去勸降守軍。"
+   }
+  ]
+ },
+ {
+  "id": "war-of-the-five-kings",
+  "zh": "五王之戰",
+  "en": "War of the Five Kings",
+  "category": "事件",
+  "introduced": [
+   2,
+   1
+  ],
+  "segments": [
+   {
+    "from": [
+     2,
+     1
+    ],
+    "text": "勞勃死後多位稱王者並立引發的內戰：喬佛里、史坦尼斯、藍禮、羅柏與巴隆先後自立。"
+   }
+  ]
+ },
+ {
+  "id": "gold-cloaks",
+  "zh": "金袍子",
+  "en": "Gold Cloaks",
+  "category": "勢力組織",
+  "introduced": [
+   1,
+   7
+  ],
+  "segments": [
+   {
+    "from": [
+     1,
+     7
+    ],
+    "text": "君臨的都城守備隊，以金色披風得名，政變時倒向瑟曦一方。"
+   }
+  ]
+ },
+ {
+  "id": "house-of-the-undying",
+  "zh": "不朽之殿",
+  "en": "House of the Undying",
+  "category": "地理",
+  "introduced": [
+   2,
+   7
+  ],
+  "segments": [
+   {
+    "from": [
+     2,
+     7
+    ],
+    "text": "魁爾斯男巫的據點，丹妮莉絲在此見到種種幻象並救回幼龍。"
+   }
+  ]
+ },
+ {
+  "id": "red-waste",
+  "zh": "紅色荒原",
+  "en": "Red Waste",
+  "category": "地理",
+  "introduced": [
+   2,
+   1
+  ],
+  "segments": [
+   {
+    "from": [
+     2,
+     1
+    ],
+    "text": "厄索斯的荒漠，丹妮莉絲的卡拉薩在缺水缺糧中穿越此地。"
+   }
+  ]
+ },
+ {
+  "id": "six-kingdoms",
+  "zh": "六大王國",
+  "en": "Six Kingdoms",
+  "category": "地理",
+  "introduced": [
+   8,
+   6
+  ],
+  "segments": [
+   {
+    "from": [
+     8,
+     6
+    ],
+    "text": "北境獨立後，布蘭統治的其餘王國合稱六大王國。"
+   }
+  ]
+ },
+ {
+  "id": "army-of-the-dead",
+  "zh": "死者大軍",
+  "en": "Army of the Dead",
+  "category": "勢力組織",
+  "introduced": [
+   3,
+   10
+  ],
+  "segments": [
+   {
+    "from": [
+     3,
+     10
+    ],
+    "text": "異鬼率領的屍鬼大軍，死者被喚起後加入其中，一路南下。"
+   }
+  ]
+ },
+ {
+  "id": "iron-fleet",
+  "zh": "鐵艦隊",
+  "en": "Iron Fleet",
+  "category": "勢力組織",
+  "introduced": [
+   7,
+   1
+  ],
+  "segments": [
+   {
+    "from": [
+     7,
+     1
+    ],
+    "text": "葛雷喬伊家的艦隊，攸倫率領它與瑟曦結盟，稱霸狹海。"
+   }
+  ]
  }
 ]

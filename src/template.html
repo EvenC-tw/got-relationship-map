@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
 <meta name="theme-color" content="#e9d6ad">
 <link rel="icon" href="data:,">
-<meta name="got-map-version" content="v2-ego-network">
+<meta name="got-map-version" content="v3-biography">
 <title>維斯特洛人物關係圖・權力遊戲</title>
 <style>
 :root{
@@ -137,6 +137,20 @@ body.ego-open{overflow:hidden}
 .hist li{padding:3px 0;border-bottom:1px dotted rgba(90,55,20,.3)}
 .hist li span{color:var(--ink2);margin-right:6px;white-space:nowrap}
 .empty{font-size:14px;color:var(--ink2);padding:10px 0}
+.bio{margin:0;padding:0;list-style:none}
+.bio li{position:relative;padding:7px 8px 7px 12px;border-left:3px solid rgba(90,55,20,.35);margin:0 0 6px 6px;background:rgba(255,250,235,.45);border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.55}
+.bio li.cur{border-left-color:var(--red);background:rgba(255,246,220,.95);box-shadow:0 1px 4px rgba(60,30,10,.18)}
+.bio .bep{display:inline-block;font-weight:700;color:var(--red);margin-right:6px;white-space:nowrap}
+.bio .refs{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.refbtn{min-height:32px;padding:1px 9px;border-radius:14px;border:1px solid rgba(90,55,20,.55);background:#efe0bd;font-size:13px;cursor:pointer;font-family:inherit;color:#5a2d10}
+.refbtn:active{background:#e6d2a4}
+#termdetail{position:fixed;left:8px;right:8px;top:calc(var(--hdr) + 6px);bottom:10px;z-index:46;display:flex;flex-direction:column;border:1.5px solid var(--edge);border-radius:12px;background:#f6ead0;box-shadow:0 8px 24px rgba(60,30,5,.4)}
+#termdetail[hidden]{display:none}
+.td-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 14px 16px;font-size:15px;line-height:1.6}
+.td-body h3{font-size:15px;margin:14px 0 4px;letter-spacing:.08em}
+.td-seg{padding:6px 8px;border-left:3px solid rgba(90,55,20,.35);margin:0 0 6px 6px;background:rgba(255,250,235,.45);border-radius:0 8px 8px 0}
+.td-seg.cur{border-left-color:var(--red);background:rgba(255,246,220,.95)}
+.gl-item{cursor:pointer}
 /* ---- pointer & keyboard ---- */
 :focus-visible{outline:3px solid #b07a2a;outline-offset:2px}
 .node.active{box-shadow:0 0 0 3px var(--red),0 3px 10px rgba(60,30,10,.3)}
@@ -202,8 +216,8 @@ body.ego-open{overflow:hidden}
  .ety{font-size:14px}.ety-en{font-size:13.5px}.ego-center .ety{font-size:14.5px}
  #ego:empty{display:flex;align-items:center;justify-content:center;text-align:center;padding:40px}
  #ego:empty::before{content:"點選任一人物\A這裡會顯示他的所有關係（含跨家族）";white-space:pre-line;font-size:17px;line-height:1.8;color:var(--ink2);border:1.5px dashed var(--edge);border-radius:14px;padding:28px 24px;background:rgba(255,250,235,.4)}
- .legend,#glossary{left:auto;right:16px;width:min(520px,calc(100vw - var(--side) - 32px))}
- #glossary{bottom:auto;max-height:calc(100vh - var(--hdr) - 24px)}
+ .legend,#glossary,#termdetail{left:auto;right:16px;width:min(520px,calc(100vw - var(--side) - 32px))}
+ #glossary,#termdetail{bottom:auto;max-height:calc(100vh - var(--hdr) - 24px)} #glossary{bottom:auto;max-height:calc(100vh - var(--hdr) - 24px)}
  .gl-chips{flex-wrap:wrap;overflow:visible}
  .gl-list{max-height:calc(100vh - var(--hdr) - 240px)}
 }
@@ -240,12 +254,13 @@ body.ego-open{overflow:hidden}
 <div id="glossary" role="dialog" aria-label="名詞解釋" hidden><div class="gl-head"><b>名詞解釋</b><button class="legclose" id="glosClose" aria-label="關閉名詞解釋">✕</button></div>
 <input class="gl-search" id="glosQ" type="search" placeholder="搜尋名詞（中文或英文）" aria-label="搜尋名詞" autocomplete="off">
 <div class="gl-chips" id="glosChips" role="group" aria-label="分類"></div><div class="gl-count" id="glosCount"></div><div class="gl-list" id="glosList"></div></div>
+<div id="termdetail" role="dialog" aria-label="名詞詳情" hidden><div class="gl-head"><b id="tdTitle">名詞</b><button class="legclose" id="tdClose" aria-label="關閉名詞詳情">✕</button></div><div class="td-body" id="tdBody"></div></div>
 <main id="map"><div id="houses"></div></main>
 <footer>依 HBO 影集《權力遊戲》第1季第1集至第8季第6集整理。防劇透：每項資訊只在其播出的那一集之後顯示。
 <details class="about" id="about"><summary>關於／資料來源</summary>
 <ul>
 <li>名詞解釋的劇集事實主要查證自 <a href="https://gameofthrones.fandom.com/" rel="noopener" target="_blank">Game of Thrones Wiki</a>（Fandom），內容採 <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener" target="_blank">CC BY-SA 3.0</a> 授權。</li>
-<li>人物、關係與英文原名解說：依影集內容自行整理，未引用其他資料來源。</li>
+<li>人物傳記時間軸：逐集事實查證自 Game of Thrones Wiki 的分集說明，文字為原創 zh-TW 撰寫；人物、關係與英文原名解說依影集內容自行整理。</li>
 <li>人物頭像：以演員的真實照片裁切臉部，縮成 48×48 像素、28 色的像素圖（屬改作）。照片優先採用 <a href="https://commons.wikimedia.org/" rel="noopener" target="_blank">Wikimedia Commons</a> 的自由授權圖（CC BY、CC BY-SA、CC0 或公有領域），依各授權標示作者；CC BY-SA 圖的像素化版本以相同授權釋出。找不到自由授權照片的少數角色，改用經 Game of Thrones Wiki 取得的影集劇照或演員照片，版權屬原權利人（HBO 等），僅作粉絲非營利用途。
 <details class="pcred" id="pcred"><summary id="pcredSum">頭像來源</summary><ol id="pcredList"></ol></details></li>
 <li>《權力遊戲》（Game of Thrones）與《冰與火之歌》（A Song of Ice and Fire）的版權屬於 HBO 與喬治·R·R·馬丁（George R. R. Martin）。本站是非官方的粉絲整理，與 HBO 無關。家徽浮水印為自繪的簡化圖形，非官方圖像。</li>
@@ -257,11 +272,13 @@ body.ego-open{overflow:hidden}
 /*@@NAMES@@*/
 /*@@AVATARS@@*/
 /*@@PORTRAITS@@*/
+/*@@BIO@@*/
 if(typeof PORTRAITS==="undefined"){var PORTRAITS={},PORTRAIT_CREDITS=[];}
 if(typeof AV_LOOKS==='undefined'){var AV_LOOKS={},AV_PAL={};}
 if(typeof NAME_NOTES==='undefined')var NAME_NOTES=[];
 if(typeof TERMS==="undefined")var TERMS=[];
 if(typeof TERM_CATS==="undefined")var TERM_CATS=[];
+if(typeof BIO==="undefined")var BIO={};
 </script>
 <script>
 (function(){
@@ -456,7 +473,17 @@ function creditsAt(cur){var c=ix(cur),out=[];CHARS.forEach(function(ch){if(ix(ch
  if(!L){if(AV_LOOKS[ch.id])out.push({id:ch.id,zh:ch.zh,none:true});return;}
  L.forEach(function(st){if(ix(st[0])<=c){var k=PORTRAIT_CREDITS[st[2]];out.push({id:ch.id,zh:ch.zh,from:st[0],first:ix(st[0])===ix(ch.introduced),actor:k[0],author:k[1],license:k[2],licenseUrl:k[3],page:k[4],free:!!k[5],via:k[6]});}});});return out;}
 function termsAt(cur){var c=ix(cur);return TERMS.filter(function(t){return ix(t.introduced)<=c;}).map(function(t){var seg=null;t.segments.forEach(function(x){if(ix(x.from)<=c)seg=x;});return {id:t.id,zh:t.zh,en:t.en,category:t.category,from:seg.from,text:seg.text};});}
-window.GOT={PORTRAITS:PORTRAITS,PORTRAIT_CREDITS:PORTRAIT_CREDITS,portraitAt:portraitAt,avatarInfo:avatarInfo,creditsAt:creditsAt,AV_LOOKS:AV_LOOKS,lookAt:lookAt,avatarSVG:avatarSVG,avatarURI:avatarURI,NAME_NOTES:NAME_NOTES,notesAt:notesAt,HOUSES:HOUSES,CHARS:CHARS,RELS:RELS,EPS:EPS,TERMS:TERMS,TERM_CATS:TERM_CATS,stateAt:stateAt,termsAt:termsAt,ix:ix};
+function bioAt(id,cur){var L=BIO[id]||[],c=ix(cur);return L.filter(function(x){return ix([x[0],x[1]])<=c;}).map(function(x){return {from:[x[0],x[1]],text:x[2],refs:x[3]||[]};});}
+function termById(id){for(var i=0;i<TERMS.length;i++)if(TERMS[i].id===id)return TERMS[i];return null;}
+function termSegAt(t,cur){var c=ix(cur),seg=null;t.segments.forEach(function(x){if(ix(x.from)<=c)seg=x;});return seg;}
+function refInfo(ref,cur){var p=ref.split(':'),kind=p[0],id=p.slice(1).join(':'),c=ix(cur);
+ if(kind==='char'){var ch=CMAP[id];if(!ch||ix(ch.introduced)>c)return null;return {kind:kind,id:id,label:ch.zh};}
+ if(kind==='house'){var h=HMAP[id];if(!h)return null;return {kind:kind,id:id,label:h.zh};}
+ if(kind==='term'){var tm=termById(id);if(!tm||ix(tm.introduced)>c)return null;return {kind:kind,id:id,label:tm.zh};}
+ return null;}
+function refsHTML(refs,cur){var out=[];(refs||[]).forEach(function(r){var i=refInfo(r,cur);if(i)out.push('<button class="refbtn" data-ref="'+esc(r)+'">'+esc(i.label)+'</button>');});
+ return out.length?'<span class="refs">'+out.join('')+'</span>':'';}
+window.GOT={BIO:BIO,bioAt:bioAt,termById:termById,PORTRAITS:PORTRAITS,PORTRAIT_CREDITS:PORTRAIT_CREDITS,portraitAt:portraitAt,avatarInfo:avatarInfo,creditsAt:creditsAt,AV_LOOKS:AV_LOOKS,lookAt:lookAt,avatarSVG:avatarSVG,avatarURI:avatarURI,NAME_NOTES:NAME_NOTES,notesAt:notesAt,HOUSES:HOUSES,CHARS:CHARS,RELS:RELS,EPS:EPS,TERMS:TERMS,TERM_CATS:TERM_CATS,stateAt:stateAt,termsAt:termsAt,ix:ix};
 var $=function(id){return document.getElementById(id);};
 var selS=$('selS'),selE=$('selE'),houseBar=$('housebar'),housesEl=$('houses'),egoEl=$('ego');
 var cur=[1,1],S=null,selected=null,focusTimer=null,curHouse=null,HKEY='gotmap.house.v1';
@@ -621,10 +648,17 @@ function renderEgo(id,scrollTop){
   if(row.type!==lastType){html+='<div class="egrp" style="margin-left:'+L+'px">'+sample(row.type)+TYPE_ZH[row.type]+'</div>';lastType=row.type;}
   html+='<button class="ecard'+(p.dead?' dead':'')+'" data-go="'+row.id+'" data-type="'+row.type+'">'+avHTML(p)+'<span class="nt"><span class="elabels">'+row.rels.map(function(r){return '<span class="elabel">'+esc(r.label)+'<em>'+TYPE_ZH[r.type]+'</em></span>';}).join('')+'</span><span class="nm">'+esc(p.c.zh)+'</span><span class="hs">'+esc(HMAP[p.house].zh)+'</span><span class="role">'+esc(p.role)+'</span></span></button>';
  });
- html+='</div><div class="ego-hist"><h3>經歷（至'+epTxt(cur)+'）</h3><ul class="hist"><li><span>'+epTxt(c.introduced)+'</span>登場</li>';
- o.hist.forEach(function(r){html+='<li><span>'+epTxt(r.from)+'</span>'+esc(r.text)+'</li>';});
- if(o.dead&&ix(c.death)>ix(c.introduced))html+='<li><span>'+epTxt(c.death)+'</span>死亡 †</li>';
- html+='</ul></div>';
+ var bio=bioAt(id,cur);
+ html+='</div><div class="ego-hist"><h3>'+(bio.length?'人物傳記':'經歷')+'（至'+epTxt(cur)+'）</h3>';
+ if(bio.length){html+='<ul class="bio">';
+  bio.forEach(function(b){var isCur=b.from[0]===cur[0]&&b.from[1]===cur[1];
+   html+='<li'+(isCur?' class="cur"':'')+'><span class="bep">S'+b.from[0]+'E'+b.from[1]+'</span>'+esc(b.text)+refsHTML(b.refs,cur)+'</li>';});
+  html+='</ul>';
+ }else{html+='<ul class="hist"><li><span>'+epTxt(c.introduced)+'</span>登場</li>';
+  o.hist.forEach(function(r){html+='<li><span>'+epTxt(r.from)+'</span>'+esc(r.text)+'</li>';});
+  if(o.dead&&ix(c.death)>ix(c.introduced))html+='<li><span>'+epTxt(c.death)+'</span>死亡 †</li>';
+  html+='</ul>';}
+ html+='</div>';
  egoEl.innerHTML=html;egoEl.dataset.rows=JSON.stringify(rows.map(function(r){return r.type;}));
  var wasOpen=document.body.classList.contains('ego-open');document.body.classList.add('ego-open');markActive();if(isDesk()&&!wasOpen)drawArcs();
  if(scrollTop!==false)egoEl.scrollTop=0;
@@ -649,14 +683,49 @@ function drawEgo(){
 function isDesk(){return window.matchMedia&&window.matchMedia('(min-width:1024px)').matches;}
 function markActive(){housesEl.querySelectorAll('.node.active').forEach(function(n){n.classList.remove('active');n.removeAttribute('aria-current');});if(selected){var n=document.getElementById('n-'+selected);if(n){n.classList.add('active');n.setAttribute('aria-current','true');}}}
 function closeEgo(){var wasOpen=document.body.classList.contains('ego-open');selected=null;document.body.classList.remove('ego-open');egoEl.innerHTML='';markActive();if(wasOpen&&isDesk()&&S)drawArcs();updateStats();}
-document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!$('glossary').hidden){$('glosClose').click();}else if(!$('legend').hidden){$('legClose').click();}else if(selected){var id=selected;closeEgo();var n=document.getElementById('n-'+id);if(n)n.focus();}});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!$('termdetail').hidden){closeTerm();}else if(!$('glossary').hidden){$('glosClose').click();}else if(!$('legend').hidden){$('legClose').click();}else if(selected){var id=selected;closeEgo();var n=document.getElementById('n-'+id);if(n)n.focus();}});
 function updateStats(){
  window.__stats={cur:cur.slice(),chars:S.list.length,rels:S.rels.length,houses:S.houses.map(function(h){return h.zh;}),
   house:curHouse,cards:housesEl.querySelectorAll('.node').length+egoEl.querySelectorAll('.ecard').length,defaultLines:housesEl.querySelectorAll('svg.arcs .ln').length,egoLines:egoEl.querySelectorAll('#egoSvg .ln').length,selected:selected};
 }
+// ---- entity links, term detail, hash routing ----
+var suppressHash=false;
+function hashFor(kind,id){return '#/s'+cur[0]+'e'+cur[1]+'/'+kind+'/'+id;}
+function setHash(kind,id){var h=hashFor(kind,id);if(location.hash!==h){suppressHash=true;location.hash=h;setTimeout(function(){suppressHash=false;},0);}}
+function openRef(ref){var p=ref.split(':'),kind=p[0],id=p.slice(1).join(':');
+ if(kind==='char'&&S.vis[id]){setHash('char',id);renderEgo(id);}
+ else if(kind==='house'){setHash('house',id);focusHouse(id);}
+ else if(kind==='term'){openTerm(id);}}
+function openTerm(id){var tm=termById(id);if(!tm||ix(tm.introduced)>ix(cur))return;
+ setHash('term',id);
+ var seg=termSegAt(tm,cur),c=ix(cur);
+ var html='<div><span class="nm" style="font-size:19px">'+esc(tm.zh)+'</span><span class="en">'+esc(tm.en)+'</span><span class="cat" style="font-size:12px;border:1px solid var(--ink2);border-radius:8px;padding:0 6px;margin-left:6px">'+esc(tm.category)+'</span></div>';
+ html+=noteHTML(notesAt(cur,'term',tm.id));
+ html+='<h3>說明（至'+epTxt(cur)+'）</h3>';
+ tm.segments.forEach(function(x){if(ix(x.from)>c)return;var isCur=seg&&x.from[0]===seg.from[0]&&x.from[1]===seg.from[1];
+  html+='<div class="td-seg'+(isCur?' cur':'')+'"><span class="bep" style="font-weight:700;color:var(--red)">S'+x.from[0]+'E'+x.from[1]+'</span> '+esc(x.text)+'</div>';});
+ var mentions=[];
+ Object.keys(BIO).forEach(function(cid){if(!S.vis[cid])return;(BIO[cid]||[]).forEach(function(b){if(ix([b[0],b[1]])<=c&&(b[3]||[]).indexOf('term:'+id)>=0)mentions.push({cid:cid,from:[b[0],b[1]]});});});
+ if(mentions.length){mentions.sort(function(a,b){return ix(a.from)-ix(b.from);});
+  html+='<h3>傳記中提及此名詞的人物</h3><span class="refs">'+mentions.map(function(m){return '<button class="refbtn" data-ref="char:'+m.cid+'">'+esc(CMAP[m.cid].zh)+' S'+m.from[0]+'E'+m.from[1]+'</button>';}).join('')+'</span>';}
+ $('tdTitle').textContent=tm.zh;$('tdBody').innerHTML=html;$('termdetail').hidden=false;$('tdBody').scrollTop=0;
+}
+function closeTerm(){$('termdetail').hidden=true;}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-ref]');if(b){e.stopPropagation();openRef(b.getAttribute('data-ref'));}});
+$('tdClose').addEventListener('click',closeTerm);
+function parseHash(){var m=/^#\/s(\d+)e(\d+)\/(char|term|house)\/([a-z0-9-]+)$/.exec(location.hash||'');if(!m)return null;
+ var s=+m[1],e=+m[2];if(!EPS[s]||e<1||e>EPS[s])return null;return {cur:[s,e],kind:m[3],id:m[4]};}
+function applyHash(){var h=parseHash();if(!h)return false;
+ cur=h.cur;selS.value=cur[0];fillEps();apply();
+ if(h.kind==='char'&&S.vis[h.id])renderEgo(h.id);
+ else if(h.kind==='term')openTerm(h.id);
+ else if(h.kind==='house')focusHouse(h.id);
+ return true;}
+window.addEventListener('hashchange',function(){if(suppressHash)return;if(!applyHash()){closeTerm();if(selected)closeEgo();}});
+window.GOT.openTerm=openTerm;window.GOT.openRef=openRef;
 // ---- events ----
-housesEl.addEventListener('click',function(e){var n=e.target.closest('.node');if(!n)return;renderEgo(n.getAttribute('data-id'));});
-egoEl.addEventListener('click',function(e){if(e.target.closest('#egoBack')){closeEgo();return;}var b=e.target.closest('[data-go]');if(b)renderEgo(b.getAttribute('data-go'));});
+housesEl.addEventListener('click',function(e){var n=e.target.closest('.node');if(!n)return;setHash('char',n.getAttribute('data-id'));renderEgo(n.getAttribute('data-id'));});
+egoEl.addEventListener('click',function(e){if(e.target.closest('#egoBack')){closeEgo();return;}var b=e.target.closest('[data-go]');if(b){setHash('char',b.getAttribute('data-go'));renderEgo(b.getAttribute('data-go'));}});
 function hdrH(){return $('hdr').getBoundingClientRect().height;}
 houseBar.addEventListener('click',function(e){var b=e.target.closest('.hbtn');if(b)focusHouse(b.getAttribute('data-h'));});
 function focusHouse(id){
@@ -690,6 +759,7 @@ function renderGlossary(){
  $('glosList').innerHTML=!TERMS.length?'<div class="empty">名詞內容整理中。</div>':(!list.length?'<div class="empty">'+(all.length?'找不到符合的名詞。':'目前進度還沒有可解釋的名詞。')+'</div>':
   list.map(function(t){return '<div class="gl-item" data-term="'+esc(t.id)+'" data-cat="'+esc(t.category)+'"><span class="nm">'+esc(t.zh)+'</span><span class="en">'+esc(t.en)+'</span><span class="cat">'+esc(t.category)+'</span>'+noteHTML(notesAt(cur,'term',t.id))+'<p>'+esc(t.text)+'</p></div>';}).join(''));
 }
+$('glosList').addEventListener('click',function(e){var it=e.target.closest('.gl-item');if(it){setGlos(false);openTerm(it.getAttribute('data-term'));}});
 $('glosChips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b||b.disabled)return;e.stopPropagation();glosCat=b.getAttribute('data-cat');renderGlossary();});
 glosBtn.addEventListener('click',function(e){e.stopPropagation();setGlos(glos.hidden);});
 $('glosClose').addEventListener('click',function(){setGlos(false);});
@@ -699,7 +769,7 @@ window.GOT.openGlossary=function(){setGlos(true);};
 legBtn.addEventListener('click',function(e){e.stopPropagation();setLeg(leg.hidden);});
 $('legClose').addEventListener('click',function(){setLeg(false);});
 document.addEventListener('click',function(e){if(!leg.hidden&&!e.target.closest('#legend')&&e.target!==legBtn)setLeg(false);});
-setHdr();apply();
+setHdr();apply();applyHash();
 })();
 </script>
 </body>

@@ -2,3 +2,4 @@ node_modules/
 .DS_Store
 *-report.json
 *.png
+got-relationship-map.html
