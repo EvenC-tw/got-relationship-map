@@ -58,13 +58,21 @@ const LOOK_MIN=[
 let lookChecks=0,creditChecks=0;const lookChanges=[];
 // photo portraits: first look at intro, increasing, credit recorded; later photos only from their (safe) episode
 const PT=G.PORTRAITS||{},PC=G.PORTRAIT_CREDITS||[],FREE=/^(CC BY(-SA)? [0-9.]+( [a-z]+)?|CC0|Public domain)$/i;
-const PHOTO_MIN={tommen:[4,3],myrcella:[5,4],daario:[4,1],mountain:[2,1],raven:[6,2],nightking:[6,5]};
+// reviewed later-stage portrait episodes per character (exact from-episodes;
+// a later look not listed here fails the check until human-reviewed for spoilers)
+const PHOTO_MIN={tommen:[[4,3]],myrcella:[[5,4]],daario:[[4,1]],mountain:[[2,1],[4,7]],raven:[[6,2]],nightking:[[6,5]],
+ tyrion:[[3,1],[5,1],[7,1],[8,6]],jon:[[3,1],[5,3],[6,10],[8,1]],cersei:[[4,2],[5,10],[6,10],[8,1]],
+ dany:[[3,4],[5,1],[7,1],[8,6]],sansa:[[3,8],[4,8],[6,9],[8,6]],arya:[[1,10],[5,2],[7,4],[8,3]],
+ jaime:[[3,3],[4,1],[7,7],[8,2]],bran:[[4,10],[7,3],[8,6]],theon:[[2,6],[4,2],[6,7],[8,1]],
+ sam:[[3,8],[6,10],[8,1]],davos:[[5,10],[7,1],[8,6]],jorah:[[4,8],[7,5],[8,3]],varys:[[5,1],[7,1],[8,5]],
+ brienne:[[4,4],[6,2],[8,2]],hound:[[3,8],[6,7],[8,5]],littlefinger:[[4,5],[6,10],[7,7]],
+ margaery:[[3,2],[5,3],[6,10]],robb:[[1,10],[3,1]],tywin:[[2,10],[4,1]],joffrey:[[1,7],[4,2]]};
 let photoChars=0,photoLooks=0;
 G.CHARS.forEach(c=>{const L=PT[c.id];if(!L)return;photoChars++;
  if(ix(L[0][0])!==ix(c.introduced))errors.push(`portrait ${c.id} first look ${ep(L[0][0])} must start at intro ${ep(c.introduced)}`);
  L.forEach((st,i)=>{photoLooks++;if(i&&ix(st[0])<=ix(L[i-1][0]))errors.push('portrait looks not increasing '+c.id);if(st[0][1]<1||st[0][1]>G.EPS[st[0][0]])errors.push('portrait bad episode '+c.id);
-  if(i){lookChanges.push(c.id+'@'+ep(st[0]));if(!PHOTO_MIN[c.id]||ix(st[0])<ix(PHOTO_MIN[c.id]))errors.push('portrait later look not reviewed or too early '+c.id+'@'+ep(st[0]));}
-  if(!/^iVBORw0KGgo/.test(st[1]))errors.push('portrait not a png '+c.id);
+  if(i){lookChanges.push(c.id+'@'+ep(st[0]));if(!(PHOTO_MIN[c.id]||[]).some(m=>ix(m)===ix(st[0])))errors.push('portrait later look not reviewed '+c.id+'@'+ep(st[0]));}
+  if(st[3]==='jpg'){if(!/^\/9j\//.test(st[1]))errors.push('portrait not a jpeg '+c.id);}else if(!/^iVBORw0KGgo/.test(st[1]))errors.push('portrait not a png '+c.id);
   const k=PC[st[2]];if(!k||!k[0]||!k[1]||!k[2]||!k[4])errors.push('portrait credit missing '+c.id);else if(k[5]&&!FREE.test(k[2]))errors.push('portrait marked free with non-free license '+c.id+' '+k[2]);});});
 Object.keys(PT).forEach(id=>{if(!G.CHARS.some(c=>c.id===id))errors.push('portrait for unknown character '+id);});
 G.CHARS.forEach(c=>{if(PT[c.id])return;const L=AVL[c.id];if(!L||!L.length){errors.push('avatar missing '+c.id);return;}

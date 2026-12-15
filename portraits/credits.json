@@ -30,66 +30,6 @@
   "via": "Wikimedia Commons"
  },
  {
-  "id": "robb",
-  "from": [
-   1,
-   1
-  ],
-  "actor": "Richard Madden",
-  "free": true,
-  "title": "Richard Madden 2009 cropped.jpg",
-  "author": "Jac Mac from Northern Ireland",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Richard_Madden_2009_cropped.jpg",
-  "via": "Wikimedia Commons"
- },
- {
-  "id": "sansa",
-  "from": [
-   1,
-   1
-  ],
-  "actor": "Sophie Turner",
-  "free": true,
-  "title": "Sophie Turner SDCC 2014 (cropped).jpg",
-  "author": "Gage Skidmore",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Sophie_Turner_SDCC_2014_(cropped).jpg",
-  "via": "Wikimedia Commons"
- },
- {
-  "id": "arya",
-  "from": [
-   1,
-   1
-  ],
-  "actor": "Maisie Williams",
-  "free": true,
-  "title": "Maisie Williams 2011.jpg",
-  "author": "Jac Mac from Scotland",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Maisie_Williams_2011.jpg",
-  "via": "Wikimedia Commons"
- },
- {
-  "id": "bran",
-  "from": [
-   1,
-   1
-  ],
-  "actor": "Isaac Hempstead Wright",
-  "free": true,
-  "title": "Isaac Hempstead-Wright (November 2011).jpg",
-  "author": "Tamara Craiu",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Isaac_Hempstead-Wright_(November_2011).jpg",
-  "via": "Wikimedia Commons"
- },
- {
   "id": "rickon",
   "from": [
    1,
@@ -103,21 +43,6 @@
   "licenseUrl": "",
   "page": "https://gameofthrones.fandom.com/wiki/File:Rickon_Stark_s1_having_fun.jpg",
   "via": "Game of Thrones Wiki（Fandom）"
- },
- {
-  "id": "jon",
-  "from": [
-   1,
-   1
-  ],
-  "actor": "Kit Harington",
-  "free": true,
-  "title": "Kit Harington Comic-Con 2011.jpg",
-  "author": "Hilary from United Kingdom",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Kit_Harington_Comic-Con_2011.jpg",
-  "via": "Wikimedia Commons"
  },
  {
   "id": "lyanna",
@@ -252,81 +177,6 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Bella_Ramsey_at_the_2022_TIFF_Premiere_of_Catherine_Called_Birdy_(52358884651)_(cropped).jpg",
-  "via": "Wikimedia Commons"
- },
- {
-  "id": "tywin",
-  "from": [
-   1,
-   7
-  ],
-  "actor": "Charles Dance",
-  "free": true,
-  "title": "Charles dance gcc 2018.jpg",
-  "author": "German Comic Con",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Charles_dance_gcc_2018.jpg",
-  "via": "Wikimedia Commons"
- },
- {
-  "id": "cersei",
-  "from": [
-   1,
-   1
-  ],
-  "actor": "Lena Headey",
-  "free": true,
-  "title": "Headey, Lena (2007).jpg",
-  "author": "pinguino k from North Hollywood, USA",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Headey,_Lena_(2007).jpg",
-  "via": "Wikimedia Commons"
- },
- {
-  "id": "jaime",
-  "from": [
-   1,
-   1
-  ],
-  "actor": "Nikolaj Coster-Waldau",
-  "free": true,
-  "title": "Nikolaj Coster-Waldau 2012 (cropped).jpg",
-  "author": "Peabody Awards",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Nikolaj_Coster-Waldau_2012_(cropped).jpg",
-  "via": "Wikimedia Commons"
- },
- {
-  "id": "tyrion",
-  "from": [
-   1,
-   1
-  ],
-  "actor": "Peter Dinklage",
-  "free": true,
-  "title": "Peter Dinklage (9348075009).jpg",
-  "author": "Gage Skidmore from Peoria, AZ, United States of America",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Peter_Dinklage_(9348075009).jpg",
-  "via": "Wikimedia Commons"
- },
- {
-  "id": "joffrey",
-  "from": [
-   1,
-   1
-  ],
-  "actor": "Jack Gleeson",
-  "free": true,
-  "title": "Jack Gleeson (August 2012).jpg",
-  "author": "Verónica Paz",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Jack_Gleeson_(August_2012).jpg",
   "via": "Wikimedia Commons"
  },
  {
@@ -465,21 +315,6 @@
   "via": "Wikimedia Commons"
  },
  {
-  "id": "davos",
-  "from": [
-   2,
-   1
-  ],
-  "actor": "Liam Cunningham",
-  "free": true,
-  "title": "Liam Cunningham.jpg",
-  "author": "Floris Looijesteijn",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Liam_Cunningham.jpg",
-  "via": "Wikimedia Commons"
- },
- {
   "id": "melisandre",
   "from": [
    2,
@@ -507,21 +342,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Joseph_Dempsie_lkkkkkkkkkkkkkl.jpg",
-  "via": "Wikimedia Commons"
- },
- {
-  "id": "dany",
-  "from": [
-   1,
-   1
-  ],
-  "actor": "Emilia Clarke",
-  "free": true,
-  "title": "Emilia Clarke (9347957209) (cropped).jpg",
-  "author": "Gage Skidmore",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Emilia_Clarke_(9347957209)_(cropped).jpg",
   "via": "Wikimedia Commons"
  },
  {
@@ -582,21 +402,6 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:FSC2014_-_Jason_Momoa_Q%26A_panel_25.jpg",
-  "via": "Wikimedia Commons"
- },
- {
-  "id": "jorah",
-  "from": [
-   1,
-   1
-  ],
-  "actor": "Iain Glen",
-  "free": true,
-  "title": "Iain Glen.jpg",
-  "author": "uberpixelphoto (Alan Chang)",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Iain_Glen.jpg",
   "via": "Wikimedia Commons"
  },
  {
@@ -750,21 +555,6 @@
   "via": "Wikimedia Commons"
  },
  {
-  "id": "theon",
-  "from": [
-   1,
-   1
-  ],
-  "actor": "Alfie Allen",
-  "free": true,
-  "title": "Alfie Allen 2009.jpg",
-  "author": "Jac Mac from Scotland",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Alfie_Allen_2009.jpg",
-  "via": "Wikimedia Commons"
- },
- {
   "id": "balon",
   "from": [
    2,
@@ -885,21 +675,6 @@
   "via": "Wikimedia Commons"
  },
  {
-  "id": "margaery",
-  "from": [
-   2,
-   3
-  ],
-  "actor": "Natalie Dormer",
-  "free": true,
-  "title": "Natalie Dormer (8464853890).jpg",
-  "author": "Sean Reynolds from Liverpool, United Kingdom",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Natalie_Dormer_(8464853890).jpg",
-  "via": "Wikimedia Commons"
- },
- {
   "id": "loras",
   "from": [
    1,
@@ -972,21 +747,6 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:James_Cosmo_2014_(cropped).jpg",
-  "via": "Wikimedia Commons"
- },
- {
-  "id": "sam",
-  "from": [
-   1,
-   4
-  ],
-  "actor": "John Bradley",
-  "free": true,
-  "title": "John Bradley by Gage Skidmore.jpg",
-  "author": "Gage Skidmore",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:John_Bradley_by_Gage_Skidmore.jpg",
   "via": "Wikimedia Commons"
  },
  {
@@ -1110,36 +870,6 @@
   "via": "Wikimedia Commons"
  },
  {
-  "id": "varys",
-  "from": [
-   1,
-   3
-  ],
-  "actor": "Conleth Hill",
-  "free": true,
-  "title": "Conleth Hill (28472857502).jpg",
-  "author": "Gage Skidmore from Peoria, AZ, United States of America",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Conleth_Hill_(28472857502).jpg",
-  "via": "Wikimedia Commons"
- },
- {
-  "id": "littlefinger",
-  "from": [
-   1,
-   3
-  ],
-  "actor": "Aidan Gillen",
-  "free": true,
-  "title": "Aidan Gillen.jpg",
-  "author": "Raura",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Aidan_Gillen.jpg",
-  "via": "Wikimedia Commons"
- },
- {
   "id": "pycelle",
   "from": [
    1,
@@ -1152,21 +882,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Julian_Glover_at_Noris_Force_Con_(cropped).jpg",
-  "via": "Wikimedia Commons"
- },
- {
-  "id": "hound",
-  "from": [
-   1,
-   1
-  ],
-  "actor": "Rory McCann",
-  "free": true,
-  "title": "Rory McCann (January 2013).jpg",
-  "author": "Claire Firkins",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Rory_McCann_(January_2013).jpg",
   "via": "Wikimedia Commons"
  },
  {
@@ -1242,21 +957,6 @@
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Sibel_Kekilli_(Berlinale_2012)_3.jpg",
-  "via": "Wikimedia Commons"
- },
- {
-  "id": "brienne",
-  "from": [
-   2,
-   3
-  ],
-  "actor": "Gwendoline Christie",
-  "free": true,
-  "title": "Gwendoline Christie.jpg",
-  "author": "Gage Skidmore",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Gwendoline_Christie.jpg",
   "via": "Wikimedia Commons"
  },
  {
@@ -1423,5 +1123,1280 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Vladimir-furdik.jpg",
   "via": "Wikimedia Commons"
+ },
+ {
+  "id": "arya",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Maisie Williams",
+  "free": false,
+  "title": "Arya Stark 1x05.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Arya_Stark_1x05.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "arya",
+  "from": [
+   1,
+   10
+  ],
+  "actor": "Maisie Williams",
+  "free": false,
+  "title": "Arya.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Arya.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "arya",
+  "from": [
+   5,
+   2
+  ],
+  "actor": "Maisie Williams",
+  "free": false,
+  "title": "GOT502.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:GOT502.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "arya",
+  "from": [
+   7,
+   4
+  ],
+  "actor": "Maisie Williams",
+  "free": false,
+  "title": "Arya s7 infobox.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Arya_s7_infobox.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "arya",
+  "from": [
+   8,
+   3
+  ],
+  "actor": "Maisie Williams",
+  "free": false,
+  "title": "Arya S8 Ep3.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Arya_S8_Ep3.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "bran",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Isaac Hempstead Wright",
+  "free": false,
+  "title": "Jon, Bran and Robb.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Jon%2C_Bran_and_Robb.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "bran",
+  "from": [
+   4,
+   10
+  ],
+  "actor": "Isaac Hempstead Wright",
+  "free": false,
+  "title": "S04E4 - Bran .png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:S04E4_-_Bran_.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "bran",
+  "from": [
+   7,
+   3
+  ],
+  "actor": "Isaac Hempstead Wright",
+  "free": false,
+  "title": "Sansa Arya Bran TSOW.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Sansa_Arya_Bran_TSOW.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "bran",
+  "from": [
+   8,
+   6
+  ],
+  "actor": "Isaac Hempstead Wright",
+  "free": false,
+  "title": "Bran S8 Ep6.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Bran_S8_Ep6.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "brienne",
+  "from": [
+   2,
+   3
+  ],
+  "actor": "Gwendoline Christie",
+  "free": false,
+  "title": "BrienneJoinsRenlysKingsguard.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:BrienneJoinsRenlysKingsguard.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "brienne",
+  "from": [
+   4,
+   4
+  ],
+  "actor": "Gwendoline Christie",
+  "free": false,
+  "title": "Season-4-Episode-4-Oathkeeper-game-of-thrones.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Season-4-Episode-4-Oathkeeper-game-of-thrones.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "brienne",
+  "from": [
+   6,
+   2
+  ],
+  "actor": "Gwendoline Christie",
+  "free": false,
+  "title": "Brienne swears to Sansa..png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Brienne_swears_to_Sansa..png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "brienne",
+  "from": [
+   8,
+   2
+  ],
+  "actor": "Gwendoline Christie",
+  "free": false,
+  "title": "S8 Brienne Profil.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:S8_Brienne_Profil.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "cersei",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Lena Headey",
+  "free": false,
+  "title": "Cersei 1x01.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Cersei_1x01.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "cersei",
+  "from": [
+   4,
+   2
+  ],
+  "actor": "Lena Headey",
+  "free": false,
+  "title": "Game-of-thrones-season-4-vengeance-trailer-cersei-lannister.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Game-of-thrones-season-4-vengeance-trailer-cersei-lannister.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "cersei",
+  "from": [
+   5,
+   10
+  ],
+  "actor": "Lena Headey",
+  "free": false,
+  "title": "Cersei Lannister (S05E10).jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Cersei_Lannister_%28S05E10%29.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "cersei",
+  "from": [
+   6,
+   10
+  ],
+  "actor": "Lena Headey",
+  "free": false,
+  "title": "Queen Cersei Main The winds of Winter.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Queen_Cersei_Main_The_winds_of_Winter.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "cersei",
+  "from": [
+   8,
+   1
+  ],
+  "actor": "Lena Headey",
+  "free": false,
+  "title": "Cersei-Lannister-801-Kings-Landing-Red-Keep-Battlements-Season-8.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Cersei-Lannister-801-Kings-Landing-Red-Keep-Battlements-Season-8.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "dany",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Emilia Clarke",
+  "free": false,
+  "title": "Daenerys in wedding dress.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Daenerys_in_wedding_dress.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "dany",
+  "from": [
+   3,
+   4
+  ],
+  "actor": "Emilia Clarke",
+  "free": false,
+  "title": "Dany Season 3 Ep 4 Army.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Dany_Season_3_Ep_4_Army.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "dany",
+  "from": [
+   5,
+   1
+  ],
+  "actor": "Emilia Clarke",
+  "free": false,
+  "title": "The Sons of the Harpy 06.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:The_Sons_of_the_Harpy_06.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "dany",
+  "from": [
+   7,
+   1
+  ],
+  "actor": "Emilia Clarke",
+  "free": false,
+  "title": "Daenerys-Missandei-Spoils-of-War-2.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Daenerys-Missandei-Spoils-of-War-2.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "dany",
+  "from": [
+   8,
+   6
+  ],
+  "actor": "Emilia Clarke",
+  "free": false,
+  "title": "Dany Throne S8 Ep6 02.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Dany_Throne_S8_Ep6_02.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "davos",
+  "from": [
+   2,
+   1
+  ],
+  "actor": "Liam Cunningham",
+  "free": false,
+  "title": "Davos 2x04.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Davos_2x04.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "davos",
+  "from": [
+   5,
+   10
+  ],
+  "actor": "Liam Cunningham",
+  "free": false,
+  "title": "Davos and Shireen The Dance of Dragons.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Davos_and_Shireen_The_Dance_of_Dragons.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "davos",
+  "from": [
+   7,
+   1
+  ],
+  "actor": "Liam Cunningham",
+  "free": false,
+  "title": "705 Davos Jon.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:705_Davos_Jon.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "davos",
+  "from": [
+   8,
+   6
+  ],
+  "actor": "Liam Cunningham",
+  "free": false,
+  "title": "Davossmallcouncil.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Davossmallcouncil.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "hound",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Rory McCann",
+  "free": false,
+  "title": "Sandor 1x01.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Sandor_1x01.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "hound",
+  "from": [
+   3,
+   8
+  ],
+  "actor": "Rory McCann",
+  "free": false,
+  "title": "Arya and Sandor - Second Sons (episode).png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Arya_and_Sandor_-_Second_Sons_%28episode%29.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "hound",
+  "from": [
+   6,
+   7
+  ],
+  "actor": "Rory McCann",
+  "free": false,
+  "title": "The Broken Man 17.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:The_Broken_Man_17.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "hound",
+  "from": [
+   8,
+   5
+  ],
+  "actor": "Rory McCann",
+  "free": false,
+  "title": "Sandor & Arya S8 Ep5.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Sandor_%26_Arya_S8_Ep5.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "jaime",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Nikolaj Coster-Waldau",
+  "free": false,
+  "title": "Jaime 1x02.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Jaime_1x02.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "jaime",
+  "from": [
+   3,
+   3
+  ],
+  "actor": "Nikolaj Coster-Waldau",
+  "free": false,
+  "title": "Jaime recounts the past s3e5.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Jaime_recounts_the_past_s3e5.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "jaime",
+  "from": [
+   4,
+   1
+  ],
+  "actor": "Nikolaj Coster-Waldau",
+  "free": false,
+  "title": "Jaimehandfitted.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Jaimehandfitted.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "jaime",
+  "from": [
+   7,
+   7
+  ],
+  "actor": "Nikolaj Coster-Waldau",
+  "free": false,
+  "title": "707 Bronn Jaime Lannister.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:707_Bronn_Jaime_Lannister.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "jaime",
+  "from": [
+   8,
+   2
+  ],
+  "actor": "Nikolaj Coster-Waldau",
+  "free": false,
+  "title": "Jaime Season 8.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Jaime_Season_8.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "joffrey",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Jack Gleeson",
+  "free": false,
+  "title": "Winter is Coming joffrey looks at sansa.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Winter_is_Coming_joffrey_looks_at_sansa.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "joffrey",
+  "from": [
+   1,
+   7
+  ],
+  "actor": "Jack Gleeson",
+  "free": false,
+  "title": "Joffrey 1x07.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Joffrey_1x07.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "joffrey",
+  "from": [
+   4,
+   2
+  ],
+  "actor": "Jack Gleeson",
+  "free": false,
+  "title": "Jofmargwed.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Jofmargwed.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "jon",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Kit Harington",
+  "free": false,
+  "title": "Jon, Bran and Robb.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Jon%2C_Bran_and_Robb.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "jon",
+  "from": [
+   3,
+   1
+  ],
+  "actor": "Kit Harington",
+  "free": false,
+  "title": "GameOfThronesS3-2.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:GameOfThronesS3-2.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "jon",
+  "from": [
+   5,
+   3
+  ],
+  "actor": "Kit Harington",
+  "free": false,
+  "title": "Jon Kill the Boy.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Jon_Kill_the_Boy.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "jon",
+  "from": [
+   6,
+   10
+  ],
+  "actor": "Kit Harington",
+  "free": false,
+  "title": "Winds of winter jon snow.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Winds_of_winter_jon_snow.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "jon",
+  "from": [
+   8,
+   1
+  ],
+  "actor": "Kit Harington",
+  "free": false,
+  "title": "JonSnowSeason8HB.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:JonSnowSeason8HB.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "jorah",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Iain Glen",
+  "free": false,
+  "title": "JorahGiftToDaenerysSeason1.PNG",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:JorahGiftToDaenerysSeason1.PNG",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "jorah",
+  "from": [
+   4,
+   8
+  ],
+  "actor": "Iain Glen",
+  "free": false,
+  "title": "DanyJorahExile.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:DanyJorahExile.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "jorah",
+  "from": [
+   7,
+   5
+  ],
+  "actor": "Iain Glen",
+  "free": false,
+  "title": "Dany and Jorah Eastwatch.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Dany_and_Jorah_Eastwatch.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "jorah",
+  "from": [
+   8,
+   3
+  ],
+  "actor": "Iain Glen",
+  "free": false,
+  "title": "Winterfell ep Jorah s8.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Winterfell_ep_Jorah_s8.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "littlefinger",
+  "from": [
+   1,
+   3
+  ],
+  "actor": "Aidan Gillen",
+  "free": false,
+  "title": "Petyr 1x07.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Petyr_1x07.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "littlefinger",
+  "from": [
+   4,
+   5
+  ],
+  "actor": "Aidan Gillen",
+  "free": false,
+  "title": "Petyr speaks to robin s4.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Petyr_speaks_to_robin_s4.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "littlefinger",
+  "from": [
+   6,
+   10
+  ],
+  "actor": "Aidan Gillen",
+  "free": false,
+  "title": "Winds of winter littlefinger s6.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Winds_of_winter_littlefinger_s6.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "littlefinger",
+  "from": [
+   7,
+   7
+  ],
+  "actor": "Aidan Gillen",
+  "free": false,
+  "title": "707 Petyr Baelish.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:707_Petyr_Baelish.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "margaery",
+  "from": [
+   2,
+   3
+  ],
+  "actor": "Natalie Dormer",
+  "free": false,
+  "title": "Margaery.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Margaery.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "margaery",
+  "from": [
+   3,
+   2
+  ],
+  "actor": "Natalie Dormer",
+  "free": false,
+  "title": "Sansa Margaery Bear and Maiden Fair.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Sansa_Margaery_Bear_and_Maiden_Fair.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "margaery",
+  "from": [
+   5,
+   3
+  ],
+  "actor": "Natalie Dormer",
+  "free": false,
+  "title": "Margaery wearing Cersei style clothes in Season 5.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Margaery_wearing_Cersei_style_clothes_in_Season_5.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "margaery",
+  "from": [
+   6,
+   10
+  ],
+  "actor": "Natalie Dormer",
+  "free": false,
+  "title": "Margaery Death.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Margaery_Death.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "robb",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Richard Madden",
+  "free": false,
+  "title": "Robb 1x02.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Robb_1x02.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "robb",
+  "from": [
+   1,
+   10
+  ],
+  "actor": "Richard Madden",
+  "free": false,
+  "title": "RobbStarkNorthRemembers.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:RobbStarkNorthRemembers.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "robb",
+  "from": [
+   3,
+   1
+  ],
+  "actor": "Richard Madden",
+  "free": false,
+  "title": "Robb 3x03.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Robb_3x03.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "sam",
+  "from": [
+   1,
+   4
+  ],
+  "actor": "John Bradley",
+  "free": false,
+  "title": "Samwell Tarly 1x04.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Samwell_Tarly_1x04.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "sam",
+  "from": [
+   3,
+   8
+  ],
+  "actor": "John Bradley",
+  "free": false,
+  "title": "SamwellTarlyS3EP02.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:SamwellTarlyS3EP02.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "sam",
+  "from": [
+   6,
+   10
+  ],
+  "actor": "John Bradley",
+  "free": false,
+  "title": "Sam Desk.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Sam_Desk.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "sam",
+  "from": [
+   8,
+   1
+  ],
+  "actor": "John Bradley",
+  "free": false,
+  "title": "Sam S8.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Sam_S8.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "sansa",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Sophie Turner",
+  "free": false,
+  "title": "SansaStarkS1Promo.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:SansaStarkS1Promo.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "sansa",
+  "from": [
+   3,
+   8
+  ],
+  "actor": "Sophie Turner",
+  "free": false,
+  "title": "Second sons marriage sansa tyrion.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Second_sons_marriage_sansa_tyrion.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "sansa",
+  "from": [
+   4,
+   8
+  ],
+  "actor": "Sophie Turner",
+  "free": false,
+  "title": "Sansa's new clothes.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Sansa%27s_new_clothes.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "sansa",
+  "from": [
+   6,
+   9
+  ],
+  "actor": "Sophie Turner",
+  "free": false,
+  "title": "Battle of the Bastards 15.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Battle_of_the_Bastards_15.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "sansa",
+  "from": [
+   8,
+   6
+  ],
+  "actor": "Sophie Turner",
+  "free": false,
+  "title": "Queen Sansa S8 Ep6.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Queen_Sansa_S8_Ep6.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "theon",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Alfie Allen",
+  "free": false,
+  "title": "Theon and Robb 1x09.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Theon_and_Robb_1x09.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "theon",
+  "from": [
+   2,
+   6
+  ],
+  "actor": "Alfie Allen",
+  "free": false,
+  "title": "Theon 2x10 infobox.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Theon_2x10_infobox.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "theon",
+  "from": [
+   4,
+   2
+  ],
+  "actor": "Alfie Allen",
+  "free": false,
+  "title": "Reekandramsaymoat.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Reekandramsaymoat.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "theon",
+  "from": [
+   6,
+   7
+  ],
+  "actor": "Alfie Allen",
+  "free": false,
+  "title": "Theon Greyjoy returns.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Theon_Greyjoy_returns.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "theon",
+  "from": [
+   8,
+   1
+  ],
+  "actor": "Alfie Allen",
+  "free": false,
+  "title": "S8 Ep 1 Theon.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:S8_Ep_1_Theon.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "tyrion",
+  "from": [
+   1,
+   1
+  ],
+  "actor": "Peter Dinklage",
+  "free": false,
+  "title": "Tyrion slaps Joffrey.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Tyrion_slaps_Joffrey.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "tyrion",
+  "from": [
+   3,
+   1
+  ],
+  "actor": "Peter Dinklage",
+  "free": false,
+  "title": "Tyrion Lannister S3.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Tyrion_Lannister_S3.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "tyrion",
+  "from": [
+   5,
+   1
+  ],
+  "actor": "Peter Dinklage",
+  "free": false,
+  "title": "GOT Season 5 02.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:GOT_Season_5_02.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "tyrion",
+  "from": [
+   7,
+   1
+  ],
+  "actor": "Peter Dinklage",
+  "free": false,
+  "title": "703 Tyrion.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:703_Tyrion.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "tyrion",
+  "from": [
+   8,
+   6
+  ],
+  "actor": "Peter Dinklage",
+  "free": false,
+  "title": "Tyrion S8 Ep6.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Tyrion_S8_Ep6.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "tywin",
+  "from": [
+   1,
+   7
+  ],
+  "actor": "Charles Dance",
+  "free": false,
+  "title": "Tywin 1x08.png",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Tywin_1x08.png",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "tywin",
+  "from": [
+   2,
+   10
+  ],
+  "actor": "Charles Dance",
+  "free": false,
+  "title": "Tywin Kissed by Fire.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Tywin_Kissed_by_Fire.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "tywin",
+  "from": [
+   4,
+   1
+  ],
+  "actor": "Charles Dance",
+  "free": false,
+  "title": "Tywin Lannister 4x08.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Tywin_Lannister_4x08.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "varys",
+  "from": [
+   1,
+   3
+  ],
+  "actor": "Conleth Hill",
+  "free": false,
+  "title": "Varys.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Varys.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "varys",
+  "from": [
+   5,
+   1
+  ],
+  "actor": "Conleth Hill",
+  "free": false,
+  "title": "Varys in Pentos.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Varys_in_Pentos.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "varys",
+  "from": [
+   7,
+   1
+  ],
+  "actor": "Conleth Hill",
+  "free": false,
+  "title": "Tyrion and Varys Eastwatch.jpg",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Tyrion_and_Varys_Eastwatch.jpg",
+  "via": "Game of Thrones Wiki（Fandom）"
+ },
+ {
+  "id": "varys",
+  "from": [
+   8,
+   5
+  ],
+  "actor": "Conleth Hill",
+  "free": false,
+  "title": "Varys8x05Dragonstone.PNG",
+  "author": "HBO",
+  "license": "非自由授權（影集劇照／宣傳照，合理使用）",
+  "licenseUrl": "",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Varys8x05Dragonstone.PNG",
+  "via": "Game of Thrones Wiki（Fandom）"
  }
 ]

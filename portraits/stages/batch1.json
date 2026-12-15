@@ -1,0 +1,252 @@
+[
+  {
+    "id": "tyrion",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:Tyrion slaps Joffrey.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Tyrion_slaps_Joffrey.jpg",
+    "evidence": "S1E1 Winterfell scene slapping Joffrey awake; clean-shaven, blond court hair, no scar/beard."
+  },
+  {
+    "id": "tyrion",
+    "from": [
+      3,
+      1
+    ],
+    "file": "File:Tyrion Lannister S3.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Tyrion_Lannister_S3.jpg",
+    "evidence": "Season 3 portrait; healed diagonal face scar visible on cheek, dark court clothing, no beard."
+  },
+  {
+    "id": "tyrion",
+    "from": [
+      5,
+      1
+    ],
+    "file": "File:GOT Season 5 02.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:GOT_Season_5_02.jpg",
+    "evidence": "Season 5 still; grown-out curly hair and full scruffy beard of exile period, plain vest/shirt, scar under beard."
+  },
+  {
+    "id": "tyrion",
+    "from": [
+      7,
+      1
+    ],
+    "file": "File:703 Tyrion.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:703_Tyrion.jpg",
+    "evidence": "S7E3 still; greying beard, dark striped Hand of the Queen coat with Hand pin visible."
+  },
+  {
+    "id": "tyrion",
+    "from": [
+      8,
+      6
+    ],
+    "file": "File:Tyrion S8 Ep6.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Tyrion_S8_Ep6.jpg",
+    "evidence": "S8E6 still in ruined King's Landing; full greying beard, dark Hand coat with pin."
+  },
+  {
+    "id": "jon",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:Jon, Bran and Robb.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Jon%2C_Bran_and_Robb.jpg",
+    "evidence": "S1 Winterfell archery yard with Bran and Robb; young clean-shaven Jon in brown Stark leathers, hair loose."
+  },
+  {
+    "id": "jon",
+    "from": [
+      3,
+      1
+    ],
+    "file": "File:GameOfThronesS3-2.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:GameOfThronesS3-2.jpg",
+    "evidence": "Season 3 promo in heavy wildling-style furs beyond the Wall; long loose hair, light beard."
+  },
+  {
+    "id": "jon",
+    "from": [
+      5,
+      3
+    ],
+    "file": "File:Jon Kill the Boy.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Jon_Kill_the_Boy.jpg",
+    "evidence": "S5 'Kill the Boy' era still; Lord Commander black feathered cloak, long loose hair."
+  },
+  {
+    "id": "jon",
+    "from": [
+      6,
+      10
+    ],
+    "file": "File:Winds of winter jon snow.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Winds_of_winter_jon_snow.jpg",
+    "evidence": "S6E10 'The Winds of Winter' close-up; hair tied back, beard, fur-trimmed northern cloak as King in the North."
+  },
+  {
+    "id": "jon",
+    "from": [
+      8,
+      1
+    ],
+    "file": "File:JonSnowSeason8HB.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:JonSnowSeason8HB.jpg",
+    "evidence": "Season 8 portrait; hair tied back, full beard, fur cloak over northern armour."
+  },
+  {
+    "id": "cersei",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:Cersei 1x01.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Cersei_1x01.jpg",
+    "evidence": "S1E1 arrival at Winterfell; long blonde hair, fur-trimmed queen's gown."
+  },
+  {
+    "id": "cersei",
+    "from": [
+      4,
+      2
+    ],
+    "file": "File:Game-of-thrones-season-4-vengeance-trailer-cersei-lannister.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Game-of-thrones-season-4-vengeance-trailer-cersei-lannister.jpg",
+    "evidence": "Season 4 trailer still; long braided blonde queen hair and dark court dress, pre-walk (Purple Wedding era)."
+  },
+  {
+    "id": "cersei",
+    "from": [
+      5,
+      10
+    ],
+    "file": "File:Cersei Lannister (S05E10).jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Cersei_Lannister_%28S05E10%29.jpg",
+    "evidence": "S5E10 still after walk of atonement; very short cropped blonde hair, plain grey dress."
+  },
+  {
+    "id": "cersei",
+    "from": [
+      6,
+      10
+    ],
+    "file": "File:Queen Cersei Main The winds of Winter.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Queen_Cersei_Main_The_winds_of_Winter.jpg",
+    "evidence": "S6E10 coronation look; crown, short hair, black high-collared queen dress before Iron Throne."
+  },
+  {
+    "id": "cersei",
+    "from": [
+      8,
+      1
+    ],
+    "file": "File:Cersei-Lannister-801-Kings-Landing-Red-Keep-Battlements-Season-8.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Cersei-Lannister-801-Kings-Landing-Red-Keep-Battlements-Season-8.jpg",
+    "evidence": "S8E1 Red Keep battlements still; short blonde bob, black armoured queen dress with silver shoulder pieces."
+  },
+  {
+    "id": "dany",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:Daenerys in wedding dress.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Daenerys_in_wedding_dress.png",
+    "evidence": "S1 Dothraki wedding dress among khalasar; very young, long loose platinum hair, pale wedding gown."
+  },
+  {
+    "id": "dany",
+    "from": [
+      3,
+      4
+    ],
+    "file": "File:Dany Season 3 Ep 4 Army.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Dany_Season_3_Ep_4_Army.png",
+    "evidence": "S3E4 Astapor still before Unsullied; blue dress/cape, braided platinum hair, holding whip."
+  },
+  {
+    "id": "dany",
+    "from": [
+      5,
+      1
+    ],
+    "file": "File:The Sons of the Harpy 06.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:The_Sons_of_the_Harpy_06.jpg",
+    "evidence": "S5 Meereen still ('Sons of the Harpy'); white dress, long braided platinum hair on pyramid balcony."
+  },
+  {
+    "id": "dany",
+    "from": [
+      7,
+      1
+    ],
+    "file": "File:Daenerys-Missandei-Spoils-of-War-2.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Daenerys-Missandei-Spoils-of-War-2.jpg",
+    "evidence": "S7 still with Missandei; dark grey Dragonstone coat with chain, platinum hair in braid."
+  },
+  {
+    "id": "dany",
+    "from": [
+      8,
+      6
+    ],
+    "file": "File:Dany Throne S8 Ep6 02.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Dany_Throne_S8_Ep6_02.jpg",
+    "evidence": "S8E6 throne-room close-up; dark final coat, platinum hair pulled back/braided, Iron Throne blades in foreground."
+  },
+  {
+    "id": "sansa",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:SansaStarkS1Promo.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:SansaStarkS1Promo.png",
+    "evidence": "Season 1 promo; young girl with long loose red hair, grey Stark dress."
+  },
+  {
+    "id": "sansa",
+    "from": [
+      3,
+      8
+    ],
+    "file": "File:Second sons marriage sansa tyrion.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Second_sons_marriage_sansa_tyrion.jpg",
+    "evidence": "S3E8 'Second Sons' wedding still beside Tyrion; gold/red wedding gown and cloak, hair in wedding braids."
+  },
+  {
+    "id": "sansa",
+    "from": [
+      4,
+      8
+    ],
+    "file": "File:Sansa's new clothes.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Sansa%27s_new_clothes.jpg",
+    "evidence": "S4E8 Vale reveal; dark feathered dress with round pendant necklace, darkened hair pulled back."
+  },
+  {
+    "id": "sansa",
+    "from": [
+      6,
+      9
+    ],
+    "file": "File:Battle of the Bastards 15.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Battle_of_the_Bastards_15.jpg",
+    "evidence": "S6E9 'Battle of the Bastards' still; Lady of Winterfell fur cloak, red hair braided back."
+  },
+  {
+    "id": "sansa",
+    "from": [
+      8,
+      6
+    ],
+    "file": "File:Queen Sansa S8 Ep6.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Queen_Sansa_S8_Ep6.jpg",
+    "evidence": "S8E6 coronation still; Queen in the North crown/circlet and dark embroidered gown on throne."
+  }
+]

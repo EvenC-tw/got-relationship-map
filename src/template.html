@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
 <meta name="theme-color" content="#e9d6ad">
 <link rel="icon" href="data:,">
-<meta name="got-map-version" content="v3-biography">
+<meta name="got-map-version" content="v4-stage-portraits-inline-links">
 <title>維斯特洛人物關係圖・權力遊戲</title>
 <style>
 :root{
@@ -144,6 +144,10 @@ body.ego-open{overflow:hidden}
 .bio .refs{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
 .refbtn{min-height:32px;padding:1px 9px;border-radius:14px;border:1px solid rgba(90,55,20,.55);background:#efe0bd;font-size:13px;cursor:pointer;font-family:inherit;color:#5a2d10}
 .refbtn:active{background:#e6d2a4}
+.biolink{color:#7a2d10;font-weight:600;text-decoration:underline;text-decoration-color:rgba(138,28,28,.55);text-underline-offset:2px;cursor:pointer;background:none;border:none;padding:0;font:inherit}
+.biolink:active{color:var(--red)}
+.backprev{min-height:36px;padding:4px 12px;border-radius:16px;border:1.5px solid var(--red);background:#f3dfba;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;color:#7a1c1c;margin-right:6px}
+.backprev:active{background:#e9cf9e}
 #termdetail{position:fixed;left:8px;right:8px;top:calc(var(--hdr) + 6px);bottom:10px;z-index:46;display:flex;flex-direction:column;border:1.5px solid var(--edge);border-radius:12px;background:#f6ead0;box-shadow:0 8px 24px rgba(60,30,5,.4)}
 #termdetail[hidden]{display:none}
 .td-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 14px 16px;font-size:15px;line-height:1.6}
@@ -170,6 +174,7 @@ body.ego-open{overflow:hidden}
 /* pixel avatars: 16x16 grid drawn at an integer 2x / 3x scale so every pixel stays crisp */
 .av.pixav{width:52px;height:52px;border-radius:10px;border-width:2px;background:var(--avbg);padding:0;box-sizing:border-box;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .av.pixav .pix{display:block;width:48px;height:48px;image-rendering:pixelated}
+.av.pixav .pix.photo{image-rendering:auto;object-fit:cover}
 .ego-center .av.pixav{width:70px;height:70px;border-radius:13px;border-width:3px}
 .ego-center .av.pixav .pix{width:64px;height:64px}
 .ecard .av.pixav{width:52px;height:52px}
@@ -465,9 +470,9 @@ function avatarSVG(id,cur,dead){var lk=lookAt(id,cur);if(!lk)return '';var key=i
 var AVU={};
 function avatarURI(id,cur,dead){var s=avatarSVG(id,cur,dead);if(!s)return '';return AVU[s]||(AVU[s]='data:image/svg+xml,'+s.replace(/#/g,'%23').replace(/</g,'%3C').replace(/>/g,'%3E').replace(/"/g,"'"));}
 // ---- photo portraits: real headshots pixelated to 48x48 (28 colours), same episode gating as the looks above ----
-function portraitAt(id,cur){var L=PORTRAITS[id];if(!L)return null;var c=ix(cur),p=null;L.forEach(function(st){if(ix(st[0])<=c)p=st;});return p?{from:p[0],b64:p[1],credit:p[2]}:null;}
+function portraitAt(id,cur){var L=PORTRAITS[id];if(!L)return null;var c=ix(cur),p=null;L.forEach(function(st){if(ix(st[0])<=c)p=st;});return p?{from:p[0],b64:p[1],credit:p[2],fmt:p[3]||'png'}:null;}
 var PHU={};
-function avatarInfo(id,cur,dead){var p=portraitAt(id,cur);if(p){var k=id+'|'+p.from;return {photo:true,from:p.from,credit:p.credit,gray:!!dead,uri:PHU[k]||(PHU[k]='data:image/png;base64,'+p.b64)};}
+function avatarInfo(id,cur,dead){var p=portraitAt(id,cur);if(p){var k=id+'|'+p.from;return {photo:true,from:p.from,credit:p.credit,gray:!!dead,uri:PHU[k]||(PHU[k]='data:image/'+(p.fmt==='jpg'?'jpeg':'png')+';base64,'+p.b64)};}
  var u=avatarURI(id,cur,dead);return u?{photo:false,gray:!!dead,uri:u}:null;}
 function creditsAt(cur){var c=ix(cur),out=[];CHARS.forEach(function(ch){if(ix(ch.introduced)>c)return;var L=PORTRAITS[ch.id];
  if(!L){if(AV_LOOKS[ch.id])out.push({id:ch.id,zh:ch.zh,none:true});return;}
@@ -483,6 +488,58 @@ function refInfo(ref,cur){var p=ref.split(':'),kind=p[0],id=p.slice(1).join(':')
  return null;}
 function refsHTML(refs,cur){var out=[];(refs||[]).forEach(function(r){var i=refInfo(r,cur);if(i)out.push('<button class="refbtn" data-ref="'+esc(r)+'">'+esc(i.label)+'</button>');});
  return out.length?'<span class="refs">'+out.join('')+'</span>':'';}
+// inline entity links inside biography text: only entities in the entry's refs,
+// only if already introduced at current progress (spoiler gate), longest match
+// first, first occurrence per entity, no self-link.
+var EXTRA_ALIASES={'char:sam':['山姆'],'char:littlefinger':['小指頭'],'char:hound':['獵狗','桑鐸'],
+ 'char:mountain':['魔山','格雷果'],'char:blackfish':['黑魚','布林登'],'char:olenna':['荊棘女王'],
+ 'char:oberyn':['紅毒蛇'],'char:davos':['洋蔥騎士'],'char:dany':['龍之母'],'char:jaqen':['賈昆'],
+ 'char:jorah':['喬拉'],'char:barristan':['巴利斯坦'],'char:greyworm':['灰蟲子'],'char:missandei':['彌桑黛'],
+ 'char:nightking':['夜王'],'char:raven':['三眼烏鴉'],'char:hodor':['阿多'],'char:osha':['歐莎'],
+ 'char:gendry':['詹德利'],'char:beric':['貝里'],'char:thoros':['索羅斯'],'char:qyburn':['科本'],
+ 'char:pycelle':['派席爾'],'char:syrio':['西利歐'],'char:podrick':['波德瑞克'],'char:bronn':['波隆'],
+ 'char:shae':['雪伊'],'char:walder':['瓦德'],'char:hoster':['霍斯特'],'char:edmure':['艾德慕'],
+ 'char:doran':['道朗'],'char:ellaria':['艾拉莉亞'],'char:trystane':['崔斯坦'],'char:balon':['巴隆'],
+ 'char:yara':['雅拉'],'char:euron':['攸倫'],'char:roose':['盧斯'],'char:ramsay':['拉姆斯'],
+ 'char:jeor':['傑奧'],'char:aemon':['伊蒙'],'char:thorne':['艾里沙'],'char:benjen':['班揚'],
+ 'char:mance':['曼斯'],'char:tormund':['托蒙德'],'char:ygritte':['耶哥蕊特'],'char:craster':['卡斯特'],
+ 'char:gilly':['吉莉'],'char:lysa':['萊莎'],'char:robin':['羅賓'],'char:jonarryn':['瓊恩·艾林'],
+ 'char:renly':['藍禮'],'char:stannis':['史坦尼斯'],'char:selyse':['賽麗絲'],'char:shireen':['希琳'],
+ 'char:melisandre':['梅莉珊卓'],'char:viserys':['韋賽里斯'],'char:rhaegar':['雷加'],
+ 'char:drogo':['卓戈'],'char:daario':['達里奧'],'char:talisa':['泰莉莎'],'char:jojen':['玖健'],
+ 'char:meera':['梅拉'],'char:lyannam':['萊安娜·莫爾蒙'],'char:luwin':['魯溫'],'char:rodrik':['羅德利克']};
+function aliasesFor(ref){
+ var i=refInfo(ref,cur);if(!i)return [];
+ var names=[i.label],given=i.label.split('·')[0];
+ if(given&&given!==i.label)names.push(given);
+ i.label.split(/[與／/]/).forEach(function(p){if(p.length>=2&&names.indexOf(p)<0)names.push(p);});
+ (EXTRA_ALIASES[ref]||[]).forEach(function(a){if(names.indexOf(a)<0)names.push(a);});
+ return names.filter(function(n){return n.length>=2;});
+}
+function linkifyBio(text,refs,ownerId){
+ var cands=[];
+ (refs||[]).forEach(function(r){
+  if(r==='char:'+ownerId)return;
+  if(!refInfo(r,cur))return; // not yet introduced: leave plain text
+  aliasesFor(r).forEach(function(a){cands.push({ref:r,name:a});});
+ });
+ cands.sort(function(a,b){return b.name.length-a.name.length;});
+ var taken=[],linked={},marks=[];
+ cands.forEach(function(cd){
+  if(linked[cd.ref])return;
+  var from=0,idx;
+  while((idx=text.indexOf(cd.name,from))>=0){
+   var end=idx+cd.name.length,overlap=taken.some(function(t){return idx<t[1]&&end>t[0];});
+   if(!overlap){taken.push([idx,end]);marks.push({s:idx,e:end,ref:cd.ref});linked[cd.ref]=1;break;}
+   from=idx+1;
+  }
+ });
+ if(!marks.length)return esc(text);
+ marks.sort(function(a,b){return a.s-b.s;});
+ var out='',pos=0;
+ marks.forEach(function(m){out+=esc(text.slice(pos,m.s))+'<button type="button" class="biolink" data-ref="'+esc(m.ref)+'">'+esc(text.slice(m.s,m.e))+'</button>';pos=m.e;});
+ return out+esc(text.slice(pos));
+}
 window.GOT={BIO:BIO,bioAt:bioAt,termById:termById,PORTRAITS:PORTRAITS,PORTRAIT_CREDITS:PORTRAIT_CREDITS,portraitAt:portraitAt,avatarInfo:avatarInfo,creditsAt:creditsAt,AV_LOOKS:AV_LOOKS,lookAt:lookAt,avatarSVG:avatarSVG,avatarURI:avatarURI,NAME_NOTES:NAME_NOTES,notesAt:notesAt,HOUSES:HOUSES,CHARS:CHARS,RELS:RELS,EPS:EPS,TERMS:TERMS,TERM_CATS:TERM_CATS,stateAt:stateAt,termsAt:termsAt,ix:ix};
 var $=function(id){return document.getElementById(id);};
 var selS=$('selS'),selE=$('selE'),houseBar=$('housebar'),housesEl=$('houses'),egoEl=$('ego');
@@ -639,7 +696,7 @@ function renderEgo(id,scrollTop){
  var rows=order.map(function(k){var n=nb[k];n.rels.sort(function(a,b){return TYPE_ORDER[a.type]-TYPE_ORDER[b.type];});n.type=n.rels[0].type;return n;});
  rows.sort(function(a,b){return TYPE_ORDER[a.type]-TYPE_ORDER[b.type]||a.rels[0].i-b.rels[0].i;});
  var n=rows.length,ntypes={};rows.forEach(function(r){ntypes[r.type]=1;});var L=n?(26+Object.keys(ntypes).length*EGO_STEP):0;
- var html='<div class="ego-top"><button class="back" id="egoBack">'+(isDesk()?'✕ 關閉':'‹ 返回全圖')+'</button><span class="t">以此人為中心・點其他人可換中心</span></div>';
+ var html='<div class="ego-top">'+backBtnHTML()+'<button class="back" id="egoBack">'+(isDesk()?'✕ 關閉':'‹ 返回全圖')+'</button><span class="t">以此人為中心・點其他人可換中心</span></div>';
  html+='<div class="ego-center'+(o.dead?' dead':'')+'" id="egoC">'+avHTML(o)+'<div><div class="nm">'+esc(c.zh)+'</div><div class="en">'+esc(c.en)+'</div>'+noteHTML(notesAt(cur,'char',o.id))+'<div class="meta">'+esc(h.zh)+'・'+status+'</div><div class="role">'+esc(o.role)+'</div></div></div>';
  html+='<div class="ego-net" id="egoNet" style="--L:'+L+'px"><svg id="egoSvg"></svg>';
  if(!n)html+='<div class="empty">目前進度下，這個人物還沒有已揭露的關係。</div>';
@@ -649,10 +706,10 @@ function renderEgo(id,scrollTop){
   html+='<button class="ecard'+(p.dead?' dead':'')+'" data-go="'+row.id+'" data-type="'+row.type+'">'+avHTML(p)+'<span class="nt"><span class="elabels">'+row.rels.map(function(r){return '<span class="elabel">'+esc(r.label)+'<em>'+TYPE_ZH[r.type]+'</em></span>';}).join('')+'</span><span class="nm">'+esc(p.c.zh)+'</span><span class="hs">'+esc(HMAP[p.house].zh)+'</span><span class="role">'+esc(p.role)+'</span></span></button>';
  });
  var bio=bioAt(id,cur);
- html+='</div><div class="ego-hist"><h3>'+(bio.length?'人物傳記':'經歷')+'（至'+epTxt(cur)+'）</h3>';
+ html+='</div><div class="ego-hist"><h3>'+(bio.length?'人物傳記（最新在上）':'經歷')+'（至'+epTxt(cur)+'）</h3>';
  if(bio.length){html+='<ul class="bio">';
-  bio.forEach(function(b){var isCur=b.from[0]===cur[0]&&b.from[1]===cur[1];
-   html+='<li'+(isCur?' class="cur"':'')+'><span class="bep">S'+b.from[0]+'E'+b.from[1]+'</span>'+esc(b.text)+refsHTML(b.refs,cur)+'</li>';});
+  bio.slice().reverse().forEach(function(b){var isCur=b.from[0]===cur[0]&&b.from[1]===cur[1];
+   html+='<li'+(isCur?' class="cur"':'')+'><span class="bep">S'+b.from[0]+'E'+b.from[1]+'</span>'+linkifyBio(b.text,b.refs,id)+'</li>';});
   html+='</ul>';
  }else{html+='<ul class="hist"><li><span>'+epTxt(c.introduced)+'</span>登場</li>';
   o.hist.forEach(function(r){html+='<li><span>'+epTxt(r.from)+'</span>'+esc(r.text)+'</li>';});
@@ -688,18 +745,36 @@ function updateStats(){
  window.__stats={cur:cur.slice(),chars:S.list.length,rels:S.rels.length,houses:S.houses.map(function(h){return h.zh;}),
   house:curHouse,cards:housesEl.querySelectorAll('.node').length+egoEl.querySelectorAll('.ecard').length,defaultLines:housesEl.querySelectorAll('svg.arcs .ln').length,egoLines:egoEl.querySelectorAll('#egoSvg .ln').length,selected:selected};
 }
-// ---- entity links, term detail, hash routing ----
+// ---- entity links, term detail, hash routing, back stack ----
 var suppressHash=false;
+var navStack=[],curView=null;
 function hashFor(kind,id){return '#/s'+cur[0]+'e'+cur[1]+'/'+kind+'/'+id;}
 function setHash(kind,id){var h=hashFor(kind,id);if(location.hash!==h){suppressHash=true;location.hash=h;setTimeout(function(){suppressHash=false;},0);}}
-function openRef(ref){var p=ref.split(':'),kind=p[0],id=p.slice(1).join(':');
- if(kind==='char'&&S.vis[id]){setHash('char',id);renderEgo(id);}
- else if(kind==='house'){setHash('house',id);focusHouse(id);}
+function viewLabel(kind,id){
+ if(kind==='char'&&CMAP[id])return CMAP[id].zh;
+ if(kind==='term'){var t=termById(id);return t?t.zh:id;}
+ if(kind==='house'&&HMAP[id])return HMAP[id].zh+'家';
+ return id;}
+function backBtnHTML(){
+ if(!navStack.length)return '';
+ var p=navStack[navStack.length-1];
+ return '<button type="button" class="backprev" id="backPrev">‹ 返回'+esc(viewLabel(p.kind,p.id))+'</button>';}
+function goView(kind,id){
+ if(curView&&!(curView.kind===kind&&curView.id===id))navStack.push(curView);
+ curView={kind:kind,id:id};
+ setHash(kind,id);
+ if(kind==='char'){closeTerm();renderEgo(id);}
+ else if(kind==='house'){closeTerm();focusHouse(id);}
  else if(kind==='term'){openTerm(id);}}
+function backPrev(){if(navStack.length)history.back();}
+document.addEventListener('click',function(e){if(e.target.closest('#backPrev')){e.stopPropagation();backPrev();}});
+function openRef(ref){var p=ref.split(':'),kind=p[0],id=p.slice(1).join(':');
+ if(kind==='char'&&S.vis[id])goView('char',id);
+ else if(kind==='house')goView('house',id);
+ else if(kind==='term')goView('term',id);}
 function openTerm(id){var tm=termById(id);if(!tm||ix(tm.introduced)>ix(cur))return;
- setHash('term',id);
  var seg=termSegAt(tm,cur),c=ix(cur);
- var html='<div><span class="nm" style="font-size:19px">'+esc(tm.zh)+'</span><span class="en">'+esc(tm.en)+'</span><span class="cat" style="font-size:12px;border:1px solid var(--ink2);border-radius:8px;padding:0 6px;margin-left:6px">'+esc(tm.category)+'</span></div>';
+ var html=backBtnHTML()+'<div><span class="nm" style="font-size:19px">'+esc(tm.zh)+'</span><span class="en">'+esc(tm.en)+'</span><span class="cat" style="font-size:12px;border:1px solid var(--ink2);border-radius:8px;padding:0 6px;margin-left:6px">'+esc(tm.category)+'</span></div>';
  html+=noteHTML(notesAt(cur,'term',tm.id));
  html+='<h3>說明（至'+epTxt(cur)+'）</h3>';
  tm.segments.forEach(function(x){if(ix(x.from)>c)return;var isCur=seg&&x.from[0]===seg.from[0]&&x.from[1]===seg.from[1];
@@ -717,15 +792,23 @@ function parseHash(){var m=/^#\/s(\d+)e(\d+)\/(char|term|house)\/([a-z0-9-]+)$/.
  var s=+m[1],e=+m[2];if(!EPS[s]||e<1||e>EPS[s])return null;return {cur:[s,e],kind:m[3],id:m[4]};}
 function applyHash(){var h=parseHash();if(!h)return false;
  cur=h.cur;selS.value=cur[0];fillEps();apply();
- if(h.kind==='char'&&S.vis[h.id])renderEgo(h.id);
+ // reconcile back stack with browser back/forward
+ var top=navStack[navStack.length-1];
+ if(top&&top.kind===h.kind&&top.id===h.id)navStack.pop();
+ else if(curView&&!(curView.kind===h.kind&&curView.id===h.id)&&navStack.some(function(v){return v.kind===h.kind&&v.id===h.id;})){
+  while(navStack.length&&!(navStack[navStack.length-1].kind===h.kind&&navStack[navStack.length-1].id===h.id))navStack.pop();
+  navStack.pop();}
+ curView={kind:h.kind,id:h.id};
+ if(h.kind==='char'&&S.vis[h.id]){closeTerm();renderEgo(h.id);}
  else if(h.kind==='term')openTerm(h.id);
- else if(h.kind==='house')focusHouse(h.id);
+ else if(h.kind==='house'){closeTerm();focusHouse(h.id);}
  return true;}
-window.addEventListener('hashchange',function(){if(suppressHash)return;if(!applyHash()){closeTerm();if(selected)closeEgo();}});
-window.GOT.openTerm=openTerm;window.GOT.openRef=openRef;
+window.addEventListener('hashchange',function(){if(suppressHash)return;if(!applyHash()){closeTerm();navStack=[];curView=null;if(selected)closeEgo();}});
+window.GOT.openTerm=function(id){goView('term',id);};window.GOT.openRef=openRef;window.GOT.backPrev=backPrev;
+window.GOT.navStack=function(){return navStack.slice();};window.GOT.linkifyBio=linkifyBio;
 // ---- events ----
-housesEl.addEventListener('click',function(e){var n=e.target.closest('.node');if(!n)return;setHash('char',n.getAttribute('data-id'));renderEgo(n.getAttribute('data-id'));});
-egoEl.addEventListener('click',function(e){if(e.target.closest('#egoBack')){closeEgo();return;}var b=e.target.closest('[data-go]');if(b){setHash('char',b.getAttribute('data-go'));renderEgo(b.getAttribute('data-go'));}});
+housesEl.addEventListener('click',function(e){var n=e.target.closest('.node');if(!n)return;goView('char',n.getAttribute('data-id'));});
+egoEl.addEventListener('click',function(e){if(e.target.closest('#egoBack')){navStack=[];curView=null;closeEgo();return;}var b=e.target.closest('[data-go]');if(b){goView('char',b.getAttribute('data-go'));}});
 function hdrH(){return $('hdr').getBoundingClientRect().height;}
 houseBar.addEventListener('click',function(e){var b=e.target.closest('.hbtn');if(b)focusHouse(b.getAttribute('data-h'));});
 function focusHouse(id){
@@ -759,7 +842,7 @@ function renderGlossary(){
  $('glosList').innerHTML=!TERMS.length?'<div class="empty">名詞內容整理中。</div>':(!list.length?'<div class="empty">'+(all.length?'找不到符合的名詞。':'目前進度還沒有可解釋的名詞。')+'</div>':
   list.map(function(t){return '<div class="gl-item" data-term="'+esc(t.id)+'" data-cat="'+esc(t.category)+'"><span class="nm">'+esc(t.zh)+'</span><span class="en">'+esc(t.en)+'</span><span class="cat">'+esc(t.category)+'</span>'+noteHTML(notesAt(cur,'term',t.id))+'<p>'+esc(t.text)+'</p></div>';}).join(''));
 }
-$('glosList').addEventListener('click',function(e){var it=e.target.closest('.gl-item');if(it){setGlos(false);openTerm(it.getAttribute('data-term'));}});
+$('glosList').addEventListener('click',function(e){var it=e.target.closest('.gl-item');if(it){setGlos(false);goView('term',it.getAttribute('data-term'));}});
 $('glosChips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b||b.disabled)return;e.stopPropagation();glosCat=b.getAttribute('data-cat');renderGlossary();});
 glosBtn.addEventListener('click',function(e){e.stopPropagation();setGlos(glos.hidden);});
 $('glosClose').addEventListener('click',function(){setGlos(false);});

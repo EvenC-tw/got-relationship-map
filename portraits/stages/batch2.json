@@ -1,0 +1,232 @@
+[
+ {
+  "id": "arya",
+  "from": [
+   1,
+   1
+  ],
+  "file": "File:Arya Stark 1x05.jpg",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Arya_Stark_1x05.jpg",
+  "evidence": "S1 still (1x05, category: The Wolf and the Lion): young Arya with long loose hair, pre-disguise girl look."
+ },
+ {
+  "id": "arya",
+  "from": [
+   1,
+   10
+  ],
+  "file": "File:Arya.png",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Arya.png",
+  "evidence": "Category: Images from Fire and Blood (1x10); hair freshly cut short, boy-disguise clothes with Hot Pie scene."
+ },
+ {
+  "id": "arya",
+  "from": [
+   5,
+   2
+  ],
+  "file": "File:GOT502.jpg",
+  "page": "https://gameofthrones.fandom.com/wiki/File:GOT502.jpg",
+  "evidence": "5x02 episode still (on The House of Black and White page): Braavos bob haircut and rough brown Braavosi clothes."
+ },
+ {
+  "id": "arya",
+  "from": [
+   7,
+   4
+  ],
+  "file": "File:Arya s7 infobox.png",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Arya_s7_infobox.png",
+  "evidence": "Season 7 portrait (category: Season 7): returned-to-Winterfell look, hair pulled back, brown leather tunic, dagger."
+ },
+ {
+  "id": "arya",
+  "from": [
+   8,
+   3
+  ],
+  "file": "File:Arya S8 Ep3.jpg",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Arya_S8_Ep3.jpg",
+  "evidence": "Category: The Long Night (8x03); battle-worn S8 look fighting wights, hair tied back, dark leathers."
+ },
+ {
+  "id": "jaime",
+  "from": [
+   1,
+   1
+  ],
+  "file": "File:Jaime 1x02.png",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Jaime_1x02.png",
+  "evidence": "Category: The Kingsroad (1x02); S1 long blond hair, clean-shaven Kingsguard-era Jaime."
+ },
+ {
+  "id": "jaime",
+  "from": [
+   3,
+   3
+  ],
+  "file": "File:Jaime recounts the past s3e5.jpg",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Jaime_recounts_the_past_s3e5.jpg",
+  "evidence": "Category: Kissed by Fire (3x05), same prisoner era begun 3x03: long unkempt hair, full beard, bandaged stump in Harrenhal bath."
+ },
+ {
+  "id": "jaime",
+  "from": [
+   4,
+   1
+  ],
+  "file": "File:Jaimehandfitted.png",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Jaimehandfitted.png",
+  "evidence": "Category: Two Swords (4x01): hair cut short, Qyburn fitting the gold hand."
+ },
+ {
+  "id": "jaime",
+  "from": [
+   7,
+   7
+  ],
+  "file": "File:707 Bronn Jaime Lannister.jpg",
+  "page": "https://gameofthrones.fandom.com/wiki/File:707_Bronn_Jaime_Lannister.jpg",
+  "evidence": "Category: The Dragon and the Wolf (7x07): short hair, beard, Lannister armour in King's Landing before riding north."
+ },
+ {
+  "id": "jaime",
+  "from": [
+   8,
+   2
+  ],
+  "file": "File:Jaime Season 8.jpg",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Jaime_Season_8.jpg",
+  "evidence": "Season 8 portrait: greying beard, short hair, dark northern armour, S8 look."
+ },
+ {
+  "id": "bran",
+  "from": [
+   1,
+   1
+  ],
+  "file": "File:Jon, Bran and Robb.jpg",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Jon%2C_Bran_and_Robb.jpg",
+  "evidence": "S1 Winterfell archery scene: young boy Bran with bow between Jon and Robb."
+ },
+ {
+  "id": "bran",
+  "from": [
+   4,
+   10
+  ],
+  "file": "File:S04E4 - Bran .png",
+  "page": "https://gameofthrones.fandom.com/wiki/File:S04E4_-_Bran_.png",
+  "evidence": "Category: Oathkeeper (4x04), same beyond-the-Wall journey ending in the cave 4x10: older boy in heavy furs."
+ },
+ {
+  "id": "bran",
+  "from": [
+   7,
+   3
+  ],
+  "file": "File:Sansa Arya Bran TSOW.jpg",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Sansa_Arya_Bran_TSOW.jpg",
+  "evidence": "Category: The Spoils of War (7x04), same S7 era from 7x03 return: Three-Eyed Raven Bran in wheelchair wrapped in furs, distant expression."
+ },
+ {
+  "id": "bran",
+  "from": [
+   8,
+   6
+  ],
+  "file": "File:Bran S8 Ep6.jpg",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Bran_S8_Ep6.jpg",
+  "evidence": "Category: The Iron Throne (8x06): Bran in wheelchair in dark royal attire at the Dragonpit council, crowned king era."
+ },
+ {
+  "id": "theon",
+  "from": [
+   1,
+   1
+  ],
+  "file": "File:Theon and Robb 1x09.jpg",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Theon_and_Robb_1x09.jpg",
+  "evidence": "Category: Baelor (1x09), S1 ward era: young Theon in fur-collared northern clothes beside Robb."
+ },
+ {
+  "id": "theon",
+  "from": [
+   2,
+   6
+  ],
+  "file": "File:Theon 2x10 infobox.jpg",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Theon_2x10_infobox.jpg",
+  "evidence": "S2 infobox still: Theon in Ironborn kraken armour, the occupying-prince look from 2x06 onward."
+ },
+ {
+  "id": "theon",
+  "from": [
+   4,
+   2
+  ],
+  "file": "File:Reekandramsaymoat.png",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Reekandramsaymoat.png",
+  "evidence": "Moat Cailin scene (4x08), same Reek era from 4x02: cropped hair, gaunt broken Theon beside Ramsay."
+ },
+ {
+  "id": "theon",
+  "from": [
+   6,
+   7
+  ],
+  "file": "File:Theon Greyjoy returns.png",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Theon_Greyjoy_returns.png",
+  "evidence": "Category: The Broken Man (6x07): close-up of recovering Theon returned to Yara in Volantis."
+ },
+ {
+  "id": "theon",
+  "from": [
+   8,
+   1
+  ],
+  "file": "File:S8 Ep 1 Theon.jpg",
+  "page": "https://gameofthrones.fandom.com/wiki/File:S8_Ep_1_Theon.jpg",
+  "evidence": "Category: Winterfell (8x01): S8 Theon, longer curly hair and beard, dark leathers."
+ },
+ {
+  "id": "sam",
+  "from": [
+   1,
+   4
+  ],
+  "file": "File:Samwell Tarly 1x04.jpg",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Samwell_Tarly_1x04.jpg",
+  "evidence": "Category: Cripples, Bastards, and Broken Things (1x04): young clean-shaven Sam as new Night's Watch recruit."
+ },
+ {
+  "id": "sam",
+  "from": [
+   3,
+   8
+  ],
+  "file": "File:SamwellTarlyS3EP02.png",
+  "page": "https://gameofthrones.fandom.com/wiki/File:SamwellTarlyS3EP02.png",
+  "evidence": "Category: Dark Wings, Dark Words (3x02), same beyond-the-Wall S3 era: Sam in furs in the snow north of the Wall."
+ },
+ {
+  "id": "sam",
+  "from": [
+   6,
+   10
+  ],
+  "file": "File:Sam Desk.jpg",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Sam_Desk.jpg",
+  "evidence": "Category: The Queen's Justice (7x03), same Citadel era begun 6x10: bearded Sam in maester-in-training robes at a Citadel desk/library."
+ },
+ {
+  "id": "sam",
+  "from": [
+   8,
+   1
+  ],
+  "file": "File:Sam S8.jpg",
+  "page": "https://gameofthrones.fandom.com/wiki/File:Sam_S8.jpg",
+  "evidence": "Season 8 still (on Winterfell 8x01 page): bearded Sam in dark quilted leathers at Winterfell."
+ }
+]
