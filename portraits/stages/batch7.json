@@ -1,0 +1,192 @@
+[
+  {
+    "id": "rickon",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:Season one Rickon Stark.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Season_one_Rickon_Stark.jpg",
+    "evidence": "Season 1 still of young Art Parkinson as Rickon, brown fringe hair and plain tunic; child look, not later-season older Rickon."
+  },
+  {
+    "id": "hodor",
+    "from": [
+      1,
+      3
+    ],
+    "file": "File:Hodor 1x04.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Hodor_1x04.jpg",
+    "evidence": "S1E4 still of Kristian Nairn as Hodor, greying hair/beard and dark Winterfell clothing."
+  },
+  {
+    "id": "meera",
+    "from": [
+      3,
+      2
+    ],
+    "file": "File:MeeraS3Promo.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:MeeraS3Promo.jpg",
+    "evidence": "Season 3 promotional still of Ellie Kendrick as Meera Reed, curly hair, fur-trimmed crannog garb with bow/arrows."
+  },
+  {
+    "id": "tommen",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:Tyrion and Tommen 1x02.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Tyrion_and_Tommen_1x02.png",
+    "evidence": "S1E2 still of young Callum Wharry as Tommen beside Tyrion; blond child prince, pre-recast (not Dean-Charles Chapman)."
+  },
+  {
+    "id": "stannis",
+    "from": [
+      2,
+      1
+    ],
+    "file": "File:StannisSeason2PromoHBO.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:StannisSeason2PromoHBO.jpg",
+    "evidence": "Season 2 HBO promo of Stephen Dillane as Stannis in armour/black cloak beside Melisandre; promo text cropped out."
+  },
+  {
+    "id": "gendry",
+    "from": [
+      1,
+      4
+    ],
+    "file": "File:Gendry 1x04.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Gendry_1x04.png",
+    "evidence": "S1E4 still of Joe Dempsie as Gendry at the forge in smith's apron, short dark hair, clean-shaven young look."
+  },
+  {
+    "id": "drogo",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:Drogo 1x01.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Drogo_1x01.jpg",
+    "evidence": "S1 promo/still of Jason Momoa as Khal Drogo, tied-back hair, beard, eye paint and blue-striped chest paint."
+  },
+  {
+    "id": "daario",
+    "from": [
+      4,
+      1
+    ],
+    "file": "File:Daario s4e3.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Daario_s4e3.jpg",
+    "evidence": "S4E3 still of Michiel Huisman as Daario (post-recast, not Ed Skrein), wavy brown hair/beard and sellsword armour."
+  },
+  {
+    "id": "robin",
+    "from": [
+      1,
+      5
+    ],
+    "file": "File:Robin Arryn 1x06.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Robin_Arryn_1x06.png",
+    "evidence": "S1E6 still of young Lino Facioli as Robin Arryn, dark bowl fringe and Eyrie clothing; child look."
+  },
+  {
+    "id": "yara",
+    "from": [
+      2,
+      2
+    ],
+    "file": "File:Yara.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Yara.png",
+    "evidence": "S2E2 still of Gemma Whelan as Yara on horseback with Theon at Pyke, dark ironborn leathers, younger Season 2 look."
+  },
+  {
+    "id": "doran",
+    "from": [
+      5,
+      2
+    ],
+    "file": "File:Doran Martell Prince of Dorne.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Doran_Martell_Prince_of_Dorne.jpg",
+    "evidence": "Season 5 still of Alexander Siddig as Doran Martell seated in Water Gardens chair, Dornish brocade robes."
+  },
+  {
+    "id": "roose",
+    "from": [
+      2,
+      4
+    ],
+    "file": "File:Roose.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Roose.jpg",
+    "evidence": "Early-series still of Michael McElhatton as Roose Bolton, close-cropped greying hair and dark Bolton garb (file uploaded Apr 2012, Season 2 era)."
+  },
+  {
+    "id": "aemon",
+    "from": [
+      1,
+      5
+    ],
+    "file": "File:Aemon 1x09.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Aemon_1x09.jpg",
+    "evidence": "S1E9 still of Peter Vaughan as Maester Aemon at Castle Black, white hair, blind eyes, black cloak."
+  },
+  {
+    "id": "tormund",
+    "from": [
+      3,
+      1
+    ],
+    "file": "File:Tormund-3x01.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Tormund-3x01.jpg",
+    "evidence": "S3E1 still of Kristofer Hivju as Tormund, ginger hair/full beard and wildling furs in Mance's tent."
+  },
+  {
+    "id": "pycelle",
+    "from": [
+      1,
+      3
+    ],
+    "file": "File:Season one Pycelle.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Season_one_Pycelle.jpg",
+    "evidence": "Season 1 still of Julian Glover as Grand Maester Pycelle, long white beard and maester's robes."
+  },
+  {
+    "id": "bronn",
+    "from": [
+      1,
+      4
+    ],
+    "file": "File:Season one Bronn.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Season_one_Bronn.png",
+    "evidence": "Season 1 still of Jerome Flynn as Bronn, slicked dark hair, stubble and worn sellsword leathers."
+  },
+  {
+    "id": "qyburn",
+    "from": [
+      3,
+      5
+    ],
+    "file": "File:Qyburn Bear and Maiden Fair.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Qyburn_Bear_and_Maiden_Fair.jpg",
+    "evidence": "S3E7 'The Bear and the Maiden Fair' still of Anton Lesser as Qyburn in plain dark robes with Bolton party horses."
+  },
+  {
+    "id": "sparrow",
+    "from": [
+      5,
+      3
+    ],
+    "file": "File:Cersei and High Sparrow-5x03.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Cersei_and_High_Sparrow-5x03.jpg",
+    "evidence": "S5E3 still of Jonathan Pryce as the High Sparrow in roughspun robe serving bread, facing Cersei."
+  },
+  {
+    "id": "nightking",
+    "from": [
+      6,
+      5
+    ],
+    "file": "File:Night king the door with bran.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Night_king_the_door_with_bran.jpg",
+    "evidence": "S6E5 'The Door' vision still of Vladimír Furdík's Night King (horned ice crown, blue eyes, armour) facing Bran; full face, not eyes-only crop."
+  }
+]

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "ned",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:Eddard Stark.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Eddard_Stark.jpg",
+    "evidence": "Season 1 portrait of Sean Bean as Eddard Stark in fur-trimmed Stark cloak holding Ice; long hair and beard."
+  },
+  {
+    "id": "luwin",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:Luwin.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Luwin.jpg",
+    "evidence": "Close portrait of Donald Sumpter as Maester Luwin in grey maester robes, bald with white side hair."
+  },
+  {
+    "id": "talisa",
+    "from": [
+      2,
+      4
+    ],
+    "file": "File:Talisa 2x08.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Talisa_2x08.jpg",
+    "evidence": "S2E8 still of Oona Chaplin as Talisa in grey dress and scarf, dark hair loose; same Season 2 look as her 2x04 debut."
+  },
+  {
+    "id": "myrcella",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:Myrcella is Bran going to die.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Myrcella_is_Bran_going_to_die.jpg",
+    "evidence": "Season 1 still of Aimee Richardson (pre-recast) as young Myrcella with long blonde curls beside Cersei."
+  },
+  {
+    "id": "robert",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:Robert crop.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Robert_crop.png",
+    "evidence": "Season 1 still of Mark Addy as King Robert wearing antler crown, heavy beard and dark royal doublet."
+  },
+  {
+    "id": "shireen",
+    "from": [
+      3,
+      5
+    ],
+    "file": "File:Shireen-3x06.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Shireen-3x06.jpg",
+    "evidence": "S3E6 close-up of Kerry Ingram as Shireen, long brown hair and greyscale scarring on her cheek."
+  },
+  {
+    "id": "rhaegar",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:Rhaeger main infobox.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Rhaeger_main_infobox.png",
+    "evidence": "Wilf Scolding as Rhaegar Targaryen in his only on-screen appearance (S7 flashback): long platinum hair, dark tunic with red dragon sigil."
+  },
+  {
+    "id": "greyworm",
+    "from": [
+      3,
+      5
+    ],
+    "file": "File:Second Sons grey worm.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Second_Sons_grey_worm.jpg",
+    "evidence": "S3 'Second Sons' still of Jacob Anderson as Grey Worm, shaved head, Unsullied cloak, holding his helmet."
+  },
+  {
+    "id": "jonarryn",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:Jon Arryn funeral bier.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Jon_Arryn_funeral_bier.jpg",
+    "evidence": "S1E1 funeral-bier close-up of John Standing as the deceased Jon Arryn with coins on his eyes; source rotated 180 degrees for an upright portrait. No living-actor still exists."
+  },
+  {
+    "id": "blackfish",
+    "from": [
+      3,
+      3
+    ],
+    "file": "File:Brynden Blackfish.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Brynden_Blackfish.jpg",
+    "evidence": "Clive Russell as Brynden 'Blackfish' Tully in black scale armour beside his fish helm, grey hair and beard."
+  },
+  {
+    "id": "oberyn",
+    "from": [
+      4,
+      1
+    ],
+    "file": "File:Oberyn s4 infobox.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Oberyn_s4_infobox.jpg",
+    "evidence": "Season 4 portrait of Pedro Pascal as Oberyn Martell in orange Dornish robe, moustache and goatee."
+  },
+  {
+    "id": "olenna",
+    "from": [
+      3,
+      2
+    ],
+    "file": "File:LemonCakes4.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:LemonCakes4.jpg",
+    "evidence": "Season 3 lemon-cakes scene still of Diana Rigg as Olenna Tyrell in green headdress and gown, seated with Margaery."
+  },
+  {
+    "id": "walder",
+    "from": [
+      1,
+      9
+    ],
+    "file": "File:Walder and Joyeuse 1x09.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Walder_and_Joyeuse_1x09.png",
+    "evidence": "S1E9 still of David Bradley as Walder Frey seated in his hall beside Joyeuse, thinning grey hair."
+  },
+  {
+    "id": "benjen",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:Winter is Coming Ned and Benjen.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Winter_is_Coming_Ned_and_Benjen.jpg",
+    "evidence": "S1E1 feast still, Joseph Mawle as Benjen Stark in profile (right) talking with Ned, dark hair and beard, Night's Watch blacks."
+  },
+  {
+    "id": "craster",
+    "from": [
+      2,
+      2
+    ],
+    "file": "File:CrasterHD3x03.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:CrasterHD3x03.png",
+    "evidence": "S3E3 close-up of Robert Pugh as Craster, bald with grey beard in furs; same look as his Season 2 debut."
+  },
+  {
+    "id": "mountain",
+    "from": [
+      2,
+      1
+    ],
+    "file": "File:Gregor Clegane ian infobox.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Gregor_Clegane_ian_infobox.jpg",
+    "evidence": "Season 2 portrait of Ian Whyte as Gregor Clegane in plate armour (the S2 recast, not Conan Stevens or Hafthor Julius Bjornsson)."
+  },
+  {
+    "id": "podrick",
+    "from": [
+      2,
+      3
+    ],
+    "file": "File:Podrick Payne.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Podrick_Payne.png",
+    "evidence": "Young Daniel Portman as Podrick Payne in squire's studded leathers and red scarf, Season 2/3 era look."
+  },
+  {
+    "id": "thoros",
+    "from": [
+      3,
+      5
+    ],
+    "file": "File:ThorosAnguyBwBs03e02.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:ThorosAnguyBwBs03e02.jpg",
+    "evidence": "S3E2 still of Paul Kaye as Thoros with the Brotherhood, long thinning hair and beard; identical Season 3 look to 3x05."
+  },
+  {
+    "id": "raven",
+    "from": [
+      6,
+      2
+    ],
+    "file": "File:Oathbreaker 05.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Oathbreaker_05.jpg",
+    "evidence": "Season 6 still of Max von Sydow as the Three-eyed Raven in black rags, white hair, standing in the vision landscape."
+  }
+]

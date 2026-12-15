@@ -1,0 +1,52 @@
+[
+  {
+    "id": "ros",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:RosHBOpromo1.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:RosHBOpromo1.jpg",
+    "evidence": "Season 1 HBO promo portrait of Esme Bianco as Ros; long red hair, northern dress with cloak, face clear."
+  },
+  {
+    "id": "doreah",
+    "from": [
+      1,
+      2
+    ],
+    "file": "File:Doreah infobox main.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Doreah_infobox_main.jpg",
+    "evidence": "Infobox still of Roxanne McKee as Doreah in Dothraki handmaiden dress, dark hair pulled back, face clear."
+  },
+  {
+    "id": "irri",
+    "from": [
+      1,
+      2
+    ],
+    "file": "File:ProfilIrri1.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:ProfilIrri1.png",
+    "evidence": "Profile still of Amrita Acharia as Irri in Dothraki handmaiden dress, dark hair, face clear."
+  },
+  {
+    "id": "marei",
+    "from": [
+      2,
+      1
+    ],
+    "file": "File:Marei 4x01.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Marei_4x01.jpg",
+    "evidence": "S4E1 brothel still of Josephine Gillan as Marei (same look as her S2 debut, unnamed until S3E3); long auburn hair, face clear."
+  },
+  {
+    "id": "olyvar",
+    "from": [
+      3,
+      5
+    ],
+    "file": "File:Olyvar-Profile-HD.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Olyvar-Profile-HD.png",
+    "evidence": "HD profile still of Will Tudor as Olyvar in brothel finery, short blond hair, face clear."
+  }
+]

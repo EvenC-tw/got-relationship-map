@@ -6,7 +6,9 @@ looks are removed; new credits marked free:false (HBO stills via Fandom)."""
 import json, base64, glob, os, re, sys
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-slots = {s[0]: s for s in json.load(open('slots.json'))}
+slot_list = json.load(open('slots.json'))
+slots = {s[0]: s for s in slot_list}
+slot_by = {(s[0], tuple(s[1])): s for s in slot_list}
 credits = json.load(open('credits.json'))
 
 stages = []  # {id, from, file, page, evidence}
@@ -47,7 +49,7 @@ for s in sorted(stages, key=lambda x: (x['id'], x['from'])):
         print('MISSING', png); sys.exit(1)
     b64 = base64.b64encode(open(png, 'rb').read()).decode()
     added_bytes += len(b64)
-    actor = slots[s['id']][2]
+    actor = slot_by.get((s['id'], tuple(s['from'])), slots[s['id']])[2]
     title = s['file'].replace('File:', '')
     new_credits.append({
         'id': s['id'], 'from': s['from'], 'actor': actor, 'free': False,

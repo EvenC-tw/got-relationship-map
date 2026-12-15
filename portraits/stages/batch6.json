@@ -1,0 +1,192 @@
+[
+  {
+    "id": "catelyn",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:Catelyn Stark 1x01.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Catelyn_Stark_1x01.jpg",
+    "evidence": "S1E1 still; Michelle Fairley with auburn hair in fur-trimmed northern dress at Winterfell."
+  },
+  {
+    "id": "rodrik",
+    "from": [
+      1,
+      1
+    ],
+    "file": "File:Rodrik profile.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Rodrik_profile.jpg",
+    "evidence": "Season 1/2 profile of Ron Donachie as Rodrik Cassel; white hair and side-whiskers, fur-collared Stark cloak."
+  },
+  {
+    "id": "jojen",
+    "from": [
+      3,
+      2
+    ],
+    "file": "File:Jojen-Reed-Profile.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Jojen-Reed-Profile.jpg",
+    "evidence": "Jojen Reed profile still; young Thomas Brodie-Sangster with tousled blond hair in fur-trimmed northern clothing in snow."
+  },
+  {
+    "id": "myrcella",
+    "from": [
+      5,
+      4
+    ],
+    "file": "File:MyrcellaS5Cropped.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:MyrcellaS5Cropped.jpg",
+    "evidence": "Season 5 Dorne still; Nell Tiger Free (post-recast) with long blonde hair, flower in hair, yellow Dornish dress."
+  },
+  {
+    "id": "renly",
+    "from": [
+      1,
+      3
+    ],
+    "file": "File:Renly.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Renly.jpg",
+    "evidence": "Season 1 still; Gethin Anthony clean short hair and light beard, no crown, dark Baratheon clothing."
+  },
+  {
+    "id": "melisandre",
+    "from": [
+      2,
+      1
+    ],
+    "file": "File:Melisandre 2x01.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Melisandre_2x01.jpg",
+    "evidence": "S2E1 still; Carice van Houten with long red hair and red-gem choker at Dragonstone."
+  },
+  {
+    "id": "aerys",
+    "from": [
+      1,
+      2
+    ],
+    "file": "File:Aerys II Targaryen Mad King.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Aerys_II_Targaryen_Mad_King.jpg",
+    "evidence": "Flashback still of David Rintoul as Aerys II; long white-blond hair and dark crown before the Iron Throne (only on-screen depiction, S6 flashback)."
+  },
+  {
+    "id": "daario",
+    "from": [
+      3,
+      8
+    ],
+    "file": "File:Daario-S3.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Daario-S3.jpg",
+    "evidence": "Season 3 still; Ed Skrein (pre-recast) with long brown hair and braids in Second Sons armour."
+  },
+  {
+    "id": "lysa",
+    "from": [
+      1,
+      5
+    ],
+    "file": "File:LysaArryn.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:LysaArryn.png",
+    "evidence": "Kate Dickie as Lysa Arryn; auburn hair pulled back, grey-blue Vale gown with ornate collar."
+  },
+  {
+    "id": "balon",
+    "from": [
+      2,
+      2
+    ],
+    "file": "File:Balon-profile.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Balon-profile.png",
+    "evidence": "Patrick Malahide as Balon Greyjoy; long grey hair, gaunt face, dark rough Ironborn clothing."
+  },
+  {
+    "id": "ellaria",
+    "from": [
+      4,
+      1
+    ],
+    "file": "File:Ellaria-Sand-house-martell-s4.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Ellaria-Sand-house-martell-s4.jpg",
+    "evidence": "Season 4 still; Indira Varma with long dark curls in orange Dornish dress with coin necklace."
+  },
+  {
+    "id": "loras",
+    "from": [
+      1,
+      4
+    ],
+    "file": "File:Loras Tyrell.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Loras_Tyrell.jpg",
+    "evidence": "Season 1 tournament-era still; young Finn Jones with long brown hair in ornate silver armour on horseback."
+  },
+  {
+    "id": "jeor",
+    "from": [
+      1,
+      3
+    ],
+    "file": "File:Jeor Mormont Season 2.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Jeor_Mormont_Season_2.jpg",
+    "evidence": "Season 2 still; James Cosmo with white hair/beard in black Night's Watch armour and fur cloak."
+  },
+  {
+    "id": "mance",
+    "from": [
+      3,
+      1
+    ],
+    "file": "File:GOT Season 5 10.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:GOT_Season_5_10.jpg",
+    "evidence": "Season 5 promo still; Ciaran Hinds with long dark hair in heavy wildling furs (same look as S3 introduction)."
+  },
+  {
+    "id": "gilly",
+    "from": [
+      2,
+      2
+    ],
+    "file": "File:Gilly the Climb.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Gilly_the_Climb.jpg",
+    "evidence": "Season 3 still; young Hannah Murray with long dark wet hair in furs holding her baby at night."
+  },
+  {
+    "id": "mountain",
+    "from": [
+      4,
+      7
+    ],
+    "file": "File:Gregor Clegane 4x07.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Gregor_Clegane_4x07.jpg",
+    "evidence": "S4E7 still; Hafthor Julius Bjornsson (post-recast, pre-resurrection) bearded and bloodied, shirtless with sword."
+  },
+  {
+    "id": "syrio",
+    "from": [
+      1,
+      3
+    ],
+    "file": "File:Syrio Forel-0.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Syrio_Forel-0.png",
+    "evidence": "Season 1 still; Miltos Yerolemou with curly dark hair and goatee in Braavosi fencing-master dress."
+  },
+  {
+    "id": "jaqen",
+    "from": [
+      2,
+      2
+    ],
+    "file": "File:Jaqen H'ghar.png",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Jaqen_H%27ghar.png",
+    "evidence": "Season 2 still; Tom Wlaschiha with long hair with white streak in Lannister armour at Harrenhal."
+  },
+  {
+    "id": "nightking",
+    "from": [
+      4,
+      4
+    ],
+    "file": "File:Thenightsking-hardhome.jpg",
+    "page": "https://gameofthrones.fandom.com/wiki/File:Thenightsking-hardhome.jpg",
+    "evidence": "S5E8 Hardhome still; Richard Brake's Night King (pre-recast) with ice-blue eyes and dark scaled armour."
+  }
+]
