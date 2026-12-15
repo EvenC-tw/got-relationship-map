@@ -194,6 +194,7 @@ body.ego-open{overflow:hidden}
 #hbg .hmark{position:absolute;left:50%;top:calc(var(--hdr) + (100vh - var(--hdr)) * .5);width:min(84vw,440px);height:min(84vw,440px);transform:translate(-50%,-50%);
  color:var(--hmark,#5a3d24);opacity:.085;animation:hbgIn .45s ease-out both}
 @keyframes hbgIn{from{opacity:0}to{opacity:.085}}
+#hbg.season-in .hmark{animation:hbgIn .6s ease-out both}
 @media (prefers-reduced-motion:reduce){#hbg .hmark{animation:none}}
 #map,footer{position:relative;z-index:1}
 #ego{background-image:linear-gradient(var(--ht1b,transparent),var(--ht1b,transparent)),linear-gradient(180deg,var(--bg1),var(--bg2))}
@@ -579,7 +580,9 @@ var LANE=7,EGO_STEP=14;
 // ---- per-season atmosphere (static switch only; no particle animation - perf) ----
 function applyTheme(){
  if(document.body.getAttribute('data-season')===String(cur[0]))return;
+ var first=!applyTheme.done;applyTheme.done=true;
  document.body.setAttribute('data-season',cur[0]);
+ if(!first){var hb=document.getElementById('hbg');if(hb){hb.classList.remove('season-in');void hb.offsetWidth;hb.classList.add('season-in');}}
  var tc=document.querySelector('meta[name="theme-color"]');
  if(tc)tc.setAttribute('content',getComputedStyle(document.body).getPropertyValue('--paper').trim()||'#e9d6ad');
 }
