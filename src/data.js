@@ -1,18 +1,18 @@
 /*DATA_START*/
 var HOUSES=[
- {id:'stark',zh:'史塔克',en:'Stark',sub:'臨冬城與北境',c1:'#5f6f7c',c2:'#e8e4da',sig:'冰原狼'},
- {id:'lannister',zh:'蘭尼斯特',en:'Lannister',sub:'凱岩城',c1:'#9b1c1c',c2:'#d4a72c',sig:'雄獅'},
+ {id:'stark',zh:'史塔克',en:'Stark',sub:'臨冬城與北境',c1:'#5f6f7c',c2:'#f6f2e7',sig:'冰原狼'},
+ {id:'lannister',zh:'蘭尼斯特',en:'Lannister',sub:'凱岩城',c1:'#9b1c1c',c2:'#f2c95c',sig:'雄獅'},
  {id:'baratheon',zh:'拜拉席恩',en:'Baratheon',sub:'風息堡與龍石島',c1:'#c9a227',c2:'#1f1a14',sig:'寶冠雄鹿'},
- {id:'targaryen',zh:'坦格利安',en:'Targaryen',sub:'龍石島與其追隨者',c1:'#7d0a0a',c2:'#1a1412',sig:'三頭龍'},
- {id:'arryn',zh:'艾林',en:'Arryn',sub:'鷹巢城與艾林谷',c1:'#3d6fa8',c2:'#f0ece0',sig:'月與獵鷹'},
- {id:'tully',zh:'徒利',en:'Tully',sub:'奔流城',c1:'#2f5d8a',c2:'#a63232',sig:'躍鱒'},
+ {id:'targaryen',zh:'坦格利安',en:'Targaryen',sub:'龍石島與其追隨者',c1:'#7d0a0a',c2:'#f3d9c8',sig:'三頭龍'},
+ {id:'arryn',zh:'艾林',en:'Arryn',sub:'鷹巢城與艾林谷',c1:'#3d6fa8',c2:'#ffffff',sig:'月與獵鷹'},
+ {id:'tully',zh:'徒利',en:'Tully',sub:'奔流城',c1:'#2f5d8a',c2:'#f2e3c9',sig:'躍鱒'},
  {id:'greyjoy',zh:'葛雷喬伊',en:'Greyjoy',sub:'鐵群島',c1:'#b8860b',c2:'#1e1e1e',sig:'金色海怪'},
- {id:'martell',zh:'馬泰爾',en:'Martell',sub:'多恩',c1:'#d0671e',c2:'#a01f1f',sig:'紅日貫矛'},
- {id:'tyrell',zh:'提利爾',en:'Tyrell',sub:'高庭',c1:'#4f7a3a',c2:'#d9b84a',sig:'金玫瑰'},
- {id:'bolton',zh:'波頓',en:'Bolton',sub:'恐怖堡',c1:'#a84a5a',c2:'#2a1416',sig:'剝皮人'},
- {id:'frey',zh:'佛雷',en:'Frey',sub:'孿河城',c1:'#55698a',c2:'#bfc6cc',sig:'雙塔'},
+ {id:'martell',zh:'馬泰爾',en:'Martell',sub:'多恩',c1:'#d0671e',c2:'#2a0f0f',sig:'紅日貫矛'},
+ {id:'tyrell',zh:'提利爾',en:'Tyrell',sub:'高庭',c1:'#4f7a3a',c2:'#fffbe8',sig:'金玫瑰'},
+ {id:'bolton',zh:'波頓',en:'Bolton',sub:'恐怖堡',c1:'#a84a5a',c2:'#f8e6e6',sig:'剝皮人'},
+ {id:'frey',zh:'佛雷',en:'Frey',sub:'孿河城',c1:'#55698a',c2:'#f0f4f7',sig:'雙塔'},
  {id:'nw',zh:'守夜人',en:"Night's Watch",sub:'黑城堡與長城',c1:'#2b2622',c2:'#9a9086',sig:'長城'},
- {id:'free',zh:'自由民',en:'Free Folk',sub:'長城之外',c1:'#7a5c3e',c2:'#d8c3a0',sig:'野人'},
+ {id:'free',zh:'自由民',en:'Free Folk',sub:'長城之外',c1:'#7a5c3e',c2:'#f9efd6',sig:'野人'},
  {id:'court',zh:'宮廷／無家族',en:'Court & Unaligned',sub:'君臨、騎士、傭兵與旅人',c1:'#5b4a7a',c2:'#d9cfe6',sig:'鐵王座'},
  {id:'other',zh:'其他勢力',en:'Other Powers',sub:'信仰、無面者與異鬼',c1:'#35606a',c2:'#cfe3e6',sig:'未知'}
 ];

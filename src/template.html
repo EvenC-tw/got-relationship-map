@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
 <meta name="theme-color" content="#e9d6ad">
 <link rel="icon" href="data:,">
-<meta name="got-map-version" content="v8-loadingfix">
+<meta name="got-map-version" content="v9-contrast">
 <title>維斯特洛人物關係圖・權力遊戲</title>
 <style>
 :root{
@@ -325,6 +325,23 @@ footer::before{content:"◆ ◆ ◆";display:block;color:var(--gold);font-size:1
 .loading{text-align:center;padding:48px 20px;color:var(--ink2);font-size:16px;letter-spacing:.08em}
 h1{white-space:nowrap}
 @media (max-width:480px){h1{font-size:17px;letter-spacing:.05em}.titlebar{gap:6px;padding-left:10px;padding-right:10px}.legbtn{padding-left:12px;padding-right:12px}}
+/* ===== v9 contrast audit: light header ink must not leak onto cream controls =====
+   Every text/background pair checked per season for WCAG AA (>=4.5 normal text). */
+body[data-season="3"]{--ink2:#50351c}
+body[data-season="4"]{--ink2:#483824}
+body[data-season="5"]{--ink2:#3d3325}
+body[data-season="6"]{--ink2:#363930}
+body[data-season="7"]{--ink2:#374146}
+body[data-season="8"]{--ink2:#32363a}
+select,.hbtn,.chip,.back,.node,.ecard,.gl-search,.legend .legclose{color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.legbtn,.gl-head .legclose{color:var(--hdrink);-webkit-text-fill-color:var(--hdrink)}
+.hbtn[aria-pressed="true"],.chip[aria-pressed="true"],.legbtn[aria-expanded="true"],.backprev{color:#f8ead0;-webkit-text-fill-color:#f8ead0}
+.gl-search::placeholder{color:var(--ink2);opacity:1}
+.chip:disabled{opacity:.55}
+.chip em{opacity:.9}
+.node.dead,.ecard.dead,.ego-center.dead{opacity:.72}
+.about a{color:var(--seal)}
+footer::before{color:var(--ink2)}
 </style>
 </head>
 <body data-season="1">
