@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
 <meta name="theme-color" content="#e9d6ad">
 <link rel="icon" href="data:,">
-<meta name="got-map-version" content="v5-season-themes">
+<meta name="got-map-version" content="v6-perf">
 <title>維斯特洛人物關係圖・權力遊戲</title>
 <style>
 :root{
@@ -23,26 +23,13 @@ body[data-season="5"]{--ink:#302619;--ink2:#4d4030;--paper:#ddd2ba;--paper3:#eae
 body[data-season="6"]{--ink:#2c2a24;--ink2:#4a463c;--paper:#d8d5c2;--paper3:#e6e2d0;--edge:#8a8a7a;--red:#721a1a;--bg1:#dbd8c4;--bg2:#c9c6ae;--bg3:#bab69c;--card:rgba(232,229,212,.96);--vig:rgba(34,36,28,.26);--hdr1:rgba(211,208,188,.98);--hdr2:rgba(196,193,170,.98)}
 body[data-season="7"]{--ink:#262b2e;--ink2:#465057;--paper:#d5d9d6;--paper3:#e4e8e6;--edge:#7d8a90;--red:#6e1818;--bg1:#d8dcd9;--bg2:#c3cbc9;--bg3:#b2bcba;--card:rgba(230,234,232,.96);--vig:rgba(24,32,36,.28);--hdr1:rgba(206,213,211,.98);--hdr2:rgba(190,198,196,.98)}
 body[data-season="8"]{--ink:#232323;--ink2:#444444;--paper:#d3d3d0;--paper3:#e2e2df;--edge:#888888;--red:#6e1414;--bg1:#d6d6d3;--bg2:#c2c2bf;--bg3:#aeaeab;--card:rgba(228,228,225,.96);--vig:rgba(20,20,20,.30);--hdr1:rgba(203,203,200,.98);--hdr2:rgba(186,186,183,.98)}
-body{transition:background-color .8s ease,color .8s ease}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;display:none}
-@media (prefers-reduced-motion:reduce){body{transition:none}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;font-family:var(--serif);font-size:15px;line-height:1.5;color:var(--ink);background-color:var(--paper);
- background-image:
-  radial-gradient(ellipse at 50% 0%, rgba(255,250,235,.55), transparent 60%),
-  radial-gradient(ellipse at 0% 100%, rgba(120,70,20,.18), transparent 55%),
-  radial-gradient(ellipse at 100% 60%, rgba(120,70,20,.14), transparent 50%),
-  repeating-radial-gradient(circle at 23% 37%, rgba(90,55,20,.035) 0 1px, transparent 1px 3px),
-  repeating-radial-gradient(circle at 71% 63%, rgba(90,55,20,.03) 0 1px, transparent 1px 4px),
-  repeating-linear-gradient(97deg, rgba(110,70,30,.025) 0 2px, transparent 2px 7px),
-  linear-gradient(180deg,var(--bg1),var(--bg2) 40%,var(--bg1) 70%,var(--bg3));
+ background-image:linear-gradient(180deg,var(--bg1),var(--bg2) 40%,var(--bg1) 70%,var(--bg3));
  min-height:100vh;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
- background:linear-gradient(90deg,var(--vig),transparent 14px),linear-gradient(270deg,var(--vig),transparent 14px),
-  linear-gradient(180deg,var(--vig),transparent 14px),linear-gradient(0deg,var(--vig),transparent 14px),
-  linear-gradient(90deg,rgba(90,50,15,.18),rgba(90,50,15,.06) 22px,rgba(90,50,15,0) 60px),linear-gradient(270deg,rgba(90,50,15,.18),rgba(90,50,15,.06) 22px,rgba(90,50,15,0) 60px),
-  linear-gradient(180deg,rgba(90,50,15,.18),rgba(90,50,15,.06) 22px,rgba(90,50,15,0) 60px),linear-gradient(0deg,rgba(90,50,15,.18),rgba(90,50,15,.06) 22px,rgba(90,50,15,0) 60px)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:100vh;pointer-events:none;z-index:50;contain:strict;
+ background:linear-gradient(90deg,var(--vig),transparent 14px),linear-gradient(270deg,var(--vig),transparent 14px),linear-gradient(180deg,var(--vig),transparent 14px),linear-gradient(0deg,var(--vig),transparent 14px)}
 button,select{font-family:inherit;color:inherit}
 /* button labels never break mid-text; rows scroll/wrap instead */
 .hbtn,.legbtn,.chip,.back,.backprev,.refbtn,.biolink,.legclose{white-space:nowrap;flex:none;min-width:max-content;word-break:keep-all}
@@ -85,7 +72,7 @@ select{min-height:44px;min-width:92px;font-size:16px;padding:6px 26px 6px 10px;b
 .gl-item .cat{font-size:12px;border:1px solid var(--ink2);border-radius:8px;padding:0 6px;margin-left:6px;color:var(--ink2);white-space:nowrap}
 .gl-count{font-size:14px;color:var(--ink2);padding:0 14px 4px}
 .gl-list{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 12px 14px}
-.gl-item{padding:8px 4px;border-bottom:1px dotted rgba(90,55,20,.35)}
+.gl-item{content-visibility:auto;contain-intrinsic-size:auto 56px;padding:8px 4px;border-bottom:1px dotted rgba(90,55,20,.35)}
 .gl-item .nm{font-size:16px}
 .gl-item p{margin:3px 0 0;font-size:15px}
 .gl-item p span{font-size:13px;color:var(--ink2);margin-right:6px;white-space:nowrap}
@@ -116,7 +103,7 @@ section.house{position:relative;margin:14px 10px 6px;padding:6px 8px 10px;border
 .node .en{display:block;margin-left:0}
 .role{display:block;font-size:14px;line-height:1.4;margin-top:2px;color:var(--ink2)}
 .cnt{flex:0 0 auto;font-size:13px;color:var(--ink2);border:1px solid rgba(90,55,20,.4);border-radius:10px;padding:1px 7px;white-space:nowrap}
-.node.dead,.ecard.dead,.ego-center.dead{opacity:.55;filter:grayscale(.6)}
+.node.dead,.ecard.dead,.ego-center.dead{opacity:.55}
 .dead .nm::after{content:" †";color:var(--red)}
 /* perf: the switch highlight fades a pseudo-element's opacity (composited) instead of transitioning box-shadow on the whole section (full repaint every frame) */
 section.house::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 3px #b07a2a,0 0 22px rgba(176,122,42,.55);opacity:0;transition:opacity .35s}
@@ -152,7 +139,7 @@ body.ego-open{overflow:hidden}
 .hist li span{color:var(--ink2);margin-right:6px;white-space:nowrap}
 .empty{font-size:14px;color:var(--ink2);padding:10px 0}
 .bio{margin:0;padding:0;list-style:none}
-.bio li{position:relative;padding:7px 8px 7px 12px;border-left:3px solid rgba(90,55,20,.35);margin:0 0 6px 6px;background:rgba(255,250,235,.45);border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.55}
+.bio li{content-visibility:auto;contain-intrinsic-size:auto 64px;position:relative;padding:7px 8px 7px 12px;border-left:3px solid rgba(90,55,20,.35);margin:0 0 6px 6px;background:rgba(255,250,235,.45);border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.55}
 .bio li.cur{border-left-color:var(--red);background:rgba(255,246,220,.95);box-shadow:0 1px 4px rgba(60,30,10,.18)}
 .bio .bep{display:inline-block;font-weight:700;color:var(--red);margin-right:6px;white-space:nowrap}
 .bio .refs{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
@@ -248,7 +235,6 @@ body.ego-open{overflow:hidden}
 </style>
 </head>
 <body data-season="1">
-<canvas id="fx" aria-hidden="true"></canvas>
 <div id="hbg" aria-hidden="true"></div>
 <header id="hdr">
  <div class="titlebar"><h1>維斯特洛人物關係圖<small>Game of Thrones</small></h1><button class="legbtn" id="glosBtn" aria-expanded="false" aria-controls="glossary">名詞</button><button class="legbtn" id="legBtn" aria-expanded="false" aria-controls="legend">圖例</button></div>
@@ -3128,7 +3114,7 @@ selS.addEventListener('change',function(){cur=[+selS.value,Math.min(cur[1],EPS[+
 selE.addEventListener('change',function(){cur=[cur[0],+selE.value];apply();});
 function esc(t){return String(t).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
 function avHTML(o){var h=HMAP[o.house],ai=avatarInfo(o.id,cur,o.dead),uri=ai&&ai.uri;if(!uri)return '<span class="av" style="background:'+h.c1+';color:'+h.c2+';border-color:'+h.c2+'">'+esc(o.c.zh.charAt(0))+'</span>';
- return '<span class="av pixav" style="border-color:'+(o.dead?'#8a8a86':h.c1)+';--avbg:'+(o.dead?'#d9d6cf':avBg(h))+'"><img class="pix'+(ai.photo?' photo':'')+(ai.gray?' gray':'')+'" src="'+uri+'" alt="'+esc(o.c.zh)+(ai.photo?'的像素化照片頭像':'的像素頭像')+'" width="48" height="48" decoding="sync"></span>';}
+ return '<span class="av pixav" style="border-color:'+(o.dead?'#8a8a86':h.c1)+';--avbg:'+(o.dead?'#d9d6cf':avBg(h))+'"><img class="pix'+(ai.photo?' photo':'')+(ai.gray?' gray':'')+'" src="'+uri+'" alt="'+esc(o.c.zh)+(ai.photo?'的像素化照片頭像':'的像素頭像')+'" width="48" height="48" decoding="async"></span>';}
 var AVBG={};function avBg(h){if(AVBG[h.id])return AVBG[h.id];var n=parseInt(h.c1.slice(1),16),m=[n>>16,n>>8&255,n&255].map(function(v){return Math.round(v*.22+236*.78);});return AVBG[h.id]='rgb('+m.join(',')+')';}
 function relsOf(id){return S.rels.filter(function(r){return r.a===id||r.b===id;});}
 // ---- line styles ----
@@ -3149,55 +3135,12 @@ function bracket(x0,lx,y1,y2){var r=Math.min(5,Math.abs(y2-y1)/2,(x0-lx)/2),dir=
 // ---- default view ----
 var LANE=7,EGO_STEP=14;
 
-// ---- per-season atmosphere + one-shot WebGL particle transition (never loops) ----
-var lastSeason=null,fxRAF=0,fxGL=null;
-var FX_COLORS={1:[1,.62,.25],2:[1,.55,.2],3:[.95,.45,.18],4:[.9,.5,.3],5:[.85,.7,.45],6:[.75,.82,.9],7:[.9,.95,1],8:[.62,.62,.62]};
+// ---- per-season atmosphere (static switch only; no particle animation - perf) ----
 function applyTheme(){
+ if(document.body.getAttribute('data-season')===String(cur[0]))return;
  document.body.setAttribute('data-season',cur[0]);
  var tc=document.querySelector('meta[name="theme-color"]');
  if(tc)tc.setAttribute('content',getComputedStyle(document.body).getPropertyValue('--paper').trim()||'#e9d6ad');
- if(lastSeason!==null&&lastSeason!==cur[0])runFx(cur[0]);
- lastSeason=cur[0];
-}
-function stopFx(){if(fxRAF)cancelAnimationFrame(fxRAF);fxRAF=0;var c=$('fx');if(c)c.style.display='none';}
-document.addEventListener('visibilitychange',function(){if(document.hidden)stopFx();});
-function runFx(season){
- try{
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var canvas=$('fx');if(!canvas)return;
-  var gl=fxGL||(fxGL=canvas.getContext('webgl',{alpha:true,antialias:false,powerPreference:'low-power'}));
-  if(!gl)return;
-  stopFx();
-  var dpr=Math.min(window.devicePixelRatio||1,1.5);
-  canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);
-  canvas.style.display='block';
-  var vs='attribute vec2 p;attribute float a;varying float vA;void main(){vA=a;gl_PointSize=3.0+5.0*a;gl_Position=vec4(p,0.,1.);}';
-  var fs='precision mediump float;varying float vA;uniform vec3 uC;void main(){vec2 d=gl_PointCoord-.5;float m=smoothstep(.5,.05,length(d));gl_FragColor=vec4(uC,m*vA*.75);}';
-  function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o;}
-  var prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);
-  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){stopFx();return;}
-  gl.useProgram(prog);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-  var N=90,parts=[];
-  for(var i=0;i<N;i++)parts.push({x:Math.random()*2-1,y:Math.random()*2-1,vx:(Math.random()-.5)*.05,vy:-(.03+Math.random()*.09),ph:Math.random()*6.28});
-  var buf=gl.createBuffer(),locP=gl.getAttribLocation(prog,'p'),locA=gl.getAttribLocation(prog,'a'),locC=gl.getUniformLocation(prog,'uC');
-  var col=FX_COLORS[season]||FX_COLORS[1];gl.uniform3f(locC,col[0],col[1],col[2]);
-  var t0=performance.now(),DUR=2600;
-  function frame(now){
-   var t=(now-t0)/DUR;
-   if(t>=1||document.hidden){stopFx();return;}
-   var fade=Math.sin(Math.PI*Math.min(1,t));
-   var arr=new Float32Array(N*3);
-   for(var i=0;i<N;i++){var q=parts[i];var x=q.x+q.vx*t*3+Math.sin(q.ph+t*5)*.02,y=q.y+q.vy*t*3;if(y<-1.05)y+=2.1;
-    arr[i*3]=x;arr[i*3+1]=y;arr[i*3+2]=fade*(.35+.65*Math.abs(Math.sin(q.ph+t*3)));}
-   gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-   gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.DYNAMIC_DRAW);
-   gl.enableVertexAttribArray(locP);gl.vertexAttribPointer(locP,2,gl.FLOAT,false,12,0);
-   gl.enableVertexAttribArray(locA);gl.vertexAttribPointer(locA,1,gl.FLOAT,false,12,8);
-   gl.drawArrays(gl.POINTS,0,N);
-   fxRAF=requestAnimationFrame(frame);
-  }
-  fxRAF=requestAnimationFrame(frame);
- }catch(e){stopFx();}
 }
 function apply(){
  applyTheme();
