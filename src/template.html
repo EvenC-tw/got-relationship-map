@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
 <meta name="theme-color" content="#e9d6ad">
 <link rel="icon" href="data:,">
-<meta name="got-map-version" content="v7-redesign">
+<meta name="got-map-version" content="v8-loadingfix">
 <title>維斯特洛人物關係圖・權力遊戲</title>
 <style>
 :root{
@@ -322,6 +322,9 @@ footer::before{content:"◆ ◆ ◆";display:block;color:var(--gold);font-size:1
  #ego{border-left:3px double var(--gold)}
  .ego-center .nm{font-size:23px}
 }
+.loading{text-align:center;padding:48px 20px;color:var(--ink2);font-size:16px;letter-spacing:.08em}
+h1{white-space:nowrap}
+@media (max-width:480px){h1{font-size:17px;letter-spacing:.05em}.titlebar{gap:6px;padding-left:10px;padding-right:10px}.legbtn{padding-left:12px;padding-right:12px}}
 </style>
 </head>
 <body data-season="1">
@@ -329,9 +332,9 @@ footer::before{content:"◆ ◆ ◆";display:block;color:var(--gold);font-size:1
 <header id="hdr">
  <div class="titlebar"><h1>維斯特洛人物關係圖<small>Game of Thrones</small></h1><button class="legbtn" id="glosBtn" aria-expanded="false" aria-controls="glossary">名詞</button><button class="legbtn" id="legBtn" aria-expanded="false" aria-controls="legend">圖例</button></div>
  <div class="ctrls">
-  <div class="sel"><label for="selS">季</label><select id="selS" aria-label="季"></select></div>
-  <div class="sel"><label for="selE">集</label><select id="selE" aria-label="集"></select></div>
-  <div id="progress" aria-live="polite"></div>
+  <div class="sel"><label for="selS">季</label><select id="selS" aria-label="季"><option value="1">第1季</option><option value="2">第2季</option><option value="3">第3季</option><option value="4">第4季</option><option value="5">第5季</option><option value="6">第6季</option><option value="7">第7季</option><option value="8">第8季</option></select></div>
+  <div class="sel"><label for="selE">集</label><select id="selE" aria-label="集"><option value="1">第1集</option><option value="2">第2集</option><option value="3">第3集</option><option value="4">第4集</option><option value="5">第5集</option><option value="6">第6集</option><option value="7">第7集</option><option value="8">第8集</option><option value="9">第9集</option><option value="10">第10集</option></select></div>
+  <div id="progress" aria-live="polite">載入中…</div>
  </div>
  <nav class="housebar" id="housebar" aria-label="家族"></nav>
 </header>
@@ -351,7 +354,7 @@ footer::before{content:"◆ ◆ ◆";display:block;color:var(--gold);font-size:1
 <input class="gl-search" id="glosQ" type="search" placeholder="搜尋名詞（中文或英文）" aria-label="搜尋名詞" autocomplete="off">
 <div class="gl-chips" id="glosChips" role="group" aria-label="分類"></div><div class="gl-count" id="glosCount"></div><div class="gl-list" id="glosList"></div></div>
 <div id="termdetail" role="dialog" aria-label="名詞詳情" hidden><div class="gl-head"><b id="tdTitle">名詞</b><button class="legclose" id="tdClose" aria-label="關閉名詞詳情">✕</button></div><div class="td-body" id="tdBody"></div></div>
-<main id="map"><div id="houses"></div></main>
+<main id="map"><div id="houses"><p class="loading">維斯特洛地圖載入中…（首次開啟需下載約 1.4MB，慢速網路請稍候）</p></div></main><noscript><p style="padding:16px">此站需要啟用 JavaScript 才能顯示人物關係圖。</p></noscript>
 <footer>依 HBO 影集《權力遊戲》第1季第1集至第8季第6集整理。防劇透：每項資訊只在其播出的那一集之後顯示。
 <details class="about" id="about"><summary>關於／資料來源</summary>
 <ul>
@@ -638,7 +641,7 @@ var cur=[1,1],S=null,selected=null,focusTimer=null,curHouse=null,HKEY='gotmap.ho
 try{curHouse=localStorage.getItem(HKEY);}catch(e){}
 function shownHouses(){return S.houses.filter(function(h){return h.id===curHouse;});}
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&EPS[sv[0]]&&sv[1]>=1&&sv[1]<=EPS[sv[0]])cur=[sv[0],sv[1]];}catch(e){}
-for(var s=1;s<=8;s++){var o=document.createElement('option');o.value=s;o.textContent='第'+s+'季';selS.appendChild(o);}
+selS.innerHTML='';for(var s=1;s<=8;s++){var o=document.createElement('option');o.value=s;o.textContent='第'+s+'季';selS.appendChild(o);}
 function fillEps(){selE.innerHTML='';for(var e=1;e<=EPS[cur[0]];e++){var o=document.createElement('option');o.value=e;o.textContent='第'+e+'集';selE.appendChild(o);}selE.value=cur[1];}
 selS.value=cur[0];fillEps();
 selS.addEventListener('change',function(){cur=[+selS.value,Math.min(cur[1],EPS[+selS.value])];fillEps();apply();});
@@ -676,7 +679,7 @@ function applyTheme(){
  if(tc)tc.setAttribute('content',getComputedStyle(document.body).getPropertyValue('--paper').trim()||'#e9d6ad');
 }
 function apply(){
- applyTheme();
+ try{applyTheme();}catch(e){}
  try{localStorage.setItem(KEY,JSON.stringify(cur));}catch(e){}
  $('progress').textContent='目前進度：'+epTxt(cur);
  S=stateAt(cur);
@@ -685,8 +688,8 @@ function apply(){
  renderHouse();
  if(!$('glossary').hidden)renderGlossary();
  if(selected){if(S.vis[selected])renderEgo(selected,false);else closeEgo();}
- updateStats();
- renderCredits();
+ try{updateStats();}catch(e){}
+ try{renderCredits();}catch(e){}
 }
 // portrait credits: only for characters/looks already shown at the current episode (no spoilers in the footer either)
 function renderCredits(){var L=creditsAt(cur),fr=0,ot=0;L.forEach(function(k){if(k.none)return;if(k.free)fr++;else ot++;});
@@ -742,7 +745,7 @@ function renderHouse(){
  });
  housesEl.innerHTML=html;
  markActive();
- layoutArcs();
+ try{layoutArcs();}catch(e){}
 }
 var arcPlan={};
 function layoutArcs(){
