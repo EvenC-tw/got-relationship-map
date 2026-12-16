@@ -12,7 +12,7 @@ var BIO={
  [4,9,"在黑城堡與山姆談起自己坦格利安出身與年輕時的愛情，戰前安撫弟兄們的情緒。",["char:sam","house:targaryen","term:castle-black"]],
  [5,2,"在黑城堡主持守夜人選舉，平票時投下決定性的一票支持瓊恩；年邁失明的他，仍是弟兄們最敬重的聲音。",["char:jon","char:sam","term:nights-watch","term:castle-black"]],
  [5,5,"在黑城堡病榻上談起坦格利安家舊事，感嘆丹妮莉絲獨自面對強敵；他提醒瓊恩，身為領袖必須「殺死心中的男孩」。",["char:jon","char:dany","house:targaryen","term:castle-black"]],
- [5,7,"在黑城堡病榻上神智不清，呼喚著早逝的幼弟，在山姆與吉莉守候下壽終正寢，守夜人失去最年長的學士。",["char:sam","house:targaryen","term:maesters","term:castle-black"]],
+ [5,7,"在黑城堡病榻上神智不清，呼喚著早逝的幼弟，在山姆與吉莉守候下壽終正寢，守夜人失去最年長的學士。",["char:sam","house:targaryen","term:maesters","term:castle-black"]]
  ],
 "arya":[
  [1,1,"射箭勝過布蘭，宴會上捉弄珊莎，收養冰原狼娜梅莉亞；她對女紅毫無興趣，只想舞劍冒險。",["char:bran","char:sansa","term:direwolves"]],
@@ -22,19 +22,19 @@ var BIO={
  [1,5,"在紅堡追貓練身手，躲進地窖時偷聽到有人密謀對付父親，急忙警告艾德卻說不清對方身分。",["char:ned","term:kings-landing","term:red-keep"]],
  [1,6,"得知要被送回臨冬城後不滿，繼續跟西利歐練劍，對君臨的危險仍懵懂，只想留在南方學劍。",["char:ned","char:syrio","term:kings-landing","term:winterfell"]],
  [1,8,"紅堡衛兵來抓她時，西利歐持木劍斷後掩護，她逃出紅堡流落君臨街頭，靠抓鴿子果腹，這番經歷在其心中留下難以抹去的痕跡。",["char:syrio","char:ned","term:kings-landing","term:red-keep"]],
- [1,9,"流落君臨街頭，在聖堂前人群中目睹父親被斬首，被守夜人募兵官尤倫抓住並剪髮掩護，這一步踏出之後，已沒有回頭的餘地。",["char:ned","term:kings-landing","term:nights-watch"]],
- [1,10,"被尤倫剪髮女扮男裝混入守夜人新兵隊伍離開君臨，與鐵匠學徒詹德利同行北上，眼前的危機雖暫告段落，隱憂仍未散去。",["char:gendry","term:nights-watch","term:kings-landing"]],
- [2,1,"女扮男裝隨尤倫的隊伍北上，與詹德利同行，躲避君臨追捕，目標是回到臨冬城家人身邊。",["char:gendry","term:nights-watch","term:winterfell","term:kings-landing"]],
+ [1,9,"流落君臨街頭，在聖堂前人群中目睹父親被斬首，被守夜人募兵官尤倫抓住並剪髮掩護，這一步踏出之後，已沒有回頭的餘地。",["char:ned","term:kings-landing","term:nights-watch","char:yoren"]],
+ [1,10,"被尤倫剪髮女扮男裝混入守夜人新兵隊伍離開君臨，與鐵匠學徒詹德利同行北上，眼前的危機雖暫告段落，隱憂仍未散去。",["char:gendry","term:nights-watch","term:kings-landing","char:yoren"]],
+ [2,1,"女扮男裝隨尤倫的隊伍北上，與詹德利同行，躲避君臨追捕，目標是回到臨冬城家人身邊。",["char:gendry","term:nights-watch","term:winterfell","term:kings-landing","char:yoren"]],
  [2,2,"北上途中向詹德利坦承自己是艾莉亞·史塔克，兩人互相保守秘密，隊伍中還有三名籠中囚犯。",["char:gendry","char:jaqen","house:stark"]],
- [2,3,"北上隊伍遭蘭尼斯特士兵夜襲，尤倫戰死，她與詹德利被俘，謊稱死去的羅米是詹德利保他性命。",["char:gendry","char:jaqen","house:lannister"]],
+ [2,3,"北上隊伍遭蘭尼斯特士兵夜襲，尤倫戰死，她與詹德利被俘，謊稱死去的羅米是詹德利保他性命。",["char:gendry","char:jaqen","house:lannister","char:yoren"]],
  [2,4,"被押到赫倫堡，囚犯遭系統性拷問處死，泰溫到來制止後看中她的機靈，命她當斟酒侍女。",["char:tywin","char:gendry","char:mountain","term:harrenhal"]],
  [2,5,"在赫倫堡向賈昆報出第一個名字，拷問者「癢癢」隨即被殺，她開始利用三條命的承諾，其處境隨之改變，往後的選擇更受牽制。",["char:jaqen","char:tywin","term:harrenhal"]],
  [2,6,"在赫倫堡斟酒偷聽泰溫與小指頭談判，被亞摩利發現後急報賈昆第二個名字，滅口脫險，其所珍視的人事物也因此面臨威脅。",["char:tywin","char:littlefinger","char:jaqen","term:harrenhal"]],
  [2,7,"在赫倫堡繼續斟酒，泰溫談起家族與繼承，她機智應對未露身分，暗中謀劃逃離，其選擇的後果將在接下來的日子逐漸顯現。",["char:tywin","char:gendry","term:harrenhal"]],
- [2,8,"泰溫率軍離開赫倫堡，她以最後一個名字要脅賈昆，迫他助自己與詹德利、熱派逃出城堡。",["char:jaqen","char:gendry","char:tywin","term:harrenhal"]],
+ [2,8,"泰溫率軍離開赫倫堡，她以最後一個名字要脅賈昆，迫他助自己與詹德利、熱派逃出城堡。",["char:jaqen","char:gendry","char:tywin","term:harrenhal","char:hotpie"]],
  [2,10,"逃出赫倫堡後與賈昆告別，獲贈鐵幣並學會「凡人皆有一死」，賈昆當面換臉離去，這場風波也讓其更清楚權力背後的代價。",["char:jaqen","char:gendry","term:valar-morghulis","term:braavos"]],
  [3,2,"與詹德利逃亡河間地時被無旗兄弟會攔下，在旅店被俘虜的獵狗當場揭穿史塔克家小姐的身分。",["char:gendry","char:hound","term:brotherhood"]],
- [3,3,"被無旗兄弟會帶著在河間地移動，與熱派道別，看著他留在旅店做麵包，自己繼續被押往不明去處。",["char:gendry","term:brotherhood","house:stark"]],
+ [3,3,"被無旗兄弟會帶著在河間地移動，與熱派道別，看著他留在旅店做麵包，自己繼續被押往不明去處。",["char:gendry","term:brotherhood","house:stark","char:hotpie"]],
  [3,4,"被無旗兄弟會帶進秘密洞穴，見到首領貝里，要求他們為屠夫之子米凱的死向獵狗討公道。",["char:hound","char:gendry","term:brotherhood"]],
  [3,5,"目睹貝里死而復生，追問能否讓父親也回來；得知詹德利決定留下後，感到再次被同伴拋下。",["char:beric","char:gendry","term:brotherhood"]],
  [3,6,"眼看梅莉珊卓帶走詹德利，衝上前質問她要把朋友帶去哪裡，卻無力阻止。",["char:melisandre","char:gendry","term:brotherhood"]],
@@ -54,16 +54,16 @@ var BIO={
  [5,8,"在布拉佛斯扮成賣貝女孩，奉賈昆之命觀察一名詐騙保險商人，準備下毒刺殺；她第一次真正執行無面者任務。",["char:jaqen","term:faceless-men","term:braavos"]],
  [5,9,"在布拉佛斯放棄刺殺保險商人的任務，轉而跟蹤抵達的梅林·特蘭特爵士，復仇名單上的名字讓她違背無面者戒律。",["term:faceless-men","term:braavos","term:iron-bank"]],
  [5,10,"在布拉佛斯私自刺殺梅林·特蘭特為私仇，回到黑白之院後被賈昆懲罰，喝下藥水後雙眼失明。",["char:jaqen","term:faceless-men","term:braavos","term:house-of-black-and-white"]],
- [6,1,"失明後在布拉佛斯街頭行乞，每天被流浪兒用木棍毆打訓練；她在黑暗中學著用聽覺與觸覺辨認攻擊。",["term:braavos","term:faceless-men"]],
- [6,2,"在布拉佛斯街頭通過流浪兒的毆打考驗，被賈昆接回黑白之院；她獲得第二次機會，繼續無面者訓練。",["char:jaqen","term:faceless-men","term:braavos","term:house-of-black-and-white"]],
- [6,3,"在黑白之院接受流浪兒的嚴酷訓練，學著在失明中辨認謊言與攻擊；她宣稱自己是「無人」後，視力被恢復。",["char:jaqen","term:faceless-men","term:house-of-black-and-white"]],
+ [6,1,"失明後在布拉佛斯街頭行乞，每天被流浪兒用木棍毆打訓練；她在黑暗中學著用聽覺與觸覺辨認攻擊。",["term:braavos","term:faceless-men","char:waif"]],
+ [6,2,"在布拉佛斯街頭通過流浪兒的毆打考驗，被賈昆接回黑白之院；她獲得第二次機會，繼續無面者訓練。",["char:jaqen","term:faceless-men","term:braavos","term:house-of-black-and-white","char:waif"]],
+ [6,3,"在黑白之院接受流浪兒的嚴酷訓練，學著在失明中辨認謊言與攻擊；她宣稱自己是「無人」後，視力被恢復。",["char:jaqen","term:faceless-men","term:house-of-black-and-white","char:waif"]],
  [6,5,"在布拉佛斯奉命刺殺女演員克蘭夫人，觀看戲班演出君臨往事時深受觸動；她開始懷疑這名目標是否該死。",["char:jaqen","term:faceless-men","term:braavos","term:kings-landing"]],
  [6,6,"在布拉佛斯下毒前警告克蘭夫人有人要殺她，放棄刺殺任務，挖出藏起的縫衣針，準備迎戰無面者的追殺。",["char:jaqen","term:faceless-men","term:braavos","term:needle"]],
- [6,7,"在布拉佛斯預訂船位準備回維斯特洛，卻被流浪兒偽裝成老婦刺傷腹部，跳河逃生後在街頭蹣跚求生。",["term:faceless-men","term:braavos","term:westeros"]],
- [6,8,"在布拉佛斯被克蘭夫人救治，流浪兒追殺而至殺死夫人；艾莉亞引她進暗室以縫衣針反殺，向賈昆宣告自己是艾莉亞·史塔克，要回家了。",["char:jaqen","term:faceless-men","house:stark","term:braavos"]],
+ [6,7,"在布拉佛斯預訂船位準備回維斯特洛，卻被流浪兒偽裝成老婦刺傷腹部，跳河逃生後在街頭蹣跚求生。",["term:faceless-men","term:braavos","term:westeros","char:waif"]],
+ [6,8,"在布拉佛斯被克蘭夫人救治，流浪兒追殺而至殺死夫人；艾莉亞引她進暗室以縫衣針反殺，向賈昆宣告自己是艾莉亞·史塔克，要回家了。",["char:jaqen","term:faceless-men","house:stark","term:braavos","char:waif"]],
  [6,10,"潛回維斯特洛，在孿河城殺死瓦德·佛雷的兒子做成派餅，再割開瓦德喉嚨，替紅色婚禮的家人報仇。",["char:walder","term:red-wedding","house:stark","term:westeros"]],
  [7,1,"在孿河城假扮瓦德·佛雷，以毒酒殺盡參與紅色婚禮的佛雷家男子，隨後南下，途中與一隊蘭尼斯特士兵同桌用餐。",["char:walder","house:frey","term:red-wedding","term:the-twins"]],
- [7,2,"在河間地旅店遇見熱派，得知瓊恩已奪回臨冬城，改道北上；途中與冰原狼娜梅莉亞重逢又分開。",["char:jon","term:winterfell","term:direwolves"]],
+ [7,2,"在河間地旅店遇見熱派，得知瓊恩已奪回臨冬城，改道北上；途中與冰原狼娜梅莉亞重逢又分開。",["char:jon","term:winterfell","term:direwolves","char:hotpie"]],
  [7,4,"回到臨冬城，與珊莎、布蘭重逢，收下匕首，並在校場與布蕾妮比劍，展露多年學來的身手。",["char:sansa","char:bran","char:brienne","term:winterfell"]],
  [7,5,"在臨冬城暗中監視小指頭，潛入他房間找到珊莎當年寫給羅柏的信，誤以為姊姊背叛家族。",["char:littlefinger","char:sansa","term:winterfell"]],
  [7,6,"拿舊信質問珊莎，暗示自己能取而代之，兩姊妹的猜忌達到頂點，臨冬城內鬥一觸即發，城內的備戰氣氛也愈發緊繃。",["char:sansa","char:littlefinger","term:faceless-men","term:winterfell"]],
@@ -73,13 +73,13 @@ var BIO={
  [8,3,"在臨冬城內以長矛與匕首苦戰，目睹貝里為救她而死；她潛入神木林，一刀刺死夜王，死者大軍隨之崩潰瓦解。",["char:nightking","char:beric","term:valyrian-steel","term:winterfell"]],
  [8,4,"拒絕詹德利的求婚，表明自己不是淑女；她與獵狗一同離開臨冬城，南下君臨了結舊帳，姊妹倆就此分別。",["char:gendry","char:hound","term:kings-landing","term:winterfell"]],
  [8,5,"潛入君臨要殺瑟曦，被獵狗勸退後在焚城中逃生，目睹平民慘死，對丹妮莉絲的恨意加深。",["char:hound","char:cersei","char:dany","term:kings-landing"]],
- [8,6,"在君臨警告瓊恩丹妮莉絲會殺他，事後拒絕珊莎的挽留，乘船向維斯特洛以西探險，與家人就此分別。",["char:jon","char:sansa","term:westeros","term:kings-landing"]],
+ [8,6,"在君臨警告瓊恩丹妮莉絲會殺他，事後拒絕珊莎的挽留，乘船向維斯特洛以西探險，與家人就此分別。",["char:jon","char:sansa","term:westeros","term:kings-landing"]]
  ],
 "balon":[
  [2,2,"鐵群島之王拒絕羅柏的結盟，斥責席恩沾染北境習氣，密謀趁北境空虛奪回鐵群島獨立，往後的道路因此多了幾分難以預料的變數。",["char:theon","char:yara","char:robb","term:iron-islands"]],
  [2,3,"部署鐵民艦隊攻打北境，讓雅拉率主力、席恩率小隊劫掠，意圖趁羅柏南征奪取北境土地。",["char:yara","char:theon","char:robb","term:iron-islands"]],
  [3,10,"收到拉姆斯寄來的席恩斷肢與威脅，拒絕撤軍，宣稱已放棄這個兒子，令雅拉心寒。",["char:ramsay","char:yara","house:greyjoy"]],
- [6,2,"在派克島吊橋上遇見歸來的弟弟攸倫，被他推下橋摔死；鐵群島之王死於自家人的野心，王位出現空缺。",["char:euron","term:iron-islands","house:greyjoy","term:pyke"]],
+ [6,2,"在派克島吊橋上遇見歸來的弟弟攸倫，被他推下橋摔死；鐵群島之王死於自家人的野心，王位出現空缺。",["char:euron","term:iron-islands","house:greyjoy","term:pyke"]]
  ],
 "barristan":[
  [1,4,"御林鐵衛隊長，在比武大會與宮廷中守護勞勃，勸阻國王親自下場比武，忠誠而守禮，這場風波也讓其更清楚權力背後的代價。",["char:robert","term:kingsguard","term:kings-landing"]],
@@ -104,7 +104,7 @@ var BIO={
  [4,10,"陪丹妮莉絲處理龍傷人事件，支持她鎖起巨龍，繼續以女王護衛身分效忠。",["char:dany","term:dragons","house:targaryen"]],
  [5,1,"在彌林議事時提醒丹妮莉絲，舊貴族與解放奴隸之間的仇恨不會因一道命令消失，統治這座城遠比攻下它更困難。",["char:dany","term:slavers-bay","term:meereen"]],
  [5,2,"在彌林勸丹妮莉絲審判要公正，講述伊里斯二世如何因瘋狂與暴政失去王國，提醒她別重蹈父親的覆轍。",["char:dany","char:aerys","house:targaryen","term:meereen"]],
- [5,4,"在彌林巷戰中與無垢者並肩迎擊鷹身女妖之子，雖年邁仍斬殺多名刺客，最後寡不敵眾，重傷倒地身亡。",["term:sons-of-the-harpy","term:unsullied","char:dany","term:meereen"]],
+ [5,4,"在彌林巷戰中與無垢者並肩迎擊鷹身女妖之子，雖年邁仍斬殺多名刺客，最後寡不敵眾，重傷倒地身亡。",["term:sons-of-the-harpy","term:unsullied","char:dany","term:meereen"]]
  ],
 "benjen":[
  [1,1,"守夜人首席遊騎兵回到臨冬城赴宴，聽瓊恩想加入守夜人，提醒他誓言沉重、長城生活艱苦。",["char:jon","term:nights-watch","term:the-wall","term:winterfell"]],
@@ -114,7 +114,7 @@ var BIO={
  [6,2,"出現在布蘭的幻象中，少年時在臨冬城與艾德、萊安娜一同練武，尚是無憂無慮的史塔克家幼子。",["char:bran","char:ned","house:stark","term:winterfell"]],
  [6,6,"以半死之身現身救下布蘭與梅拉，坦承自己被異鬼刺傷後由森林之子以龍晶救回，如今在長城外守護生者。",["char:bran","char:meera","term:dragonglass","term:children-of-the-forest"]],
  [6,10,"護送布蘭與梅拉抵達長城腳下，坦承自己無法穿越長城的魔法屏障，告別後獨自返回長城外繼續守護。",["char:bran","char:meera","term:the-wall"]],
- [7,6,"在冰湖邊騎馬殺入重圍，把馬讓給瓊恩逃往東海望，自己留下來斷後，死於屍鬼之手，瓊恩得以活著回到長城。",["char:jon","term:wights","term:the-wall","term:eastwatch"]],
+ [7,6,"在冰湖邊騎馬殺入重圍，把馬讓給瓊恩逃往東海望，自己留下來斷後，死於屍鬼之手，瓊恩得以活著回到長城。",["char:jon","term:wights","term:the-wall","term:eastwatch"]]
  ],
 "beric":[
  [3,5,"與獵狗決鬥時被殺，隨即被索羅斯以火焰儀式復活，第六次從死亡中歸來，繼續領導兄弟會。",["char:thoros","char:hound","term:rhllor"]],
@@ -126,16 +126,16 @@ var BIO={
  [7,6,"隨隊北上，以火焰劍作戰，指出殺死夜王或能瓦解整個死者大軍；他親手火化索羅斯的遺體。",["char:thoros","char:nightking","term:rhllor","term:night-king"]],
  [8,1,"與托蒙德在最後的壁爐城遇見守夜人殘部，確認死者大軍的路線，連夜趕往臨冬城，警告眾人死者大軍即將抵達。",["char:tormund","term:wights","term:brotherhood","term:last-hearth"]],
  [8,2,"與托蒙德趕到臨冬城示警，參加作戰會議，準備在城外迎戰死者大軍，與眾人一同守城備戰。",["char:tormund","term:brotherhood","term:wights","term:winterfell"]],
- [8,3,"以火焰劍在城內救下艾莉亞，身中多刀仍擋住屍鬼，讓她與獵狗逃生，力竭而死，生者的防線也因此搖搖欲墜。",["char:arya","char:hound","term:rhllor","term:wights"]],
+ [8,3,"以火焰劍在城內救下艾莉亞，身中多刀仍擋住屍鬼，讓她與獵狗逃生，力竭而死，生者的防線也因此搖搖欲墜。",["char:arya","char:hound","term:rhllor","term:wights"]]
  ],
 "blackfish":[
  [3,3,"在奔流城一箭點燃兄長霍斯特的葬船，作風果決，與羅柏、凱特琳商議戰局，成為軍中老將。",["char:hoster","char:catelyn","house:tully","term:riverrun"]],
- [3,5,"在奔流城力主嚴懲卡史塔克，陪羅柏執行處決，作為老將仍堅定支持外甥的王位。",["char:robb","char:catelyn","house:tully","term:riverrun"]],
+ [3,5,"在奔流城力主嚴懲卡史塔克，陪羅柏執行處決，作為老將仍堅定支持外甥的王位。",["char:robb","char:catelyn","house:tully","term:riverrun","char:rickard"]],
  [3,6,"在奔流城勸艾德慕接受佛雷婚事，認為這是彌補羅柏毀約、挽救聯軍的必要代價。",["char:edmure","char:robb","house:tully","term:riverrun"]],
  [3,7,"陪凱特琳隨軍北上孿河城，嘲諷艾德慕的抱怨，作為老將警戒佛雷家的動向。",["char:catelyn","char:edmure","house:tully","term:the-twins"]],
  [3,9,"在孿河城婚宴中途離席如廁，僥倖躲過屠殺，成為史塔克陣營少數生還的高層。",["char:catelyn","term:red-wedding","house:tully","term:the-twins"]],
  [6,7,"在奔流城城頭拒絕詹姆勸降，宣稱城中有兩年糧草，寧死不降；他對詹姆的弒君者名聲毫不掩飾鄙夷。",["char:jaime","house:tully","term:riverrun"]],
- [6,8,"拒絕布蕾妮北上提議，寧死守衛奔流城；艾德慕下令開城投降後，他力戰而死，不願逃亡苟活。",["char:brienne","char:edmure","house:tully","term:riverrun"]],
+ [6,8,"拒絕布蕾妮北上提議，寧死守衛奔流城；艾德慕下令開城投降後，他力戰而死，不願逃亡苟活。",["char:brienne","char:edmure","house:tully","term:riverrun"]]
  ],
 "bran":[
  [1,1,"練習射箭並收養冰原狼夏天，宴後攀上廢塔，撞見瑟曦與詹姆的私情，隨即被詹姆推下高塔。",["char:cersei","char:jaime","term:direwolves","term:winterfell"]],
@@ -162,7 +162,7 @@ var BIO={
  [3,10,"在夜堡與山姆相遇，要求他別告訴瓊恩自己活著，隨後帶隊穿過長城往北方尋找三眼烏鴉。",["char:sam","char:jojen","term:three-eyed-raven","term:the-wall"]],
  [4,2,"在長城外附身夏天獵食，被玖健警告不可沉溺於狼身，隨後在魚梁木前看見一連串幻象。",["char:jojen","term:wargs","term:weirwood","term:the-wall"]],
  [4,4,"在長城外被叛軍俘虜囚於卡斯特堡壘，被逼問身分，玖健發病令他焦急萬分。",["char:jojen","char:meera","term:the-wall","term:crasters-keep"]],
- [4,5,"被叛軍囚禁時附身阿多殺死洛克脫困，聽玖健勸告不與瓊恩相認，繼續北行。",["char:hodor","char:jon","term:wargs"]],
+ [4,5,"被叛軍囚禁時附身阿多殺死洛克脫困，聽玖健勸告不與瓊恩相認，繼續北行。",["char:hodor","char:jon","term:wargs","char:locke"]],
  [4,10,"抵達幻象中的魚梁木，遭屍鬼襲擊，玖健戰死，森林之子救他們進入三眼烏鴉的洞穴。",["char:jojen","char:raven","term:children-of-the-forest","term:three-eyed-raven"]],
  [6,2,"在三眼烏鴉洞穴的幻象中回到少年時代的臨冬城，看見年輕的艾德、班揚、萊安娜與能說話的阿多，不願醒來。",["char:raven","char:ned","char:lyanna","char:hodor"]],
  [6,3,"在幻象中看見年輕艾德在極樂塔外與御林鐵衛決鬥，靠霍蘭·黎德背後偷襲才獲勝；他呼喚父親，艾德似乎聽見了。",["char:raven","char:ned","char:meera","term:kingsguard"]],
@@ -178,7 +178,7 @@ var BIO={
  [8,2,"在作戰會議上提出以自己為餌引夜王現身，說明夜王要抹除人類的記憶，席恩志願守護他。",["char:nightking","char:theon","term:three-eyed-raven","term:night-king"]],
  [8,3,"坐在神木林的心樹下作餌，引夜王親自前來，在最後一刻等到艾莉亞出手，這一步影響了後續的走向。",["char:nightking","char:theon","term:weirwood","term:night-king"]],
  [8,4,"在神木林被瓊恩託付向姊妹說明身世，對提利昂的搭話反應淡漠，仍沉浸在三眼烏鴉的視野中。",["char:jon","char:tyrion","term:three-eyed-raven"]],
- [8,6,"被提利昂推舉、各領主同意成為六大王國之王，同意北境獨立，任命提利昂為首相，六大王國迎來新的統治者。",["char:tyrion","char:sansa","term:seven-kingdoms","term:six-kingdoms"]],
+ [8,6,"被提利昂推舉、各領主同意成為六大王國之王，同意北境獨立，任命提利昂為首相，六大王國迎來新的統治者。",["char:tyrion","char:sansa","term:seven-kingdoms","term:six-kingdoms"]]
  ],
 "brienne":[
  [2,3,"塔斯島女騎士在比武中擊敗洛拉斯，贏得加入藍禮彩虹護衛的資格，宣誓效忠國王，這段經歷成為其性格轉變的重要一環。",["char:renly","char:loras","char:catelyn"]],
@@ -191,14 +191,14 @@ var BIO={
  [3,3,"險遭押送士兵凌辱，被詹姆以贖金之說救下，卻眼睜睜看他被砍斷持劍的右手，震驚不已。",["char:jaime","house:bolton","house:court"]],
  [3,4,"陪斷手的詹姆被押往赫倫堡，見他求死，斥責他不過失去一隻手便自暴自棄，激他振作。",["char:jaime","house:court","house:lannister","term:harrenhal"]],
  [3,5,"在赫倫堡浴池聽詹姆講述弒君真相，第一次理解他背負的污名，在他昏倒時急忙呼救。",["char:jaime","term:wildfire","house:court","term:harrenhal"]],
- [3,6,"在赫倫堡得知自己不能隨詹姆離開，將被交給洛克處置，仍堅持要完成凱特琳的託付。",["char:jaime","char:roose","char:catelyn","term:harrenhal"]],
- [3,7,"被洛克扔進熊坑只給一把木劍，奮力抵擋巨熊，幸得詹姆折返相救，兩人被拉出坑外。",["char:jaime","house:court","house:bolton"]],
+ [3,6,"在赫倫堡得知自己不能隨詹姆離開，將被交給洛克處置，仍堅持要完成凱特琳的託付。",["char:jaime","char:roose","char:catelyn","term:harrenhal","char:locke"]],
+ [3,7,"被洛克扔進熊坑只給一把木劍，奮力抵擋巨熊，幸得詹姆折返相救，兩人被拉出坑外。",["char:jaime","house:court","house:bolton","char:locke"]],
  [3,10,"護送詹姆抵達君臨完成凱特琳的託付，提醒他要履行送史塔克女兒回家的承諾。",["char:jaime","char:catelyn","term:kings-landing"]],
  [4,1,"在君臨向瑪格麗稟報藍禮遇刺經過，又催促詹姆履行送史塔克女兒回家的承諾。",["char:margaery","char:jaime","char:sansa","term:kings-landing"]],
  [4,2,"出席婚宴向喬佛里與瑪格麗致意，被瑟曦看穿對詹姆的感情，目睹國王中毒身亡。",["char:cersei","char:jaime","term:kings-landing"]],
  [4,4,"受詹姆之託尋找珊莎，獲贈瓦雷利亞鋼劍並命名為「守誓劍」，帶波德瑞克啟程。",["char:jaime","char:podrick","term:valyrian-steel","term:oathkeeper"]],
  [4,5,"帶波德瑞克在河間地尋找珊莎，見他侍從本事拙劣卻曾殺御林鐵衛救主，漸生敬意。",["char:podrick","char:sansa","term:kingsguard"]],
- [4,7,"帶波德瑞克在旅店遇見熱派，得知艾莉亞還活著，推斷她會去艾林谷，改變尋人方向。",["char:podrick","char:arya","term:the-vale"]],
+ [4,7,"帶波德瑞克在旅店遇見熱派，得知艾莉亞還活著，推斷她會去艾林谷，改變尋人方向。",["char:podrick","char:arya","term:the-vale","char:hotpie"]],
  [4,10,"在艾林谷遇見艾莉亞與獵狗，與獵狗決鬥將他推下山崖，卻失去艾莉亞的蹤跡。",["char:arya","char:hound","char:podrick"]],
  [5,2,"在旅店認出珊莎，當面提出保護卻被小指頭挑撥而遭拒；她與波德瑞克殺出重圍，決定暗中尾隨珊莎一行。",["char:sansa","char:podrick","char:littlefinger"]],
  [5,3,"尾隨珊莎北上途中開始教波德瑞克劍術，談起自己因容貌受辱、立誓效忠藍禮的往事，師徒關係逐漸深厚。",["char:podrick","char:sansa","char:renly"]],
@@ -218,7 +218,7 @@ var BIO={
  [8,2,"在審判中替詹姆作保，夜裡圍爐時被他正式冊封為七大王國的騎士，激動落淚，為接下來的衝突埋下伏筆。",["char:jaime","char:podrick","term:seven-kingdoms"]],
  [8,3,"率左翼迎戰屍鬼大軍，與詹姆背靠背苦戰，在屍潮中守住陣地活到天明，生者的防線也因此搖搖欲墜。",["char:jaime","char:podrick","term:wights"]],
  [8,4,"與詹姆共度數日甜蜜時光，他連夜離去時她含淚挽留未果，被獨自留在臨冬城，臨冬城的歡慶氣氛蕩然無存。",["char:jaime","term:winterfell","house:stark"]],
- [8,6,"出任布蘭的御林鐵衛隊長，在白書上為詹姆補寫生平，記下他為生者而戰的最後功績，以騎士身分守護新王。",["char:jaime","char:bran","term:kingsguard"]],
+ [8,6,"出任布蘭的御林鐵衛隊長，在白書上為詹姆補寫生平，記下他為生者而戰的最後功績，以騎士身分守護新王。",["char:jaime","char:bran","term:kingsguard"]]
  ],
 "bronn":[
  [1,4,"傭兵在旅店目睹凱特琳逮捕提利昂，跟著隊伍前往艾林谷，盤算著哪邊出價更高，周遭的目光與壓力隨之落到其身上。",["char:catelyn","char:tyrion","term:the-vale"]],
@@ -256,7 +256,7 @@ var BIO={
  [7,7,"在龍穴談判前與波德瑞克重逢閒聊，隨後帶人離場，避開這場各方對峙的會面，談判桌上的氣氛也因此緊繃到極點。",["char:podrick","char:tyrion","term:kings-landing","term:dragons"]],
  [8,1,"在君臨妓院被科本找上，接下刺殺詹姆與提利昂的委託，拿著喬佛里的十字弓準備北上，君臨的權力局勢也隨之生變。",["char:qyburn","char:jaime","char:tyrion","term:kings-landing"]],
  [8,4,"潛入臨冬城以十字弓威脅詹姆與提利昂，接受提利昂以高庭相許，答應不殺兩人，城內的備戰氣氛也愈發緊繃。",["char:jaime","char:tyrion","house:tyrell","term:winterfell"]],
- [8,6,"如願成為高庭公爵與財政大臣，在御前會議上與眾人爭論重建君臨的經費，君臨的權力局勢也隨之生變。",["char:tyrion","house:tyrell","term:small-council","term:kings-landing"]],
+ [8,6,"如願成為高庭公爵與財政大臣，在御前會議上與眾人爭論重建君臨的經費，君臨的權力局勢也隨之生變。",["char:tyrion","house:tyrell","term:small-council","term:kings-landing"]]
  ],
 "catelyn":[
  [1,1,"在臨冬城接待王室一行，收到妹妹萊莎警告蘭尼斯特謀害瓊恩·艾林的密信，勸艾德南下查明真相、保護勞勃。",["char:ned","char:jonarryn","house:lannister","term:winterfell"]],
@@ -279,10 +279,10 @@ var BIO={
  [3,1,"因私放詹姆被羅柏軟禁在赫倫堡行軍途中，母子關係降至冰點，她只能看著兒子為戰局與封臣周旋。",["char:robb","char:jaime","house:stark","term:harrenhal"]],
  [3,2,"得知父親霍斯特病逝與兩個幼子死訊後悲痛不已，向泰莉莎吐露當年曾祈禱病中的瓊恩死去的愧疚。",["char:talisa","char:jon","house:tully"]],
  [3,3,"回到奔流城為父親霍斯特送葬，與弟弟艾德慕、叔叔布林登重逢，談起失蹤的孩子們心如刀割。",["char:hoster","char:blackfish","house:tully","term:riverrun"]],
- [3,5,"勸羅柏不要處決卡史塔克以免軍心潰散，未被採納，只能看著北境聯軍進一步瓦解。",["char:robb","house:stark","house:frey"]],
+ [3,5,"勸羅柏不要處決卡史塔克以免軍心潰散，未被採納，只能看著北境聯軍進一步瓦解。",["char:robb","house:stark","house:frey","char:rickard"]],
  [3,6,"陪羅柏與佛雷使者談判，聽到對方開出的苛刻條件，深知這場婚事是挽回戰局的唯一機會。",["char:robb","char:walder","house:frey"]],
  [3,7,"隨軍前往孿河城，憂心佛雷家是否真心和解，與布林登商議婚禮上的應對。",["char:blackfish","char:walder","house:frey","term:the-twins"]],
- [3,9,"在孿河城婚宴上察覺盧斯穿著鎖甲，驚覺中計，挾持瓦德之妻求饒不成，最後被割喉殺害。",["char:robb","char:walder","term:red-wedding","term:the-twins"]],
+ [3,9,"在孿河城婚宴上察覺盧斯穿著鎖甲，驚覺中計，挾持瓦德之妻求饒不成，最後被割喉殺害。",["char:robb","char:walder","term:red-wedding","term:the-twins"]]
  ],
 "cersei":[
  [1,1,"隨勞勃北上臨冬城，表面維持王后儀態，私下與雙胞胎弟弟詹姆幽會，被布蘭撞見後驚慌失措。",["char:robert","char:jaime","char:bran","term:winterfell"]],
@@ -294,11 +294,11 @@ var BIO={
  [1,7,"承認與詹姆的私情，勞勃死後撕毀遺囑擁立喬佛里，在王座廳逮捕艾德，奪下君臨控制權。",["char:ned","char:joffrey","char:jaime","term:iron-throne"]],
  [1,8,"掌控御前會議，逼珊莎寫信、革除巴利斯坦御林鐵衛隊長職務，任命詹姆接任，鞏固喬佛里王權。",["char:sansa","char:barristan","char:jaime","term:small-council"]],
  [1,9,"在聖堂前試圖阻止喬佛里處決艾德未果，兒子的任性讓她精心安排的認罪戲碼失控，這一切讓其與原本的生活漸行漸遠。",["char:joffrey","char:ned","term:kings-landing"]],
- [1,10,"在君臨與表弟藍賽爾私通，兒子喬佛里登基後她成為太后，試圖掌控朝政與戰局，這一步踏出之後，已沒有回頭的餘地。",["char:joffrey","term:kings-landing","house:lannister"]],
+ [1,10,"在君臨與表弟藍賽爾私通，兒子喬佛里登基後她成為太后，試圖掌控朝政與戰局，這一步踏出之後，已沒有回頭的餘地。",["char:joffrey","term:kings-landing","house:lannister","char:lancel"]],
  [2,1,"太后攝政卻被提利昂奪走實權，又因史坦尼斯散布孩子身世的信件震怒，母子王權搖搖欲墜。",["char:tyrion","char:stannis","char:joffrey"]],
  [2,2,"拒絕羅柏的和談條件，與提利昂因屠殺私生子一事爭吵，太后權威被弟弟一步步侵蝕，其處境隨之改變，往後的選擇更受牽制。",["char:tyrion","char:robb","term:kings-landing"]],
  [2,3,"與珊莎、孩子們共進晚餐，表面維持王室體面，私下因提利昂的整頓與彌賽菈的婚事焦慮。",["char:sansa","char:myrcella","char:tommen"]],
- [2,4,"與表弟藍賽爾的私情被提利昂識破，弟弟以此要脅，她對代理國王之手的恨意加深，未來的局勢將迫使其做出更艱難的抉擇。",["char:tyrion","term:kings-landing","term:hand-of-the-king"]],
+ [2,4,"與表弟藍賽爾的私情被提利昂識破，弟弟以此要脅，她對代理國王之手的恨意加深，未來的局勢將迫使其做出更艱難的抉擇。",["char:tyrion","term:kings-landing","term:hand-of-the-king","char:lancel"]],
  [2,5,"秘密囤積野火準備守城，被提利昂接管計畫後不滿，姊弟在君臨防務上明爭暗鬥，其處境隨之改變，往後的選擇更受牽制。",["char:tyrion","term:wildfire","term:kings-landing"]],
  [2,6,"眼看女兒彌賽菈被送往多恩無能為力，與提利昂決裂，揚言他奪走她所愛之人必將付出代價。",["char:myrcella","char:tyrion","term:dorne"]],
  [2,7,"教珊莎婚姻與母愛的現實，談起自己對喬佛里的失控，太后難得流露脆弱與自省，身處亂局之中，其已難以再置身事外。",["char:sansa","char:joffrey","char:tyrion"]],
@@ -322,16 +322,16 @@ var BIO={
  [4,8,"在決鬥場邊見魔山反殺奧柏倫，提利昂被判死刑，喪子之仇終於得報。",["char:mountain","char:tyrion","term:trial-by-combat"]],
  [4,10,"命令科本不惜代價救活中毒的魔山，又向泰溫坦承與詹姆的關係，威脅不嫁洛拉斯。",["char:qyburn","char:mountain","char:tywin"]],
  [5,1,"在君臨為泰溫守靈，想起少年時女巫關於王后與三名子女的預言；她責怪詹姆放走提利昂，也對改信七神的表弟保持戒心。",["char:tywin","char:jaime","term:kings-landing"]],
- [5,2,"在君臨主持御前會議，安插親信並拒絕讓凱馮掌權；收到多恩寄來裝著彌賽菈項鍊的威脅後，她逼詹姆立刻去救女兒。",["char:jaime","char:myrcella","term:small-council","term:dorne"]],
+ [5,2,"在君臨主持御前會議，安插親信並拒絕讓凱馮掌權；收到多恩寄來裝著彌賽菈項鍊的威脅後，她逼詹姆立刻去救女兒。",["char:jaime","char:myrcella","term:small-council","term:dorne","char:kevan"]],
  [5,3,"察覺瑪格麗想把自己趕回凱岩城，轉而親自拜訪大麻雀示好，免除教會欠王室的債務，想借這股宗教力量制衡提利爾家。",["char:sparrow","char:margaery","house:tyrell","term:casterly-rock"]],
  [5,4,"授權大麻雀重建武裝教會，借宗教力量打擊提利爾家；麻雀隨即逮捕洛拉斯，她卻裝作無能為力，坐看瑪格麗焦急。",["char:sparrow","char:loras","term:faith-militant"]],
  [5,6,"得知波頓家娶珊莎後怒不可遏，接受小指頭借兵北伐的提議；同時她面對奧蓮娜的質問，仍否認插手逮捕洛拉斯。",["char:littlefinger","char:olenna","house:bolton"]],
  [5,7,"去聖堂探望瑪格麗時被大麻雀以通姦與謀害勞勃等罪名逮捕，關進地牢；她借教會打人的計畫反噬自身。",["char:sparrow","char:margaery","term:faith-militant"]],
  [5,8,"被囚在聖堂地牢拒絕認罪，靠舔地板積水解渴；她威脅看守的修女日後必報此仇，太后的尊嚴跌到谷底。",["char:sparrow","term:faith-militant","term:kings-landing"]],
- [5,10,"向大麻雀認了與藍賽爾通姦等部分罪行，被迫剃髮赤身遊街贖罪，在群眾辱罵與投擲污物中走回紅堡。",["char:sparrow","term:faith-militant","term:kings-landing","term:red-keep"]],
+ [5,10,"向大麻雀認了與藍賽爾通姦等部分罪行，被迫剃髮赤身遊街贖罪，在群眾辱罵與投擲污物中走回紅堡。",["char:sparrow","term:faith-militant","term:kings-landing","term:red-keep","char:lancel"]],
  [6,1,"在紅堡迎回彌賽菈的遺體，想起女巫預言三名子女都會先她而死；她與詹姆立誓報仇，仇恨成為活下去的理由。",["char:jaime","char:myrcella","term:kings-landing","term:red-keep"]],
  [6,2,"被托曼下令軟禁在紅堡不得出席彌賽菈葬禮，魔山替她擋下傳令的衛兵；她與兒子的裂痕逐漸加深。",["char:tommen","char:mountain","term:kings-landing","term:red-keep"]],
- [6,3,"帶魔山闖入御前會議，卻被凱馮拒絕共議朝政；她命科本用小小鳥打聽全國消息，準備反擊所有敵人。",["char:qyburn","char:mountain","term:small-council"]],
+ [6,3,"帶魔山闖入御前會議，卻被凱馮拒絕共議朝政；她命科本用小小鳥打聽全國消息，準備反擊所有敵人。",["char:qyburn","char:mountain","term:small-council","char:kevan"]],
  [6,4,"與詹姆、奧蓮娜等人密謀，同意讓提利爾軍隊進城解救瑪格麗、鎮壓教會；她暫時放下與提利爾家的仇怨。",["char:jaime","char:olenna","term:faith-militant"]],
  [6,6,"得知詹姆被逐出君臨、教會與王權結盟後怒不可遏，安慰詹姆並密謀以更激烈手段對付大麻雀。",["char:jaime","char:sparrow","term:faith-militant","term:kings-landing"]],
  [6,7,"被奧蓮娜當面羞辱為君臨最可恨的人，卻無力反擊；她眼看教會與提利爾家都脫離掌控，暗中籌劃反擊。",["char:olenna","char:sparrow","term:kings-landing"]],
@@ -345,13 +345,13 @@ var BIO={
  [7,7,"在龍穴被屍鬼震懾，表面答應停戰北援，私下卻命攸倫去厄索斯雇黃金團，準備坐收漁利。",["char:euron","char:jaime","term:wights","term:essos"]],
  [8,1,"在君臨迎回攸倫與黃金團，得知長城已破反而欣喜；她與攸倫同床，並派波隆刺殺兩個弟弟。",["char:euron","char:qyburn","term:kings-landing","term:golden-company"]],
  [8,4,"得知攸倫大勝後謊稱懷的是他的孩子，又在城牆上拒絕投降，下令斬首彌桑黛激怒丹妮莉絲。",["char:euron","char:missandei","char:dany"]],
- [8,5,"在紅堡高處看著君臨陷落仍不願逃，直到詹姆找到她，兩人在地窖通道被崩塌的建築掩埋。",["char:jaime","char:qyburn","term:kings-landing","term:red-keep"]],
+ [8,5,"在紅堡高處看著君臨陷落仍不願逃，直到詹姆找到她，兩人在地窖通道被崩塌的建築掩埋。",["char:jaime","char:qyburn","term:kings-landing","term:red-keep"]]
  ],
 "craster":[
  [2,2,"長城外野人，娶自己女兒為妻，把男嬰獻給異鬼換取平安，發現瓊恩窺探後將他打昏逐客。",["char:jon","char:gilly","term:white-walkers","term:free-folk"]],
  [2,3,"趕走守夜人一行，警告他們不許帶走自己的女兒，繼續以男嬰獻祭換取異鬼的平安，未來的局勢將迫使其做出更艱難的抉擇。",["char:jon","char:sam","char:gilly","term:nights-watch"]],
  [3,3,"在堡壘裡收留守夜人殘部卻只給微薄食物，吉莉生下兒子後，他打算把男嬰獻給林中的「神」。",["char:gilly","char:jeor","term:free-folk","term:nights-watch"]],
- [3,4,"在堡壘中與飢餓的守夜人衝突，揮斧威脅眾人時被殺，堡壘隨即陷入混亂與搶掠。",["char:jeor","char:gilly","term:free-folk","term:nights-watch"]],
+ [3,4,"在堡壘中與飢餓的守夜人衝突，揮斧威脅眾人時被殺，堡壘隨即陷入混亂與搶掠。",["char:jeor","char:gilly","term:free-folk","term:nights-watch"]]
  ],
 "daario":[
  [3,8,"作為次子團副手被派來刺殺丹妮莉絲，反而殺死兩名首領，獻首投誠，贏得女王信任。",["char:dany","char:missandei","term:slavers-bay","term:second-sons"]],
@@ -365,7 +365,7 @@ var BIO={
  [5,1,"與灰蟲子自淵凱歸來，向丹妮莉絲報告當地暫時服從；他也直言女王若不讓龍現身威懾，奴隸主只會把她看成軟弱可欺。",["char:dany","term:dragons","term:slavers-bay","term:yunkai"]],
  [5,2,"在彌林替丹妮莉絲抓到躲藏的鷹身女妖之子成員，卻因對方被私刑殺死而失去審問線索，城內暗戰持續升溫。",["char:dany","term:sons-of-the-harpy","term:meereen"]],
  [5,4,"在彌林主張丹妮莉絲應以鐵腕清洗舊貴族，並自薦擔任她的情人兼顧問；他認為仁慈只會被奴隸主視為軟弱。",["char:dany","term:slavers-bay","term:meereen"]],
- [5,5,"在彌林力主清洗舊貴族，對丹妮莉絲決定嫁給希茲達爾頗不以為然；他認為競技場與婚姻都換不來真正的忠誠。",["char:dany","term:sons-of-the-harpy","term:meereen"]],
+ [5,5,"在彌林力主清洗舊貴族，對丹妮莉絲決定嫁給希茲達爾頗不以為然；他認為競技場與婚姻都換不來真正的忠誠。",["char:dany","term:sons-of-the-harpy","term:meereen","char:hizdahr"]],
  [5,7,"陪丹妮莉絲視察競技場，對喬拉突然現身充滿敵意；他主張處死這名背叛者，免得女王再次心軟。",["char:dany","char:jorah"]],
  [5,9,"在競技場混戰中保護丹妮莉絲，與喬拉、灰蟲子並肩突圍；卓耿降臨後，他目送女王騎龍飛離彌林。",["char:dany","char:jorah","term:dragons","term:meereen"]],
  [5,10,"與喬拉離開彌林，循著卓耿的蹤跡尋找丹妮莉絲；他與情敵暫時放下成見，共同踏上搜救之路。",["char:jorah","char:dany","term:dragons","term:meereen"]],
@@ -375,7 +375,7 @@ var BIO={
  [6,6,"隨多斯拉克大軍行軍，見證丹妮莉絲騎龍演說收服人心；他知道這支軍隊加上龍，足以震撼維斯特洛。",["char:dany","term:dothraki","term:dragons","term:westeros"]],
  [6,8,"率多斯拉克大軍抵達彌林城外，與歸來的丹妮莉絲會合；這支騎兵加上龍，讓奴隸主艦隊陷入絕境。",["char:dany","term:dothraki","term:meereen","term:dragons"]],
  [6,9,"在彌林見證丹妮莉絲擊退奴隸主艦隊、與葛雷喬伊結盟；他率多斯拉克騎兵待命，準備跨海遠征。",["char:dany","term:dothraki","term:meereen"]],
- [6,10,"被丹妮莉絲留下治理彌林直到選出新領袖，與女王告別；他深愛她卻只能目送艦隊離開奴隸灣。",["char:dany","term:slavers-bay","term:meereen"]],
+ [6,10,"被丹妮莉絲留下治理彌林直到選出新領袖，與女王告別；他深愛她卻只能目送艦隊離開奴隸灣。",["char:dany","term:slavers-bay","term:meereen"]]
  ],
 "dany":[
  [1,1,"流亡在潘托斯，被哥哥韋賽里斯嫁給多斯拉克卡奧卓戈換取軍隊，婚禮上收到三顆化石龍蛋。",["char:viserys","char:drogo","term:dothraki","term:dragons"]],
@@ -385,7 +385,7 @@ var BIO={
  [1,6,"在維斯·多斯拉克吃下馬心完成儀式，宣布腹中孩子將是騎乘世界的駿馬；哥哥鬧場被卓戈熔金處死。",["char:drogo","char:viserys","term:dothraki","term:vaes-dothrak"]],
  [1,7,"在市場險遭毒酒刺殺，喬拉及時識破；卓戈因此誓言渡海征服七大王國，為未出世的兒子奪鐵王座。",["char:jorah","char:drogo","term:iron-throne","term:seven-kingdoms"]],
  [1,8,"隨卡拉薩劫掠村莊籌措船資，她阻止士兵強暴俘虜婦女，收容她們，卻引發部下不滿與衝突。",["char:drogo","term:dothraki"]],
- [1,9,"卓戈傷口惡化命危，她請求女巫彌麗·馬茲·篤爾以血魔法救夫，自己卻在儀式中早產昏迷。",["char:drogo","char:jorah","term:dothraki"]],
+ [1,9,"卓戈傷口惡化命危，她請求女巫彌麗·馬茲·篤爾以血魔法救夫，自己卻在儀式中早產昏迷。",["char:drogo","char:jorah","term:dothraki","char:mirri"]],
  [1,10,"孩子死產、卓戈成植物人，她親手結束丈夫性命，將龍蛋與女巫置於火葬柴堆，走入火焰孵出三條幼龍。",["char:drogo","char:jorah","term:dragons","term:dothraki"]],
  [2,1,"帶著三條幼龍與殘存卡拉薩穿越紅色荒原尋找水源與盟友，派三名騎手分頭探路，處境艱難。",["char:jorah","term:dragons","term:dothraki","term:essos"]],
  [2,2,"在紅色荒原等待探路騎手歸來，其中一匹馬帶回騎手的頭顱，族人處境愈發絕望，這段經歷成為其性格轉變的重要一環。",["char:jorah","term:dragons","term:essos","term:red-waste"]],
@@ -414,7 +414,7 @@ var BIO={
  [5,1,"在彌林推倒金色鷹身女妖像宣示新秩序，卻接連面對舊貴族反彈與無垢者遇害；她去地窖看被鎖的兩條龍，反遭牠們威嚇。",["term:sons-of-the-harpy","term:dragons","term:slavers-bay","term:unsullied"]],
  [5,2,"在彌林處決一名私自殺害鷹身女妖之子囚犯的前奴隸，引發解放奴隸暴動；夜裡卓耿短暫現身，又飛離她的身邊。",["term:sons-of-the-harpy","term:dragons","term:unsullied","term:meereen"]],
  [5,4,"在彌林拒絕重開競技場的請求，堅持廢除奴隸制傳統；鷹身女妖之子隨即發動伏擊，她的統治面臨最血腥的挑戰。",["term:sons-of-the-harpy","term:slavers-bay","term:meereen"]],
- [5,5,"在彌林把一名舊貴族餵給地窖裡的龍示威，隨後改採懷柔：同意重開競技場，並決定嫁給希茲達爾以換取和平。",["term:dragons","term:sons-of-the-harpy","term:slavers-bay","term:meereen"]],
+ [5,5,"在彌林把一名舊貴族餵給地窖裡的龍示威，隨後改採懷柔：同意重開競技場，並決定嫁給希茲達爾以換取和平。",["term:dragons","term:sons-of-the-harpy","term:slavers-bay","term:meereen","char:hizdahr"]],
  [5,7,"在彌林競技場視察時遇見被放逐的喬拉與提利昂，下令把兩人帶走審問；她對喬拉的背叛仍未釋懷。",["char:jorah","char:tyrion","term:slavers-bay","term:meereen"]],
  [5,8,"聽從提利昂建議放逐喬拉而非處死，並把提利昂納入幕僚；她宣稱要打破各大家族爭奪鐵王座的「輪子」。",["char:tyrion","char:jorah","term:iron-throne"]],
  [5,9,"在彌林競技場遭鷹身女妖之子大規模襲擊，喬拉捨身相救；卓耿及時飛抵噴火解圍，她騎上龍背飛離險境。",["char:jorah","term:dragons","term:sons-of-the-harpy","term:meereen"]],
@@ -438,11 +438,11 @@ var BIO={
  [8,3,"騎卓耿焚燒屍鬼，龍焰卻傷不了夜王；她墜地後被屍鬼圍攻，喬拉拚死護她而亡，生者的防線也因此搖搖欲墜。",["char:jorah","char:nightking","term:dragons","term:wights"]],
  [8,4,"在慶功宴上封詹德利為風息堡公爵，看著眾人擁戴瓊恩心生不安，懇求他保守身世秘密，這一步影響了後續的走向。",["char:gendry","char:jon","house:baratheon","term:storms-end"]],
  [8,5,"在龍石島處死瓦里斯，拒絕瓊恩的親近；攻城時聽見投降鐘聲仍騎龍焚城，屠殺平民，這讓丹妮莉絲的征途再添變數。",["char:varys","char:jon","term:kings-landing","term:dragonstone"]],
- [8,6,"在君臨廢墟上向軍隊宣告將解放全世界，進入王座廳觸摸鐵王座時被瓊恩刺死，遺體被卓耿帶走。",["char:jon","term:iron-throne","term:dragons","term:kings-landing"]],
+ [8,6,"在君臨廢墟上向軍隊宣告將解放全世界，進入王座廳觸摸鐵王座時被瓊恩刺死，遺體被卓耿帶走。",["char:jon","term:iron-throne","term:dragons","term:kings-landing"]]
  ],
 "davos":[
  [2,1,"洋蔥騎士輔佐史坦尼斯，對梅莉珊卓焚燒七神與光之王信仰心存疑慮，仍忠心為主君籌謀艦隊。",["char:stannis","char:melisandre","term:dragonstone","term:rhllor"]],
- [2,2,"為史坦尼斯招募海盜薩拉多·桑的艦隊，對梅莉珊卓的影響力與主君的抉擇憂心忡忡，這一步踏出之後，已沒有回頭的餘地。",["char:stannis","char:melisandre","term:dragonstone"]],
+ [2,2,"為史坦尼斯招募海盜薩拉多·桑的艦隊，對梅莉珊卓的影響力與主君的抉擇憂心忡忡，這一步踏出之後，已沒有回頭的餘地。",["char:stannis","char:melisandre","term:dragonstone","char:salladhor"]],
  [2,4,"夜裡划船送梅莉珊卓到藍禮營地外，目睹她產下暗影怪物，驚恐中意識到光之王力量的可怕。",["char:melisandre","char:stannis","term:rhllor"]],
  [2,5,"勸史坦尼斯不要帶梅莉珊卓出征君臨，以免勝利歸功於女祭司，他被任命指揮艦隊，這一步踏出之後，已沒有回頭的餘地。",["char:stannis","char:melisandre","term:kings-landing"]],
  [2,7,"隨史坦尼斯艦隊進攻君臨，談起洋蔥騎士的由來與忠誠，對梅莉珊卓缺席感到安心，其內心的掙扎並未因此得到解答。",["char:stannis","term:kings-landing"]],
@@ -485,13 +485,13 @@ var BIO={
  [8,3,"在城牆上指揮弓箭手，又見梅莉珊卓點燃壕溝；天亮後目送她走入雪原化為塵土，為接下來的衝突埋下伏筆。",["char:melisandre","term:rhllor","term:winterfell"]],
  [8,4,"在慶功宴上談起梅莉珊卓之死，隨後陪瓊恩率軍南下，準備進攻君臨，南下的大軍隨即開拔。",["char:melisandre","char:jon","term:kings-landing"]],
  [8,5,"隨瓊恩攻入君臨，目睹聯軍失控屠城，試圖阻止士兵殺害平民卻無能為力，君臨已淪為人間煉獄。",["char:jon","term:kings-landing","house:stark"]],
- [8,6,"在君臨廢墟中陪瓊恩阻止屠殺，後在領主會議上支持以推舉方式選出新王，並出任船政大臣。",["char:jon","char:bran","term:kings-landing"]],
+ [8,6,"在君臨廢墟中陪瓊恩阻止屠殺，後在領主會議上支持以推舉方式選出新王，並出任船政大臣。",["char:jon","char:bran","term:kings-landing"]]
  ],
 "doran":[
  [5,2,"在多恩拒絕艾拉莉亞開戰與傷害彌賽菈的要求，強調奧柏倫是死於合法決鬥；他行動不便，卻把怒火壓得極深。",["char:ellaria","char:oberyn","term:dorne"]],
  [5,7,"同意詹姆帶彌賽菈回君臨，並安排崔斯坦同行入閣；他同時警告艾拉莉亞，再惹事端就不再寬容。",["char:jaime","char:ellaria","char:trystane","term:kings-landing"]],
  [5,9,"在多恩送別詹姆一行，赦免艾拉莉亞與沙蛇，表面維持和平；他安排崔斯坦入閣，想用政治而非戰爭討回公道。",["char:jaime","char:ellaria","char:trystane","term:dorne"]],
- [6,1,"在水花園收到彌賽菈被毒殺的消息，隨即被艾拉莉亞刺殺身亡；他多年隱忍的布局，死於自己人的仇恨。",["char:ellaria","char:myrcella","term:dorne","term:water-gardens"]],
+ [6,1,"在水花園收到彌賽菈被毒殺的消息，隨即被艾拉莉亞刺殺身亡；他多年隱忍的布局，死於自己人的仇恨。",["char:ellaria","char:myrcella","term:dorne","term:water-gardens"]]
  ],
 "doreah":[
  [1,2,"出身里斯歡愉之屋，被韋賽里斯買下送給丹妮莉絲當侍女；她講述雙月與龍的傳說，並教丹妮莉絲如何贏得卓戈的尊重。",["char:dany","char:viserys","char:drogo","char:irri","term:dragons","term:dothraki"]],
@@ -504,7 +504,7 @@ var BIO={
  [2,2,"在紅色荒原營地侍奉丹妮莉絲，血衛騎兵的死訊傳回，殘存的卡拉薩在缺水缺糧中繼續尋找生路。",["char:dany","char:irri","term:red-waste"]],
  [2,4,"隨丹妮莉絲抵達魁爾斯城門，十三巨子起初拒絕接納，在丹妮莉絲以龍威脅後才放行，眾人住進札羅的宅邸。",["char:dany","char:irri","term:qarth","term:dragons"]],
  [2,5,"在札羅宅邸替丹妮莉絲打點衣物，報告札羅是魁爾斯首富；丹妮莉絲命她接近札羅的同僚打探消息。",["char:dany","char:irri","term:qarth"]],
- [2,10,"丹妮莉絲奪回幼龍後，在札羅房中發現她與札羅同床，證實她參與背叛與侍從之死；她求饒無效，被鎖進空金庫等死。",["char:dany","char:irri","term:qarth","term:dragons"]],
+ [2,10,"丹妮莉絲奪回幼龍後，在札羅房中發現她與札羅同床，證實她參與背叛與侍從之死；她求饒無效，被鎖進空金庫等死。",["char:dany","char:irri","term:qarth","term:dragons"]]
  ],
 "drogo":[
  [1,1,"多斯拉克卡奧，在潘托斯迎娶丹妮莉絲為卡麗熙，婚禮粗獷血腥，他對新娘幾乎不發一語。",["char:dany","char:viserys","term:dothraki","term:essos"]],
@@ -514,17 +514,17 @@ var BIO={
  [1,7,"得知妻子險遭刺殺後怒不可遏，當眾誓言率卡拉薩渡海征服維斯特洛，卡拉薩開始向海岸進軍。",["char:dany","term:dothraki","term:westeros"]],
  [1,8,"率卡拉薩劫掠籌措渡海船資，與部下衝突時受傷，傷口看似輕微，卻埋下惡化伏筆，這番經歷在其心中留下難以抹去的痕跡。",["char:dany","term:dothraki"]],
  [1,9,"傷口感染高燒不退，從馬背跌落，卡拉薩人心浮動，丹妮莉絲被迫求助血魔法救他，這一步踏出之後，已沒有回頭的餘地。",["char:dany","term:dothraki"]],
- [1,10,"血魔法後淪為植物人，丹妮莉絲親手悶死他結束痛苦，遺體在火葬柴堆上焚化，身處亂局之中，其已難以再置身事外。",["char:dany","term:dothraki"]],
+ [1,10,"血魔法後淪為植物人，丹妮莉絲親手悶死他結束痛苦，遺體在火葬柴堆上焚化，身處亂局之中，其已難以再置身事外。",["char:dany","term:dothraki"]]
  ],
 "edmure":[
  [3,3,"在奔流城葬禮上多次射不中父親的葬船，最後由布林登接手；又因擅自出戰放走魔山而被羅柏斥責。",["char:blackfish","char:robb","house:tully","term:riverrun"]],
- [3,5,"在奔流城參與處置卡史塔克的議論，眼看羅柏軍勢衰弱，自己也將被推去與佛雷家聯姻。",["char:robb","char:blackfish","house:tully","term:riverrun"]],
+ [3,5,"在奔流城參與處置卡史塔克的議論，眼看羅柏軍勢衰弱，自己也將被推去與佛雷家聯姻。",["char:robb","char:blackfish","house:tully","term:riverrun","char:rickard"]],
  [3,6,"被羅柏要求代替他迎娶佛雷家的女兒，起初抗拒，最後在母親與姊姊勸說下勉強同意。",["char:robb","char:walder","house:tully"]],
  [3,7,"隨軍前往孿河城迎娶佛雷之女，對新娘長相忐忑不安，仍得為同盟硬著頭皮上陣。",["char:robb","char:walder","house:tully","term:the-twins"]],
  [3,9,"在孿河城迎娶羅絲琳，洞房離席後婚宴變成屠殺，他被佛雷家俘虜囚禁。",["char:walder","char:robb","term:red-wedding","term:the-twins"]],
  [6,6,"被佛雷家囚禁多年後被帶到奔流城外，瓦德威脅若黑魚不投降就割他喉嚨；他淪為攻城談判的籌碼。",["char:walder","char:blackfish","house:tully","term:riverrun"]],
  [6,8,"被詹姆以妻兒性命威脅後進入奔流城，下令徒利軍放下武器開城投降，換取自己與家人活命。",["char:jaime","char:blackfish","house:tully","term:riverrun"]],
- [8,6,"赴君臨參加領主會議，起身自薦為王被珊莎勸坐下，繼續擔任河間地領主，這一步牽動著鐵王座的爭奪。",["char:sansa","house:tully","term:kings-landing","term:iron-throne"]],
+ [8,6,"赴君臨參加領主會議，起身自薦為王被珊莎勸坐下，繼續擔任河間地領主，這一步牽動著鐵王座的爭奪。",["char:sansa","house:tully","term:kings-landing","term:iron-throne"]]
  ],
 "ellaria":[
  [4,1,"陪奧柏倫抵達君臨，在妓院挑選伴侶，對蘭尼斯特家的地盤毫無懼色，形影不離地跟著情人。",["char:oberyn","term:dorne","term:kings-landing"]],
@@ -538,7 +538,7 @@ var BIO={
  [6,1,"在多恩水花園親手刺殺道朗，派沙蛇殺死崔斯坦，一舉奪取多恩政權，宣稱軟弱的男人不配統治多恩。",["char:doran","char:trystane","term:dorne","term:water-gardens"]],
  [6,10,"在多恩接待瓦里斯與奧蓮娜，同意與提利爾家結盟支持丹妮莉絲，向瑟曦討還奧柏倫與多恩的血債。",["char:varys","char:olenna","term:dorne"]],
  [7,2,"在龍石島支持速戰速決，乘雅拉的船返多恩途中遭攸倫夜襲，與女兒一同被俘，這讓丹妮莉絲的征途再添變數。",["char:yara","char:euron","term:dorne","term:dragonstone"]],
- [7,3,"被攸倫獻給瑟曦，遭鐵鏈鎖在地牢，眼睜睜看瑟曦以毒吻殺害女兒，作為彌賽菈之死的報復。",["char:cersei","char:myrcella","term:dorne"]],
+ [7,3,"被攸倫獻給瑟曦，遭鐵鏈鎖在地牢，眼睜睜看瑟曦以毒吻殺害女兒，作為彌賽菈之死的報復。",["char:cersei","char:myrcella","term:dorne"]]
  ],
 "euron":[
  [6,2,"回到鐵群島，在吊橋上殺死兄長巴隆，宣稱自己將奪取王位並率鐵民征服維斯特洛，野心毫不掩飾。",["char:balon","term:iron-islands","house:greyjoy","term:westeros"]],
@@ -549,11 +549,11 @@ var BIO={
  [7,7,"在龍穴見到屍鬼後宣稱要退回鐵群島，實際上奉瑟曦之命航向厄索斯雇傭兵，停戰的承諾顯得格外脆弱。",["char:cersei","term:iron-islands","term:essos","term:wights"]],
  [8,1,"把黃金團兩萬傭兵運抵君臨，向瑟曦索取獎賞並與她同床，雅拉仍被囚在他的船上，瑟曦的算盤也因此更難捉摸。",["char:cersei","char:yara","term:essos","term:golden-company"]],
  [8,4,"率鐵艦隊在龍石島外海伏擊，以巨弩射殺雷哥、擊沉艦隊，俘虜彌桑黛獻給瑟曦，龍石島上的聯軍也因此繃緊神經。",["char:cersei","char:missandei","term:dragons","term:dragonstone"]],
- [8,5,"率鐵艦隊迎戰卓耿全軍覆沒，游上岸攔截詹姆決鬥，被他殺死，死前自稱殺了弒君者，局勢也因此出現新的轉折。",["char:jaime","char:cersei","term:dragons","term:iron-fleet"]],
+ [8,5,"率鐵艦隊迎戰卓耿全軍覆沒，游上岸攔截詹姆決鬥，被他殺死，死前自稱殺了弒君者，局勢也因此出現新的轉折。",["char:jaime","char:cersei","term:dragons","term:iron-fleet"]]
  ],
 "gendry":[
  [1,4,"君臨鐵匠學徒，被艾德找上詢問母親與身世，他不知自己為何被前任國王之手與艾德先後關注。",["char:ned","char:jonarryn","term:kings-landing","term:hand-of-the-king"]],
- [1,10,"混在尤倫的守夜人新兵隊伍中離開君臨，與女扮男裝的艾莉亞同行，不知自己身世引來追捕。",["char:arya","term:nights-watch","term:kings-landing"]],
+ [1,10,"混在尤倫的守夜人新兵隊伍中離開君臨，與女扮男裝的艾莉亞同行，不知自己身世引來追捕。",["char:arya","term:nights-watch","term:kings-landing","char:yoren"]],
  [2,1,"隨新兵隊伍北上逃離君臨，金袍子奉命追捕勞勃的私生子，他渾然不知自己身世的危險，其所珍視的人事物也因此面臨威脅。",["char:arya","char:robert","term:bastard-surnames","term:kings-landing"]],
  [2,2,"得知同行「男孩」是艾莉亞·史塔克後大吃一驚，承諾保密，兩人在逃亡路上互相照應，其心中的不安隨著局勢升溫而加深。",["char:arya","house:stark"]],
  [2,3,"夜襲中被艾莉亞以假屍掩護逃過追捕，隨後與她一同被蘭尼斯特士兵押往赫倫堡，周遭的目光與壓力隨之落到其身上。",["char:arya","house:lannister"]],
@@ -561,10 +561,10 @@ var BIO={
  [2,5,"在赫倫堡做鐵匠，與艾莉亞談起各自處境，對賈昆的神秘殺人手法感到不安，這番經歷在其心中留下難以抹去的痕跡。",["char:arya","char:jaqen","term:harrenhal"]],
  [2,6,"在赫倫堡做鐵匠，艾莉亞險些暴露身分時他憂心忡忡，兩人在敵營中互相照應，身處亂局之中，其已難以再置身事外。",["char:arya","char:tywin","term:harrenhal"]],
  [2,7,"在赫倫堡做鐵匠，與艾莉亞商議逃離敵營的時機，對賈昆的承諾仍存疑慮，眼前的危機雖暫告段落，隱憂仍未散去。",["char:arya","char:jaqen","term:harrenhal"]],
- [2,8,"隨艾莉亞逃出赫倫堡，擺脫蘭尼斯特囚禁，與熱派同行尋找回到北境的路，這番經歷在其心中留下難以抹去的痕跡。",["char:arya","char:jaqen","term:harrenhal"]],
+ [2,8,"隨艾莉亞逃出赫倫堡，擺脫蘭尼斯特囚禁，與熱派同行尋找回到北境的路，這番經歷在其心中留下難以抹去的痕跡。",["char:arya","char:jaqen","term:harrenhal","char:hotpie"]],
  [2,10,"隨艾莉亞逃出赫倫堡，在荒野中同行尋找出路，躲避蘭尼斯特追捕與戰亂，其與盟友之間的信任也受到考驗。",["char:arya","term:harrenhal"]],
  [3,2,"陪艾莉亞往奔流城方向逃亡，卻被無旗兄弟會帶走，在旅店眼看艾莉亞身分曝光，處境更危險。",["char:arya","char:hound","term:brotherhood","term:riverrun"]],
- [3,3,"隨艾莉亞被無旗兄弟會押送，送別決定留在旅店的熱派，對兄弟會的去向與目的仍摸不著頭緒。",["char:arya","term:brotherhood","house:baratheon"]],
+ [3,3,"隨艾莉亞被無旗兄弟會押送，送別決定留在旅店的熱派，對兄弟會的去向與目的仍摸不著頭緒。",["char:arya","term:brotherhood","house:baratheon","char:hotpie"]],
  [3,4,"隨艾莉亞進入無旗兄弟會洞穴，聽他們審問獵狗，對這群替平民作戰的亡命之徒漸生認同。",["char:arya","char:hound","term:brotherhood"]],
  [3,5,"決定加入無旗兄弟會打鐵效命，婉拒艾莉亞邀他同行，認為這裡才是他能靠本事立足之處。",["char:arya","char:beric","term:brotherhood"]],
  [3,6,"被兄弟會賣給梅莉珊卓，質問貝里為何背信，隨即被押走，命運再次落入他人手中。",["char:melisandre","char:beric","term:brotherhood"]],
@@ -577,7 +577,7 @@ var BIO={
  [8,2,"替艾莉亞打造好龍晶長矛，坦承自己是勞勃的私生子，夜裡與她成為戀人，戰前的夜晚格外短暫。",["char:arya","char:robert","term:dragonglass","term:dragons"]],
  [8,3,"在城外揮舞戰錘迎戰屍鬼，退守城內後繼續苦戰，在屍潮中活了下來，眾人只能拚死守住陣地。",["char:arya","term:wights","term:winterfell"]],
  [8,4,"被丹妮莉絲封為風息堡公爵，向艾莉亞求婚被拒，目送她離開臨冬城，兩人的緣分就此止步。",["char:dany","char:arya","house:baratheon","term:winterfell"]],
- [8,6,"以風息堡公爵身分赴君臨參加領主會議，支持推舉布蘭為王，拜拉席恩家得以延續，君臨的權力局勢也隨之生變。",["house:baratheon","char:bran","term:kings-landing","term:storms-end"]],
+ [8,6,"以風息堡公爵身分赴君臨參加領主會議，支持推舉布蘭為王，拜拉席恩家得以延續，君臨的權力局勢也隨之生變。",["house:baratheon","char:bran","term:kings-landing","term:storms-end"]]
  ],
 "gilly":[
  [2,2,"卡斯特的女兒兼妻子，懷孕後害怕生下男孩被獻祭，向山姆求助，希望能逃往長城以南，其選擇的後果將在接下來的日子逐漸顯現。",["char:sam","char:craster","term:the-wall"]],
@@ -606,7 +606,7 @@ var BIO={
  [8,1,"隨山姆住在臨冬城，照顧孩子，在大戰將至的城裡安頓一家人的生活，一家人在城中安頓下來。",["char:sam","term:winterfell","house:stark"]],
  [8,2,"在臨冬城協助安置婦孺，準備在大戰時帶孩子躲進地窖，陪山姆度過戰前一夜，為即將到來的大戰添了變數。",["char:sam","term:winterfell","house:stark"]],
  [8,3,"帶孩子躲在臨冬城地窖，屍鬼闖入時護著眾人躲藏，熬過最漫長的一夜，這也讓臨冬城的局勢更加微妙。",["char:sam","term:wights","term:winterfell"]],
- [8,4,"與山姆留在臨冬城養胎，送別南下的瓊恩，在戰後廢墟中安頓生活，一家人在北境安頓下來。",["char:sam","char:jon","term:winterfell"]],
+ [8,4,"與山姆留在臨冬城養胎，送別南下的瓊恩，在戰後廢墟中安頓生活，一家人在北境安頓下來。",["char:sam","char:jon","term:winterfell"]]
  ],
 "greyworm":[
  [3,5,"被無垢者推選為指揮官，向丹妮莉絲稟報時選擇保留「灰蟲子」這個名字，視為幸運之名。",["char:dany","term:unsullied","term:slavers-bay"]],
@@ -642,7 +642,7 @@ var BIO={
  [8,3,"指揮無垢者在城外列陣迎擊屍潮，親手砍斷吊橋讓部下撤退，率殘部退守城內苦戰，局勢也因此出現新的轉折。",["term:unsullied","term:wights","term:winterfell"]],
  [8,4,"隨艦隊南下龍石島途中遭攸倫伏擊，船沉後游上岸，發現彌桑黛被俘，悲憤不已，聯軍內部的信任也受到考驗。",["char:missandei","char:euron","term:unsullied","term:dragonstone"]],
  [8,5,"在君臨城門前率無垢者進攻，投降鐘聲響起後仍投矛殺死放下武器的士兵，展開屠殺，君臨的權力局勢也隨之生變。",["char:missandei","term:unsullied","term:kings-landing"]],
- [8,6,"率無垢者處決俘虜，囚禁瓊恩與提利昂要求正義；布蘭即位後，他帶無垢者航向納斯，與維斯特洛就此別過。",["char:jon","char:tyrion","term:unsullied","term:westeros"]],
+ [8,6,"率無垢者處決俘虜，囚禁瓊恩與提利昂要求正義；布蘭即位後，他帶無垢者航向納斯，與維斯特洛就此別過。",["char:jon","char:tyrion","term:unsullied","term:westeros"]]
  ],
 "hodor":[
  [1,3,"臨冬城馬僮，只會說「阿多」，開始背著癱瘓的布蘭四處走動，成為他行動的依靠，其所珍視的人事物也因此面臨威脅。",["char:bran","term:winterfell"]],
@@ -665,14 +665,14 @@ var BIO={
  [3,10,"背著布蘭穿過夜堡的秘密通道越過長城，在黑暗中聽從布蘭指引，踏入北方雪原。",["char:bran","term:the-wall","house:stark"]],
  [4,2,"背著布蘭在長城外雪地北行，在魚梁木旁守候他接受幻象，默默照料這名少年。",["char:bran","term:weirwood","house:stark","term:the-wall"]],
  [4,4,"被叛軍囚禁戲弄，布蘭等人被關在卡斯特堡壘，他只能驚恐地喊著自己的名字。",["char:bran","term:the-wall","house:stark","term:crasters-keep"]],
- [4,5,"被布蘭附身後力大無窮，扭斷洛克的脖子救出眾人，事後對自己的行為毫無記憶。",["char:bran","term:wargs","house:stark"]],
+ [4,5,"被布蘭附身後力大無窮，扭斷洛克的脖子救出眾人，事後對自己的行為毫無記憶。",["char:bran","term:wargs","house:stark","char:locke"]],
  [4,10,"背著布蘭衝向魚梁木洞穴躲避屍鬼，護送他抵達三眼烏鴉面前，完成漫長旅程。",["char:bran","char:raven","term:weirwood","term:three-eyed-raven"]],
  [6,2,"在洞穴中照顧布蘭的身體，幻象裡少年時的他還能正常說話、名叫威利斯，讓布蘭對他的過去充滿疑問。",["char:bran","char:meera"]],
  [6,3,"在洞穴中陪伴布蘭與梅拉，少年時能說話的模樣與如今只會說「阿多」形成謎團，布蘭始終想不通原因。",["char:bran","char:meera"]],
- [6,5,"在洞穴後門以身體擋住屍鬼大軍，掩護布蘭與梅拉逃走；少年時的他因布蘭的易形穿越時空，只會說「阿多」。",["char:bran","char:meera","term:wights"]],
+ [6,5,"在洞穴後門以身體擋住屍鬼大軍，掩護布蘭與梅拉逃走；少年時的他因布蘭的易形穿越時空，只會說「阿多」。",["char:bran","char:meera","term:wights"]]
  ],
 "hoster":[
- [3,3,"奔流城公爵病逝，遺體依徒利家習俗乘船順流而下，由布林登射出火箭點燃，完成水葬。",["char:catelyn","char:edmure","house:tully","term:riverrun"]],
+ [3,3,"奔流城公爵病逝，遺體依徒利家習俗乘船順流而下，由布林登射出火箭點燃，完成水葬。",["char:catelyn","char:edmure","house:tully","term:riverrun"]]
  ],
 "hound":[
  [1,1,"人稱獵狗，作為喬佛里的貼身護衛隨王室北上，臉上燒傷醒目，對王子唯命是從、少言寡語。",["char:joffrey","term:winterfell"]],
@@ -712,7 +712,7 @@ var BIO={
  [8,2,"在臨冬城城牆上與艾莉亞對飲，承認自己曾為她而戰，等待死者大軍到來，這也讓臨冬城的局勢更加微妙。",["char:arya","term:winterfell","term:wights","term:army-of-the-dead"]],
  [8,3,"在戰場上被屍潮嚇得僵住，見艾莉亞遇險才振作，與貝里一同救她撤退，這也讓各方關係更加緊張。",["char:arya","char:beric","term:wights"]],
  [8,4,"在慶功宴上與珊莎重逢，隨後與艾莉亞一同南下君臨，要找哥哥魔山算總帳，都城上下都籠罩在戰雲之下。",["char:sansa","char:arya","char:mountain","term:kings-landing"]],
- [8,5,"在君臨勸艾莉亞放下復仇離開，自己找上魔山死鬥，抱著哥哥跳入火海同歸於盡，都城上下都籠罩在戰雲之下。",["char:arya","char:mountain","term:kings-landing"]],
+ [8,5,"在君臨勸艾莉亞放下復仇離開，自己找上魔山死鬥，抱著哥哥跳入火海同歸於盡，都城上下都籠罩在戰雲之下。",["char:arya","char:mountain","term:kings-landing"]]
  ],
 "irri":[
  [1,2,"多斯拉克女子，成為丹妮莉絲的侍女，負責教她語言與習俗；她不信多莉亞的雙月傳說，堅持月亮是女神。",["char:dany","char:doreah","term:dothraki","term:dragons"]],
@@ -724,10 +724,10 @@ var BIO={
  [1,9,"協助照料傷勢惡化的卓戈，丹妮莉絲求助血魔法後失去孩子，卡拉薩隨之四散。",["char:dany","char:drogo","term:dothraki"]],
  [1,10,"在卓戈的火葬堆旁守候整夜，清晨見丹妮莉絲抱著三條幼龍走出灰燼，與殘存族人一同向她宣誓效忠。",["char:dany","char:drogo","term:dragons","house:targaryen"]],
  [2,1,"隨丹妮莉絲穿越紅色荒原，馬匹渴死、糧水短缺，她仍留在殘存的卡拉薩中侍奉女王。",["char:dany","char:doreah","term:red-waste"]],
- [2,2,"心上人拉卡洛的馬獨自歸營，帶回他的首級，她悲痛不已，丹妮莉絲親自安慰她。",["char:dany","term:red-waste"]],
+ [2,2,"心上人拉卡洛的馬獨自歸營，帶回他的首級，她悲痛不已，丹妮莉絲親自安慰她。",["char:dany","term:red-waste","char:rakharo"]],
  [2,4,"隨丹妮莉絲抵達魁爾斯，十三巨子在龍的威脅下放行，眾人獲得札羅的庇護住進其宅邸。",["char:dany","char:doreah","term:qarth"]],
  [2,5,"在札羅宅邸替丹妮莉絲縫補衣物，被她稱為朋友；她糾正多莉亞，丹妮莉絲是卡麗熙，不是公主。",["char:dany","char:doreah","term:qarth","term:dothraki"]],
- [2,6,"丹妮莉絲回到宅邸，發現侍從被殺、幼龍被偷，她已被勒死在房中，多莉亞也不知去向。",["char:dany","char:doreah","term:qarth","term:dragons"]],
+ [2,6,"丹妮莉絲回到宅邸，發現侍從被殺、幼龍被偷，她已被勒死在房中，多莉亞也不知去向。",["char:dany","char:doreah","term:qarth","term:dragons"]]
  ],
 "jaime":[
  [1,1,"以御林鐵衛身分隨王室到臨冬城，與姊姊瑟曦在廢塔幽會被布蘭撞見，情急之下把孩子推下塔。",["char:cersei","char:bran","term:winterfell"]],
@@ -742,7 +742,7 @@ var BIO={
  [2,8,"被布蕾妮押送前往君臨，途中言語挑釁這名女騎士，試圖尋找逃脫機會，身處亂局之中，其已難以再置身事外。",["char:brienne","char:catelyn","term:kings-landing"]],
  [2,10,"被布蕾妮押送南下，目睹她殺死史塔克士兵，對這名女騎士的實力與榮譽心生敬意，其與盟友之間的信任也受到考驗。",["char:brienne","char:catelyn"]],
  [3,2,"被布蕾妮押往君臨途中在橋上奪劍與她交手，未分勝負便被波頓家士兵包圍，雙雙成為俘虜。",["char:brienne","house:bolton","term:kings-landing"]],
- [3,3,"被波頓士兵押送途中以重金贖金說服洛克放過布蕾妮，自己卻被對方毫無預警地砍斷右手。",["char:brienne","house:bolton","house:lannister"]],
+ [3,3,"被波頓士兵押送途中以重金贖金說服洛克放過布蕾妮，自己卻被對方毫無預警地砍斷右手。",["char:brienne","house:bolton","house:lannister","char:locke"]],
  [3,4,"斷手後被綁在馬上押送，試圖逃跑失敗，陷入絕望，布蕾妮勸他別放棄活下去的理由。",["char:brienne","house:lannister","house:bolton"]],
  [3,5,"被送到赫倫堡由科本治療斷手，泡澡時向布蕾妮坦承當年弒君是為阻止瘋王以野火燒光君臨。",["char:brienne","char:qyburn","term:wildfire","term:harrenhal"]],
  [3,6,"在赫倫堡與盧斯共進晚餐，獲准返回君臨，卻得知布蕾妮將被留下，心中不安。",["char:roose","char:brienne","house:lannister","term:harrenhal"]],
@@ -765,7 +765,7 @@ var BIO={
  [5,10,"乘船離開多恩途中與彌賽菈父女相認，她卻突然毒發倒在他懷中死去；艾拉莉亞的吻毒奪走了他的女兒。",["char:myrcella","char:ellaria","term:dorne"]],
  [6,1,"帶著彌賽菈的遺體回到君臨，向瑟曦承諾要向所有傷害他們的人報仇，奪回被奪走的一切，不再退讓。",["char:cersei","char:myrcella","term:kings-landing"]],
  [6,2,"在貝勒大聖堂與大麻雀對峙，威脅要殺他卻被武裝教會團團圍住；他明白教會已不是能靠劍解決的敵人。",["char:sparrow","term:faith-militant","term:kings-landing","term:great-sept"]],
- [6,3,"與瑟曦闖入御前會議想奪回話語權，卻被凱馮與提利爾家聯手冷落離席，蘭尼斯特家在朝中被孤立。",["char:cersei","term:small-council","house:tyrell"]],
+ [6,3,"與瑟曦闖入御前會議想奪回話語權，卻被凱馮與提利爾家聯手冷落離席，蘭尼斯特家在朝中被孤立。",["char:cersei","term:small-council","house:tyrell","char:kevan"]],
  [6,4,"參與密謀對抗教會，計畫在瑪格麗遊街贖罪時派兵攔截；他想救出王后，也想挽回王室顏面。",["char:cersei","char:margaery","term:faith-militant"]],
  [6,6,"率軍到聖堂前攔截瑪格麗遊街，卻發現她已「懺悔」並與教會結盟，托曼宣布王權與信仰合一，他被逐出御林鐵衛。",["char:margaery","char:tommen","char:sparrow","term:kingsguard"]],
  [6,7,"抵達奔流城接管佛雷家圍城軍隊，與黑魚談判勸降被拒；他決心以智取而非強攻拿下這座城。",["char:blackfish","char:bronn","house:frey","term:riverrun"]],
@@ -781,7 +781,7 @@ var BIO={
  [8,2,"在臨冬城受審，坦承瑟曦不會派援軍，靠布蕾妮作保獲准參戰；他向布蘭道歉，並在夜裡冊封布蕾妮為騎士。",["char:brienne","char:bran","char:dany","term:winterfell"]],
  [8,3,"與布蕾妮並肩在城外迎戰屍鬼，退守城內後繼續苦戰，兩人互相掩護活了下來，長夜的陰影籠罩著所有人。",["char:brienne","term:wights","term:winterfell","term:long-night"]],
  [8,4,"慶功宴後與布蕾妮成為戀人，原打算留在臨冬城，卻在得知瑟曦處境後連夜離開南下，這也讓臨冬城的局勢更加微妙。",["char:brienne","char:cersei","term:winterfell"]],
- [8,5,"被提利昂放走潛入君臨，殺死攸倫後身負重傷，找到瑟曦，兩人相擁死於紅堡崩塌，這一步牽動著鐵王座的爭奪。",["char:cersei","char:euron","char:tyrion","term:iron-throne"]],
+ [8,5,"被提利昂放走潛入君臨，殺死攸倫後身負重傷，找到瑟曦，兩人相擁死於紅堡崩塌，這一步牽動著鐵王座的爭奪。",["char:cersei","char:euron","char:tyrion","term:iron-throne"]]
  ],
 "jaqen":[
  [2,2,"被關在籠中押往長城的神秘囚犯，言語奇特，向艾莉亞搭話，稱她為「可愛的男孩」，其身分與立場在亂世中愈發難以自處。",["char:arya","term:nights-watch","term:the-wall"]],
@@ -799,8 +799,8 @@ var BIO={
  [6,2,"在布拉佛斯街頭試探失明的艾莉亞，確認她願意放下身分後，帶她回到黑白之院，給她第二次機會。",["char:arya","term:faceless-men","term:braavos","term:house-of-black-and-white"]],
  [6,3,"監督艾莉亞的訓練，確認她放下身分後讓她飲下聖水恢復視力，正式讓她以「無人」的身分接受任務。",["char:arya","term:faceless-men"]],
  [6,5,"派艾莉亞刺殺女演員，警告她這是最後機會，若再失敗將被無面者除名；他看出她仍放不下個人情感。",["char:arya","term:faceless-men"]],
- [6,6,"得知艾莉亞放棄任務後，允許流浪兒去取她性命，宣稱千面之神必須得到一條命，師徒正式決裂。",["char:arya","term:faceless-men"]],
- [6,8,"在黑白之院見艾莉亞放回流浪兒的面孔，聽她宣告身分後微笑放行；他承認她終於成為了「無人」。",["char:arya","term:faceless-men","term:house-of-black-and-white"]],
+ [6,6,"得知艾莉亞放棄任務後，允許流浪兒去取她性命，宣稱千面之神必須得到一條命，師徒正式決裂。",["char:arya","term:faceless-men","char:waif"]],
+ [6,8,"在黑白之院見艾莉亞放回流浪兒的面孔，聽她宣告身分後微笑放行；他承認她終於成為了「無人」。",["char:arya","term:faceless-men","term:house-of-black-and-white","char:waif"]]
  ],
 "jeor":[
  [1,3,"守夜人總司令在黑城堡接待提利昂，請他向國王求取更多人手，坦言長城防線早已人手不足。",["char:tyrion","term:castle-black","term:nights-watch","term:the-wall"]],
@@ -812,11 +812,11 @@ var BIO={
  [2,1,"率守夜人深入長城之外，在野人堡壘借宿補給，告誡瓊恩為了大局必須忍耐對方的習俗，眾人對其立場的判斷也因此開始動搖。",["char:jon","term:free-folk","term:nights-watch","term:the-wall"]],
  [2,2,"得知卡斯特獻祭男嬰一事早已知情，為了守夜人補給選擇容忍，告誡瓊恩現實的殘酷，局勢因此更形緊繃，退路也越來越少。",["char:jon","char:craster","term:nights-watch"]],
  [2,3,"率隊離開卡斯特堡壘繼續北上，向瓊恩解釋容忍獻祭是為了守夜人的補給與情報，其與盟友之間的信任也受到考驗。",["char:jon","char:craster","term:nights-watch","term:crasters-keep"]],
- [2,5,"率隊抵達先民拳峰紮營，派斷掌科林帶瓊恩偵察自由民動向，準備迎擊長城外的威脅，其身分與立場在亂世中愈發難以自處。",["char:jon","term:free-folk","term:nights-watch","term:the-wall"]],
+ [2,5,"率隊抵達先民拳峰紮營，派斷掌科林帶瓊恩偵察自由民動向，準備迎擊長城外的威脅，其身分與立場在亂世中愈發難以自處。",["char:jon","term:free-folk","term:nights-watch","term:the-wall","char:qhorin"]],
  [2,8,"在先民拳峰紮營等待瓊恩偵察消息，得知龍晶武器出土，對長城外的威脅保持警戒，這一步踏出之後，已沒有回頭的餘地。",["char:sam","char:jon","term:dragonglass","term:the-wall"]],
  [3,1,"在異鬼襲擊後收攏先民拳峰的守夜人殘部，燒掉屍鬼救下山姆，下令退回長城警告七大王國大難將至。",["char:sam","term:white-walkers","house:nw","term:seven-kingdoms"]],
  [3,3,"帶殘部在卡斯特堡壘休整，嚴令弟兄不得生事，盤算如何把異鬼來襲的消息送回長城。",["char:sam","char:craster","term:white-walkers","term:crasters-keep"]],
- [3,4,"在卡斯特堡壘制止譁變的弟兄時被刺身亡，臨死仍惦記要警告長城異鬼大軍將至。",["char:sam","term:white-walkers","house:nw","term:crasters-keep"]],
+ [3,4,"在卡斯特堡壘制止譁變的弟兄時被刺身亡，臨死仍惦記要警告長城異鬼大軍將至。",["char:sam","term:white-walkers","house:nw","term:crasters-keep"]]
  ],
 "joffrey":[
  [1,1,"王太子隨父母抵達臨冬城，神情倨傲，與羅柏在校場暗中較勁，勞勃有意讓他迎娶珊莎，往後的道路因此多了幾分難以預料的變數。",["char:robert","char:sansa","char:robb","term:winterfell"]],
@@ -827,7 +827,7 @@ var BIO={
  [1,8,"在王座廳任命泰溫為國王之手、革除巴利斯坦，面對珊莎求情表面答應饒艾德一命，其處境隨之改變，往後的選擇更受牽制。",["char:tywin","char:barristan","char:sansa","term:hand-of-the-king"]],
  [1,9,"在貝勒大聖堂前不顧母親與大臣勸阻，下令斬首已認罪的艾德，展現殘暴任性，震驚全城。",["char:ned","char:cersei","char:sansa","term:great-sept"]],
  [1,10,"帶珊莎看城牆上艾德的頭顱示威，宣稱將來娶她為后，殘暴與任性令宮廷人人自危，這一切讓其與原本的生活漸行漸遠。",["char:sansa","char:ned","term:kings-landing"]],
- [2,1,"在命名日比武上虐待騎士，珊莎出言救下醉酒的唐托斯；他下令屠殺勞勃的私生子滅口，眾人對其立場的判斷也因此開始動搖。",["char:sansa","char:robert","term:kings-landing"]],
+ [2,1,"在命名日比武上虐待騎士，珊莎出言救下醉酒的唐托斯；他下令屠殺勞勃的私生子滅口，眾人對其立場的判斷也因此開始動搖。",["char:sansa","char:robert","term:kings-landing","char:dontos"]],
  [2,4,"為報復羅柏連勝，當眾命獵狗毆打珊莎，又虐待提利昂送來的妓女，暴戾變本加厲，這一步讓其與周遭勢力的關係重新洗牌。",["char:sansa","char:tyrion","char:robb"]],
  [2,6,"送別彌賽菈後遭饑民暴動襲擊，險些喪命，怒令衛兵殺光暴民，提利昂掌摑他才制止，其內心的掙扎並未因此得到解答。",["char:tyrion","char:sansa","term:kings-landing"]],
  [2,8,"在王座廳斥責瓦里斯情報不足，揚言親自迎戰史坦尼斯，少年國王虛張聲勢，往後的道路因此多了幾分難以預料的變數。",["char:varys","char:stannis","term:kings-landing"]],
@@ -841,7 +841,7 @@ var BIO={
  [3,8,"在提利昂婚禮上百般羞辱叔叔，威脅要代替他與珊莎圓房，被泰溫出面制止。",["char:tyrion","char:sansa","char:tywin"]],
  [3,10,"在御前會議上揚言要把羅柏的頭送給珊莎，被泰溫當眾訓斥，氣得離席而去。",["char:tywin","char:sansa","term:iron-throne","term:small-council"]],
  [4,1,"在君臨籌備與瑪格麗的婚禮，嘲諷詹姆斷手後不配做御林鐵衛，愈發目中無人。",["char:margaery","char:jaime","term:iron-throne","term:kingsguard"]],
- [4,2,"在君臨迎娶瑪格麗，婚宴上羞辱提利昂、砍碎他送的書，飲下毒酒後七孔流血身亡。",["char:margaery","char:tyrion","term:iron-throne","term:kings-landing"]],
+ [4,2,"在君臨迎娶瑪格麗，婚宴上羞辱提利昂、砍碎他送的書，飲下毒酒後七孔流血身亡。",["char:margaery","char:tyrion","term:iron-throne","term:kings-landing"]]
  ],
 "jojen":[
  [3,2,"與姊姊在北境找到布蘭，自稱能做預知夢，點明布蘭的易形者天賦，說服他跟隨自己尋找真相。",["char:bran","char:meera","term:wargs"]],
@@ -853,7 +853,7 @@ var BIO={
  [4,2,"警告布蘭附身太久會迷失自我，陪他在魚梁木前接受幻象，指引他往北方尋找三眼烏鴉。",["char:bran","char:meera","term:three-eyed-raven"]],
  [4,4,"隨布蘭被叛軍俘虜，癲癇發作倒地，梅拉哀求叛軍放過他，處境危急。",["char:bran","char:meera","term:three-eyed-raven"]],
  [4,5,"勸布蘭不要現身與瓊恩相認，提醒他三眼烏鴉的使命在北方，帶隊繼續趕路。",["char:bran","char:meera","term:three-eyed-raven"]],
- [4,10,"在魚梁木前被屍鬼重傷，梅拉含淚了結他的痛苦，他早已預見自己的死亡。",["char:bran","char:meera","term:wights"]],
+ [4,10,"在魚梁木前被屍鬼重傷，梅拉含淚了結他的痛苦，他早已預見自己的死亡。",["char:bran","char:meera","term:wights"]]
  ],
 "jon":[
  [1,1,"以私生子身分被排除在王室宴會之外，收養白化冰原狼白靈，聽班揚談起守夜人，開始考慮北上長城。",["char:benjen","term:bastard-surnames","term:direwolves","term:the-wall"]],
@@ -867,11 +867,11 @@ var BIO={
  [2,1,"隨傑奧出巡長城之外，在野人老翁的堡壘借宿，對其娶女兒為妻的習俗感到憤慨，被傑奧制止。",["char:jeor","char:sam","term:free-folk","term:the-wall"]],
  [2,2,"夜裡目睹野人老翁把男嬰獻給異鬼，追蹤時被打昏，醒來後與傑奧對質守夜人的容忍，未來的局勢將迫使其做出更艱難的抉擇。",["char:craster","char:jeor","term:white-walkers","term:nights-watch"]],
  [2,3,"被卡斯特逐出後與傑奧對質，得知總司令早知獻祭之事，守夜人的現實讓他對誓言產生疑問。",["char:jeor","char:craster","term:nights-watch"]],
- [2,5,"隨守夜人抵達先民拳峰，傑奧命他跟隨遊騎兵斷掌科林小隊偵察霜雪之牙的自由民大軍，其選擇的後果將在接下來的日子逐漸顯現。",["char:jeor","char:sam","term:free-folk","term:nights-watch"]],
- [2,6,"隨斷掌科林偵察自由民，俘虜女戰士耶哥蕊特卻下不了手，追趕逃脫的她與小隊失散，往後的道路因此多了幾分難以預料的變數。",["char:ygritte","term:free-folk"]],
+ [2,5,"隨守夜人抵達先民拳峰，傑奧命他跟隨遊騎兵斷掌科林小隊偵察霜雪之牙的自由民大軍，其選擇的後果將在接下來的日子逐漸顯現。",["char:jeor","char:sam","term:free-folk","term:nights-watch","char:qhorin"]],
+ [2,6,"隨斷掌科林偵察自由民，俘虜女戰士耶哥蕊特卻下不了手，追趕逃脫的她與小隊失散，往後的道路因此多了幾分難以預料的變數。",["char:ygritte","term:free-folk","char:qhorin"]],
  [2,7,"再擒耶哥蕊特卻被她言語擾亂心神，夜裡她逃脫引他落入自由民埋伏，成為俘虜，其在眾人心中的分量也悄然變得不同。",["char:ygritte","term:free-folk"]],
- [2,8,"被自由民俘虜，與斷掌科林一同被押往塞外之王處，耶哥蕊特在旁看守，處境危險，眾人的命運在這一刻悄悄交織在一起。",["char:ygritte","term:free-folk"]],
- [2,10,"被迫與斷掌科林決鬥並殺死他，以此取信自由民假意投靠，耶哥蕊特等人接納他入夥，往後的道路因此多了幾分難以預料的變數。",["char:ygritte","term:free-folk","term:nights-watch"]],
+ [2,8,"被自由民俘虜，與斷掌科林一同被押往塞外之王處，耶哥蕊特在旁看守，處境危險，眾人的命運在這一刻悄悄交織在一起。",["char:ygritte","term:free-folk","char:qhorin"]],
+ [2,10,"被迫與斷掌科林決鬥並殺死他，以此取信自由民假意投靠，耶哥蕊特等人接納他入夥，往後的道路因此多了幾分難以預料的變數。",["char:ygritte","term:free-folk","term:nights-watch","char:qhorin"]],
  [3,1,"被耶哥蕊特帶進自由民大營，初見巨人與曼斯·雷德，以看不慣卡斯特獻子等理由說服對方，假意投靠。",["char:mance","char:ygritte","term:free-folk"]],
  [3,2,"隨自由民在長城外行軍，第一次見到易形者借鷹眼偵察，也被告知遲早要與守夜人弟兄刀劍相向。",["char:ygritte","char:mance","term:wargs","term:nights-watch"]],
  [3,3,"受曼斯指派加入托蒙德的小隊，準備攀越長城從背後偷襲黑城堡，臥底身分面臨更嚴峻考驗。",["char:mance","char:tormund","term:the-wall","term:castle-black"]],
@@ -882,7 +882,7 @@ var BIO={
  [3,10,"被追來的耶哥蕊特射中三箭，負傷騎馬逃回黑城堡，在弟兄面前倒下，臥底任務結束。",["char:ygritte","term:castle-black","house:nw"]],
  [4,1,"回到黑城堡向伊蒙等人稟報自由民十萬大軍將至，承認曾與耶哥蕊特相戀，獲准留下戴罪立功。",["char:aemon","char:thorne","term:free-folk","term:castle-black"]],
  [4,3,"在黑城堡提議出兵卡斯特堡壘剿滅叛軍，以免他們向曼斯洩露城防弱點，獲索恩批准。",["char:thorne","char:mance","term:castle-black","term:crasters-keep"]],
- [4,4,"在黑城堡招募志願者出兵卡斯特堡壘，演說打動弟兄，包括暗藏殺機的洛克也加入。",["char:thorne","char:sam","house:nw","term:crasters-keep"]],
+ [4,4,"在黑城堡招募志願者出兵卡斯特堡壘，演說打動弟兄，包括暗藏殺機的洛克也加入。",["char:thorne","char:sam","house:nw","term:crasters-keep","char:locke"]],
  [4,5,"率隊夜襲卡斯特堡壘剿滅叛軍，戰後燒毀堡壘，與布蘭擦身而過而不自知。",["char:sam","house:nw","term:the-wall","term:crasters-keep"]],
  [4,7,"在黑城堡提議封堵長城隧道防自由民進攻，被索恩否決，只能加緊備戰迎敵。",["char:thorne","term:the-wall","term:free-folk","term:castle-black"]],
  [4,8,"在黑城堡安慰擔心吉莉的山姆，加緊備戰迎接自由民南北夾擊，肩負守城重任。",["char:sam","term:free-folk","term:castle-black"]],
@@ -890,7 +890,7 @@ var BIO={
  [4,10,"出城與曼斯談判時史坦尼斯大軍殺到，他勸降自由民，又探望被俘的托蒙德並火葬耶哥蕊特。",["char:mance","char:stannis","char:ygritte","term:free-folk"]],
  [5,1,"在黑城堡奉史坦尼斯之命勸曼斯下跪換取自由民南遷，卻被拒絕；行刑時他不忍看曼斯受火刑折磨，一箭射穿其心臟。",["char:mance","char:stannis","term:free-folk","term:castle-black"]],
  [5,2,"拒絕史坦尼斯給的姓氏與臨冬城，堅持守夜人誓言；在山姆提名下，他以伊蒙學士關鍵一票險勝，當選總司令。",["char:stannis","char:sam","char:aemon","term:nights-watch"]],
- [5,3,"就任守夜人總司令後任命艾里沙為首席遊騎兵示好，卻因傑諾斯屢次抗命，親手將他斬首立威，贏得弟兄敬畏。",["char:thorne","term:nights-watch","term:castle-black"]],
+ [5,3,"就任守夜人總司令後任命艾里沙為首席遊騎兵示好，卻因傑諾斯屢次抗命，親手將他斬首立威，贏得弟兄敬畏。",["char:thorne","term:nights-watch","term:castle-black","char:janos"]],
  [5,4,"在黑城堡拒絕梅莉珊卓的色誘，堅持守夜人誓言；他面對弟兄對自由民政策的質疑，仍先專注處理長城防務。",["char:melisandre","term:nights-watch","term:castle-black","term:free-folk"]],
  [5,5,"在黑城堡決定放自由民南遷以對抗異鬼，說服托蒙德同行去艱難堡招撫；這項決定讓許多守夜人弟兄深感不滿。",["char:tormund","term:free-folk","term:white-walkers","term:castle-black"]],
  [5,7,"率守夜人與托蒙德離開黑城堡，前往艱難堡招撫自由民南遷；他把黑城堡託付給弟兄，自己踏上最危險的外交之旅。",["char:tormund","term:free-folk","term:castle-black","term:nights-watch"]],
@@ -917,7 +917,7 @@ var BIO={
  [8,3,"騎雷哥與丹妮莉絲在空中迎戰夜王，墜龍後想追殺夜王，卻被他復活的屍鬼大軍阻擋，長夜的陰影籠罩著所有人。",["char:dany","char:nightking","term:dragons","term:wights"]],
  [8,4,"主持集體火葬悼念戰死者，慶功宴後堅持要把身世告訴姊妹，隨後率北境軍南下君臨，這一步牽動著鐵王座的爭奪。",["char:dany","char:sansa","char:arya","term:iron-throne"]],
  [8,5,"率北境軍攻入君臨，聽見鐘聲後下令停手，卻無法阻止灰蟲子與部下屠殺投降士兵和平民。",["char:dany","char:greyworm","term:kings-landing"]],
- [8,6,"目睹無垢者處決俘虜，聽艾莉亞與提利昂警告後，在王座廳親手刺死丹妮莉絲，隨後被囚。",["char:dany","char:tyrion","term:iron-throne","term:unsullied"]],
+ [8,6,"目睹無垢者處決俘虜，聽艾莉亞與提利昂警告後，在王座廳親手刺死丹妮莉絲，隨後被囚。",["char:dany","char:tyrion","term:iron-throne","term:unsullied"]]
  ],
 "jorah":[
  [1,1,"流亡騎士在潘托斯向丹妮莉絲獻上書籍並宣誓效忠，作為她身邊少數懂維斯特洛的人隨行。",["char:dany","term:essos","term:free-cities","term:westeros"]],
@@ -971,7 +971,7 @@ var BIO={
  [7,7,"在龍穴談判中陪在丹妮莉絲身邊，建議她乘船而非騎龍北上，以免驚嚇北境百姓，各方勢力都在盤算下一步。",["char:dany","char:jon","term:kings-landing","term:dragons"]],
  [8,1,"陪丹妮莉絲抵達臨冬城，引薦山姆給女王致謝，卻讓她得知山姆正是塔利家的人，為即將到來的大戰添了變數。",["char:dany","char:sam","term:winterfell"]],
  [8,2,"勸丹妮莉絲原諒提利昂，又勸萊安娜別上戰場未果；他收下山姆贈的碎心，準備領軍衝鋒。",["char:dany","char:sam","char:lyannam","term:heartsbane"]],
- [8,3,"率多斯拉克騎兵衝鋒幾乎全軍覆沒，後在城外拚死保護墜地的丹妮莉絲，重傷死在她懷裡。",["char:dany","term:dothraki","term:wights"]],
+ [8,3,"率多斯拉克騎兵衝鋒幾乎全軍覆沒，後在城外拚死保護墜地的丹妮莉絲，重傷死在她懷裡。",["char:dany","term:dothraki","term:wights"]]
  ],
 "littlefinger":[
  [1,3,"御前會議財政大臣，截住秘密入城的凱特琳並安排她與艾德見面，聲稱匕首曾屬於提利昂。",["char:catelyn","char:ned","char:tyrion","term:small-council"]],
@@ -992,7 +992,7 @@ var BIO={
  [3,3,"受泰溫指派前往鷹巢城迎娶萊莎·艾林，藉婚姻把艾林谷拉進蘭尼斯特陣營，啟程前仍惦記珊莎。",["char:tywin","char:lysa","term:the-vale","term:eyrie"]],
  [3,5,"得知提利爾家想娶珊莎的計畫後向泰溫告密，拆散聯姻，自己則啟程前往鷹巢城。",["char:tywin","char:sansa","term:the-vale","term:eyrie"]],
  [3,6,"在君臨向瓦里斯炫耀自己拆散提利爾聯姻、把羅絲交給喬佛里，宣稱混亂就是階梯。",["char:varys","char:joffrey","term:kings-landing"]],
- [4,3,"在船上接應珊莎，殺掉唐托斯滅口，告訴她君臨已無安全之處，帶她往艾林谷而去。",["char:sansa","term:the-vale","term:kings-landing"]],
+ [4,3,"在船上接應珊莎，殺掉唐托斯滅口，告訴她君臨已無安全之處，帶她往艾林谷而去。",["char:sansa","term:the-vale","term:kings-landing","char:dontos"]],
  [4,4,"在船上告訴珊莎喬佛里之死是他與提利爾家合謀，毒藥藏在她的項鍊裡，帶她前往艾林谷。",["char:sansa","char:olenna","term:the-vale"]],
  [4,5,"帶珊莎抵達鷹巢城，與萊莎重逢並被逼立刻成婚，揭露當年唆使她毒殺瓊恩·艾林。",["char:lysa","char:jonarryn","term:the-vale","term:eyrie"]],
  [4,7,"在鷹巢城吻珊莎被萊莎撞見，勸阻她殺珊莎後坦承只愛凱特琳，親手把萊莎推下月門。",["char:lysa","char:sansa","term:the-vale","term:eyrie"]],
@@ -1012,7 +1012,7 @@ var BIO={
  [7,4,"把曾用來刺殺布蘭的匕首送給他試探底細，卻被布蘭一句舊話堵回，心中生疑，這一步影響了後續的走向。",["char:bran","term:valyrian-steel","term:winterfell"]],
  [7,5,"故意讓艾莉亞偷看到那封舊信，挑撥史塔克姊妹的關係，躲在暗處看她中計，這也讓各方關係更加緊張。",["char:arya","char:sansa","term:winterfell"]],
  [7,6,"在臨冬城繼續挑撥珊莎與艾莉亞，建議珊莎利用布蕾妮制衡妹妹，暗中操弄局勢，姊妹間的裂痕愈來愈深。",["char:sansa","char:arya","char:brienne","term:winterfell"]],
- [7,7,"在臨冬城被珊莎當眾揭穿謀殺與叛國罪行，求饒無門，被艾莉亞割喉處決，這也讓臨冬城的局勢更加微妙。",["char:sansa","char:arya","char:bran","term:winterfell"]],
+ [7,7,"在臨冬城被珊莎當眾揭穿謀殺與叛國罪行，求饒無門，被艾莉亞割喉處決，這也讓臨冬城的局勢更加微妙。",["char:sansa","char:arya","char:bran","term:winterfell"]]
  ],
 "loras":[
  [1,4,"百花騎士在比武大會上贈玫瑰給珊莎，騎術出眾成為焦點，與藍禮關係親近，其身分與立場在亂世中愈發難以自處。",["char:sansa","char:renly","term:kings-landing","house:tyrell"]],
@@ -1032,7 +1032,7 @@ var BIO={
  [5,4,"在君臨被武裝教會以同性戀罪名逮捕，提利爾家繼承人淪為階下囚；這正是瑟曦借刀殺人的第一步。",["char:sparrow","term:faith-militant","house:tyrell","term:kings-landing"]],
  [5,6,"在君臨受武裝教會審問，否認同性戀指控；情人出面作證反咬，讓他與作偽證的瑪格麗一同陷入牢獄。",["char:margaery","char:sparrow","term:faith-militant","term:kings-landing"]],
  [6,4,"被囚在聖堂地牢中身心崩潰，求瑪格麗想辦法讓折磨停止；昔日百花騎士已被教會折磨得不成人形。",["char:margaery","char:sparrow","term:faith-militant"]],
- [6,10,"在聖堂被迫懺悔認罪、額頭刻上七芒星，正要被釋放時野火爆炸，與瑪格麗一同死於瑟曦的復仇。",["char:margaery","char:sparrow","term:wildfire"]],
+ [6,10,"在聖堂被迫懺悔認罪、額頭刻上七芒星，正要被釋放時野火爆炸，與瑪格麗一同死於瑟曦的復仇。",["char:margaery","char:sparrow","term:wildfire"]]
  ],
 "luwin":[
  [1,1,"臨冬城學士，負責傳遞消息與照料史塔克家，把瓊恩·艾林死訊與王室北上的消息帶給艾德夫婦。",["char:ned","char:catelyn","term:maesters","term:winterfell"]],
@@ -1049,12 +1049,12 @@ var BIO={
  [2,6,"臨冬城陷落時勸布蘭投降保全性命，席恩處決羅德利克時他出言阻止未果，深感悲痛，這段經歷成為其性格轉變的重要一環。",["char:bran","char:theon","char:rodrik","term:winterfell"]],
  [2,7,"被席恩逼看燒焦的孩童屍體，悲痛中察覺異樣卻不動聲色，暗中保護布蘭等人的秘密，其在眾人心中的分量也悄然變得不同。",["char:theon","char:bran","char:rickon"]],
  [2,8,"在被佔的臨冬城周旋，暗知布蘭等人未死卻保守秘密，勸席恩不要把自己逼入絕境，這一步踏出之後，已沒有回頭的餘地。",["char:theon","char:bran","term:maesters","term:winterfell"]],
- [2,10,"臨冬城焚毀時重傷垂死，勸歐莎帶布蘭、瑞肯北上長城投靠瓊恩，請她給自己解脫，這一步踏出之後，已沒有回頭的餘地。",["char:osha","char:bran","char:jon","term:winterfell"]],
+ [2,10,"臨冬城焚毀時重傷垂死，勸歐莎帶布蘭、瑞肯北上長城投靠瓊恩，請她給自己解脫，這一步踏出之後，已沒有回頭的餘地。",["char:osha","char:bran","char:jon","term:winterfell"]]
  ],
 "lyanna":[
  [6,2,"出現在布蘭的幻象中，少年時在臨冬城騎馬練武，英姿颯爽；她與兄長們的日常，是史塔克家最後的平靜歲月。",["char:bran","char:ned","house:stark","term:winterfell"]],
  [6,10,"出現在布蘭幻象中，在極樂塔生產後垂死，把剛出生的兒子託付給艾德，請求他保護孩子免於勞勃追殺。",["char:ned","char:bran","char:robert","term:tower-of-joy"]],
- [7,7,"在幻象中與雷加成婚，又在極樂塔臨終把兒子託付給艾德，孩子取名伊耿，眾人的命運也隨之改變。",["char:rhaegar","char:ned","char:jon","term:tower-of-joy"]],
+ [7,7,"在幻象中與雷加成婚，又在極樂塔臨終把兒子託付給艾德，孩子取名伊耿，眾人的命運也隨之改變。",["char:rhaegar","char:ned","char:jon","term:tower-of-joy"]]
  ],
 "lyannam":[
  [6,7,"熊島的少女領主接見瓊恩一行，起初質疑珊莎身分，經戴佛斯勸說後承諾出兵六十二人，態度果決不輸成人。",["char:davos","char:sansa","house:stark","term:bear-island"]],
@@ -1064,14 +1064,14 @@ var BIO={
  [7,2,"在臨冬城會議上反對瓊恩南下，認為北境之王應留在北境，卻無法改變他的決定，城內的備戰氣氛也愈發緊繃。",["char:jon","house:stark","term:winterfell"]],
  [8,1,"在臨冬城會議上質問瓊恩為何放棄北境王冠，代表領主們表達對臣服丹妮莉絲的不滿，城內的備戰氣氛也愈發緊繃。",["char:jon","char:dany","house:stark","term:winterfell"]],
  [8,2,"拒絕喬拉要她留在地窖的勸告，堅持率熊島戰士上陣，展現莫爾蒙家的驕傲，這一步影響了後續的走向。",["char:jorah","house:stark","term:winterfell","term:bear-island"]],
- [8,3,"在城內迎戰屍鬼巨人，被捏碎肋骨仍以龍晶匕首刺瞎巨人眼睛，與牠同歸於盡，這場與死者的戰爭沒有退路。",["term:dragonglass","term:wights","term:winterfell","term:dragons"]],
+ [8,3,"在城內迎戰屍鬼巨人，被捏碎肋骨仍以龍晶匕首刺瞎巨人眼睛，與牠同歸於盡，這場與死者的戰爭沒有退路。",["term:dragonglass","term:wights","term:winterfell","term:dragons"]]
  ],
 "lysa":[
  [1,5,"艾林谷攝政，迎接姊姊凱特琳與囚犯提利昂，精神緊繃多疑，當眾哺乳幼子羅賓，拒絕輕放提利昂。",["char:catelyn","char:tyrion","char:robin","term:the-vale"]],
  [1,6,"在鷹巢城主持提利昂的審判，比武審判落敗後只能放人，抱著羅賓對姊姊凱特琳又妒又怨。",["char:tyrion","char:robin","char:catelyn","term:trial-by-combat"]],
  [1,8,"拒絕凱特琳出兵相助的要求，堅持艾林谷中立自保，姊妹不歡而散，凱特琳轉赴羅柏軍營。",["char:catelyn","char:robb","term:the-vale"]],
  [4,5,"在鷹巢城迎接小指頭與珊莎，逼他立刻娶自己，坦承當年依他指示毒殺丈夫瓊恩·艾林。",["char:littlefinger","char:jonarryn","term:the-vale","term:eyrie"]],
- [4,7,"撞見小指頭吻珊莎後妒火中燒，挾持珊莎到月門邊威脅推下，反被小指頭推落深淵。",["char:littlefinger","char:sansa","term:the-vale"]],
+ [4,7,"撞見小指頭吻珊莎後妒火中燒，挾持珊莎到月門邊威脅推下，反被小指頭推落深淵。",["char:littlefinger","char:sansa","term:the-vale"]]
  ],
 "mance":[
  [3,1,"在長城外大營接見瓊恩，識破他先向錯誤的人下跪，追問他叛離守夜人的真意，暫時接納他加入自由民。",["char:jon","term:free-folk","term:nights-watch","term:the-wall"]],
@@ -1079,7 +1079,7 @@ var BIO={
  [3,3,"在長城外分派任務，命托蒙德帶瓊恩等人攀越長城偷襲黑城堡，自己率大軍隨後跟進。",["char:tormund","char:jon","term:castle-black","term:the-wall"]],
  [4,9,"率十萬自由民大軍在長城外點燃巨火示威，準備天亮後發動總攻，逼守夜人投降。",["char:jon","term:free-folk","term:the-wall","term:wildling-army"]],
  [4,10,"與瓊恩談判時遭史坦尼斯大軍突襲，拒絕下跪稱臣，被俘後仍堅持自由民不跪國王。",["char:jon","char:stannis","term:free-folk"]],
- [5,1,"被囚於黑城堡，拒絕向史坦尼斯下跪，認為那會讓自由民看不起他；他坦然走上火刑台，最後死於瓊恩憐憫的一箭。",["char:jon","char:stannis","term:free-folk","term:castle-black"]],
+ [5,1,"被囚於黑城堡，拒絕向史坦尼斯下跪，認為那會讓自由民看不起他；他坦然走上火刑台，最後死於瓊恩憐憫的一箭。",["char:jon","char:stannis","term:free-folk","term:castle-black"]]
  ],
 "marei":[
  [2,1,"小指頭妓院的新人，接受資深妓女羅絲的指導，學習如何招待這裡的高階客人。",["char:ros","char:littlefinger","term:kings-landing"]],
@@ -1089,7 +1089,7 @@ var BIO={
  [4,3,"在妓院陪艾拉莉亞與奧柏倫等人飲宴，泰溫突然到訪要與奧柏倫談判，她與其他人趕緊退下。",["char:ellaria","char:oberyn","char:tywin","term:kings-landing"]],
  [5,4,"信仰武裝衝進妓院砸場，她被麻雀教團的人拖著頭髮拉出門外，奧利法試圖阻攔也被打倒。",["char:olyvar","term:faith-militant","term:kings-landing"]],
  [6,10,"在大學士派席爾房中過夜，清晨向他討錢，他推說稍後再付；她離去後不久，派席爾便遭刺殺。",["char:pycelle","term:kings-landing","term:maesters"]],
- [8,1,"在君臨與同伴招待波隆，談起在龍焰下陣亡的士兵；科本突然到訪，傳達瑟曦的緊急召喚，打斷了這場聚會。",["char:bronn","char:qyburn","char:cersei","term:kings-landing","term:dragons"]],
+ [8,1,"在君臨與同伴招待波隆，談起在龍焰下陣亡的士兵；科本突然到訪，傳達瑟曦的緊急召喚，打斷了這場聚會。",["char:bronn","char:qyburn","char:cersei","term:kings-landing","term:dragons"]]
  ],
 "margaery":[
  [2,3,"提利爾家女兒嫁給藍禮為后，主動提出讓哥哥洛拉斯加入以促成子嗣，展現政治手腕，其所珍視的人事物也因此面臨威脅。",["char:renly","char:loras","house:tyrell"]],
@@ -1115,7 +1115,7 @@ var BIO={
  [6,4,"被大麻雀帶去探望牢中的洛拉斯，勸他堅持下去；她表面順從教會，暗地裡仍在尋找脫身機會。",["char:loras","char:sparrow","term:faith-militant"]],
  [6,6,"表面向教會懺悔皈依，免於遊街贖罪，還促成托曼與大麻雀結盟；她以退為進，暫時保住性命與地位。",["char:tommen","char:sparrow","term:faith-militant"]],
  [6,7,"在君臨勸奧蓮娜離開危險的都城回高庭，暗中塞給她玫瑰圖案紙條，暗示自己並未真心皈依教會。",["char:olenna","char:sparrow","house:tyrell","term:kings-landing"]],
- [6,10,"在聖堂察覺瑟曦與托曼缺席，警告大麻雀有詐卻被攔下，野火爆炸中與家人一同葬身火海。",["char:sparrow","char:cersei","term:wildfire"]],
+ [6,10,"在聖堂察覺瑟曦與托曼缺席，警告大麻雀有詐卻被攔下，野火爆炸中與家人一同葬身火海。",["char:sparrow","char:cersei","term:wildfire"]]
  ],
 "meera":[
  [3,2,"陪弟弟玖健在北境攔下布蘭一行，以獵網制伏歐莎，表明姊弟倆是奉父親之命來護送布蘭。",["char:jojen","char:bran","house:stark"]],
@@ -1134,7 +1134,7 @@ var BIO={
  [6,6,"拖著布蘭在雪地逃亡被屍鬼追上，班揚騎馬及時出現以火錘解圍；她多年護送布蘭的旅程終於有了援手。",["char:bran","char:benjen","term:wights"]],
  [6,10,"陪布蘭抵達長城腳下，守護他進入幻象；她把布蘭帶回了人類世界，弟弟玖健的犧牲終於有了意義。",["char:bran","char:benjen","term:the-wall"]],
  [7,1,"護送布蘭穿越雪原抵達黑城堡，替他向守夜人表明身分，終於把人送回人類的防線之內，眾人的命運也隨之改變。",["char:bran","term:the-wall","term:castle-black","term:nights-watch"]],
- [7,4,"向布蘭告別，說自己要回灰水望陪家人迎戰；見他已不像從前的布蘭，含淚離開臨冬城，這也讓臨冬城的局勢更加微妙。",["char:bran","term:winterfell","house:stark"]],
+ [7,4,"向布蘭告別，說自己要回灰水望陪家人迎戰；見他已不像從前的布蘭，含淚離開臨冬城，這也讓臨冬城的局勢更加微妙。",["char:bran","term:winterfell","house:stark"]]
  ],
 "melisandre":[
  [2,1,"光之王紅袍女祭司，在龍石島主持焚燒七神的儀式，預言史坦尼斯將贏得王位與長夜之戰。",["char:stannis","char:davos","term:rhllor","term:dragonstone"]],
@@ -1166,7 +1166,7 @@ var BIO={
  [6,10,"獻祭希琳之事被戴佛斯揭露，被瓊恩放逐出北境，警告她再回來將被處死；她騎馬南下，信仰再次動搖。",["char:davos","char:jon","term:rhllor"]],
  [7,2,"來到龍石島拜見丹妮莉絲，稱預言中的應許之人可能是她或瓊恩，促成兩人會面的邀請，龍石島上的聯軍也因此繃緊神經。",["char:dany","char:jon","term:rhllor","term:dragonstone"]],
  [7,3,"在龍石島城牆上向瓦里斯道別，說自己將前往瓦蘭提斯，但預言兩人都會死在這片土地上。",["char:varys","term:rhllor","term:essos","term:dragonstone"]],
- [8,3,"戰前抵達臨冬城，點燃多斯拉克人的彎刀與城外壕溝，提醒艾莉亞她的使命；天亮後卸下項鍊老死。",["char:arya","char:davos","term:rhllor","term:winterfell"]],
+ [8,3,"戰前抵達臨冬城，點燃多斯拉克人的彎刀與城外壕溝，提醒艾莉亞她的使命；天亮後卸下項鍊老死。",["char:arya","char:davos","term:rhllor","term:winterfell"]]
  ],
 "missandei":[
  [3,4,"作為通譯陪丹妮莉絲完成阿斯塔波交易，獲解放後自願留下，成為女王身邊的顧問。",["char:dany","term:unsullied","term:slavers-bay","term:astapor"]],
@@ -1205,7 +1205,7 @@ var BIO={
  [8,1,"隨丹妮莉絲抵達臨冬城，感受到北境人對外來者的冷眼，仍陪在女王身邊，外來者與北境人的隔閡十分明顯。",["char:dany","char:greyworm","term:winterfell"]],
  [8,2,"與灰蟲子約定戰後離開維斯特洛去納斯，陪他度過大戰前的最後一夜，為接下來的衝突埋下伏筆。",["char:greyworm","term:winterfell","house:targaryen","term:westeros"]],
  [8,3,"躲在臨冬城地窖安撫百姓，屍鬼闖入時與眾人躲藏，熬過大戰之夜，地窖外的廝殺聲不絕於耳。",["char:greyworm","char:dany","term:winterfell","term:wights"]],
- [8,4,"隨艦隊南下時遭攸倫伏擊被俘，押到君臨城牆上，在丹妮莉絲面前被魔山斬首，君臨的權力局勢也隨之生變。",["char:dany","char:greyworm","char:mountain","term:kings-landing"]],
+ [8,4,"隨艦隊南下時遭攸倫伏擊被俘，押到君臨城牆上，在丹妮莉絲面前被魔山斬首，君臨的權力局勢也隨之生變。",["char:dany","char:greyworm","char:mountain","term:kings-landing"]]
  ],
 "mountain":[
  [1,4,"魔山在比武大會上以長槍刺穿對手喉嚨致死，手段殘暴，令珊莎與觀眾驚恐，這段經歷成為其性格轉變的重要一環。",["char:sansa","term:kings-landing"]],
@@ -1228,7 +1228,7 @@ var BIO={
  [7,7,"守在瑟曦身邊出席龍穴談判，與弟弟獵狗對峙，沉默地等候女王的命令，談判桌上的氣氛也因此緊繃到極點。",["char:cersei","char:hound","term:kingsguard","term:dragons"]],
  [8,1,"守在瑟曦身邊陪她迎接攸倫與黃金團，繼續擔任女王沉默的貼身護衛，這一步影響了後續的走向。",["char:cersei","char:euron","term:kingsguard","term:golden-company"]],
  [8,4,"在君臨城牆上奉瑟曦之命斬首彌桑黛，繼續擔任女王的劊子手與護衛，這一步牽動著鐵王座的爭奪。",["char:cersei","char:missandei","term:kingsguard","term:iron-throne"]],
- [8,5,"不聽瑟曦命令，與獵狗在紅堡階梯上死鬥，被刺穿頭顱仍不死，最後與弟弟同墜火海，眾人的命運也隨之改變。",["char:hound","char:cersei","term:kingsguard","term:red-keep"]],
+ [8,5,"不聽瑟曦命令，與獵狗在紅堡階梯上死鬥，被刺穿頭顱仍不死，最後與弟弟同墜火海，眾人的命運也隨之改變。",["char:hound","char:cersei","term:kingsguard","term:red-keep"]]
  ],
 "myrcella":[
  [2,3,"公主在君臨與母親、珊莎晚餐，提利昂正暗中安排她的聯姻，她對宮廷暗流懵然不知，未來的局勢將迫使其做出更艱難的抉擇。",["char:cersei","char:sansa","char:tommen","term:kings-landing"]],
@@ -1236,7 +1236,7 @@ var BIO={
  [5,6,"在多恩水花園與崔斯坦相戀，被突然出現的詹姆要求立刻回君臨；她拒絕離開，混戰後仍留在多恩宮廷。",["char:trystane","char:jaime","term:dorne","term:kings-landing"]],
  [5,9,"在多恩向艾拉莉亞道別時被親吻臉頰，隨後登船準備回君臨；她與詹姆父女相認的溫馨時刻短暫而珍貴。",["char:jaime","char:ellaria","term:dorne","term:kings-landing"]],
  [5,10,"在船上告訴詹姆自己早知道他是生父並為此驕傲，隨即因艾拉莉亞的吻毒發作，死在父親懷裡。",["char:jaime","char:ellaria"]],
- [6,1,"遺體被詹姆帶回君臨，瑟曦看著女兒的屍身崩潰；她的死讓蘭尼斯特與多恩的仇恨再也無法化解。",["char:cersei","char:jaime","term:dorne","term:kings-landing"]],
+ [6,1,"遺體被詹姆帶回君臨，瑟曦看著女兒的屍身崩潰；她的死讓蘭尼斯特與多恩的仇恨再也無法化解。",["char:cersei","char:jaime","term:dorne","term:kings-landing"]]
  ],
 "ned":[
  [1,1,"在臨冬城外親手處決一名自稱見過異鬼的守夜人逃兵，返城途中收養六隻冰原狼幼崽，隨後迎接勞勃並被邀出任國王之手。",["char:robert","term:winterfell","term:white-walkers","term:direwolves"]],
@@ -1251,7 +1251,7 @@ var BIO={
  [6,2,"出現在布蘭的幻象中，是少年時在臨冬城練劍的模樣，與班揚、萊安娜一同生活，尚不知日後家族的悲劇。",["char:bran","char:lyanna","char:benjen","term:winterfell"]],
  [6,3,"出現在布蘭幻象中，年輕時在極樂塔外與御林鐵衛亞瑟·戴恩決鬥險死，靠同伴偷襲才贏，榮譽故事背後並不光彩。",["char:bran","term:kingsguard","term:tower-of-joy"]],
  [6,10,"出現在布蘭幻象中，年輕時在極樂塔找到生產後垂死的萊安娜，抱起嬰兒並答應她的臨終託付，守住秘密一生。",["char:lyanna","char:bran","house:stark","term:tower-of-joy"]],
- [7,7,"在布蘭回溯的幻象中趕到極樂塔，答應臨終的萊安娜保護她的兒子，守住這個秘密一生，為接下來的衝突埋下伏筆。",["char:lyanna","char:jon","house:stark","term:tower-of-joy"]],
+ [7,7,"在布蘭回溯的幻象中趕到極樂塔，答應臨終的萊安娜保護她的兒子，守住這個秘密一生，為接下來的衝突埋下伏筆。",["char:lyanna","char:jon","house:stark","term:tower-of-joy"]]
  ],
 "nightking":[
  [4,4,"在北方冰原接過異鬼送來的卡斯特男嬰，以手指觸碰將他轉化成新的異鬼。",["term:white-walkers","term:night-king","char:craster"]],
@@ -1261,7 +1261,7 @@ var BIO={
  [7,6,"在冰湖邊以冰矛射殺韋賽利昂，事後命屍鬼把龍屍拖出湖面，親手將牠復活為屍龍，死者大軍多了一件可怕的武器。",["char:dany","term:dragons","term:wights","term:army-of-the-dead"]],
  [7,7,"騎著復活的韋賽利昂飛抵東海望，以藍色龍焰燒塌長城，率死者大軍踏入七大王國，七大王國的屏障就此崩塌。",["term:the-wall","term:dragons","term:wights","term:seven-kingdoms"]],
  [8,2,"率死者大軍在夜幕中逼近臨冬城，號角聲響起，生者與死者的決戰即將展開，臨冬城的守軍嚴陣以待。",["char:bran","term:wights","term:long-night","term:winterfell"]],
- [8,3,"騎屍龍與瓊恩、丹妮莉絲空中交戰，落地後復活戰死者，親赴神木林取布蘭性命，被艾莉亞刺死。",["char:arya","char:bran","term:valyrian-steel","term:dragons"]],
+ [8,3,"騎屍龍與瓊恩、丹妮莉絲空中交戰，落地後復活戰死者，親赴神木林取布蘭性命，被艾莉亞刺死。",["char:arya","char:bran","term:valyrian-steel","term:dragons"]]
  ],
 "oberyn":[
  [4,1,"抵達君臨參加王室婚禮，在妓院與蘭尼斯特士兵衝突，向提利昂表明要為姊姊伊莉亞復仇。",["char:ellaria","char:tyrion","term:dorne","term:kings-landing"]],
@@ -1270,7 +1270,7 @@ var BIO={
  [4,5,"與泰溫散步談判，答應擔任審判法官，換取泰溫承諾讓他見到魔山討回血債。",["char:tywin","char:mountain","term:dorne"]],
  [4,6,"擔任提利昂審判的法官，饒有興味地聽證詞，對蘭尼斯特家的內鬥冷眼旁觀。",["char:tywin","char:tyrion","term:dorne"]],
  [4,7,"主動提出替提利昂決鬥迎戰魔山，向他講述幼年見過他的往事，誓言為姊姊伊莉亞復仇。",["char:tyrion","char:mountain","term:trial-by-combat"]],
- [4,8,"在比武審判中重創魔山，卻因逼他招供殺姊主謀而遲遲不下殺手，反被魔山捏碎頭顱。",["char:mountain","char:tyrion","term:trial-by-combat"]],
+ [4,8,"在比武審判中重創魔山，卻因逼他招供殺姊主謀而遲遲不下殺手，反被魔山捏碎頭顱。",["char:mountain","char:tyrion","term:trial-by-combat"]]
  ],
 "olenna":[
  [3,2,"抵達君臨後邀珊莎午餐，言談犀利地套出喬佛里的為人，為孫女瑪格麗的婚事評估風險。",["char:sansa","char:margaery","house:tyrell","term:kings-landing"]],
@@ -1289,7 +1289,7 @@ var BIO={
  [6,7,"收到瑪格麗的玫瑰紙條後明白孫女仍清醒，決定離開君臨回高庭避禍，並在臨行前羞辱瑟曦一番。",["char:margaery","char:cersei","house:tyrell","term:kings-landing"]],
  [6,10,"得知子孫死於大聖堂爆炸後，在多恩與艾拉莉亞結盟支持丹妮莉絲，誓言向瑟曦復仇，不惜一切代價。",["char:ellaria","char:varys","house:tyrell","term:dorne"]],
  [7,2,"在龍石島議事時勸丹妮莉絲別只聽聰明人的話，要讓敵人畏懼龍的威力，展現荊棘女王的強硬。",["char:dany","house:tyrell","term:dragons","term:dragonstone"]],
- [7,3,"高庭陷落後坦然喝下詹姆給的毒酒，臨終揭露自己是毒殺喬佛里的真兇，要他轉告瑟曦，這一步影響了後續的走向。",["char:jaime","char:cersei","char:joffrey","term:highgarden"]],
+ [7,3,"高庭陷落後坦然喝下詹姆給的毒酒，臨終揭露自己是毒殺喬佛里的真兇，要他轉告瑟曦，這一步影響了後續的走向。",["char:jaime","char:cersei","char:joffrey","term:highgarden"]]
  ],
 "olyvar":[
  [3,5,"小指頭雇用的男妓，假扮洛拉斯的侍從接近他，事後得知洛拉斯將迎娶珊莎，隨即向小指頭回報，壞了提利爾家的聯姻盤算。",["char:loras","char:sansa","char:littlefinger","house:tyrell","term:kings-landing"]],
@@ -1298,7 +1298,7 @@ var BIO={
  [5,1,"與洛拉斯維持往來，兩人談起遠走多恩的可能；瑪格麗突然闖入，催洛拉斯赴宴並把他打發離開。",["char:loras","char:margaery","term:dorne","term:kings-landing"]],
  [5,3,"在妓院扮成天父招待總主教，麻雀教團突然闖入抓人，他搬出小指頭的名號制止，反被打了一巴掌、扯掉假鬍子。",["char:littlefinger","term:faith-militant","term:kings-landing"]],
  [5,4,"信仰武裝再次衝進妓院砸場，他試圖阻攔仍被打倒，眼看同伴被拖走、客人遭襲，只能逃離現場。",["char:marei","term:faith-militant","term:kings-landing"]],
- [5,6,"被傳喚到洛拉斯的宗教聽證會作證，坦承兩人的關係並說出洛拉斯身上的胎記，證詞導致洛拉斯與瑪格麗雙雙被捕。",["char:loras","char:margaery","char:sparrow","term:faith-militant","term:kings-landing"]],
+ [5,6,"被傳喚到洛拉斯的宗教聽證會作證，坦承兩人的關係並說出洛拉斯身上的胎記，證詞導致洛拉斯與瑪格麗雙雙被捕。",["char:loras","char:margaery","char:sparrow","term:faith-militant","term:kings-landing"]]
  ],
 "osha":[
  [1,6,"自由民女子，襲擊布蘭一行失敗被俘，為活命求饒，被帶回臨冬城當僕人，警告眾人異鬼將至。",["char:bran","char:robb","term:free-folk","term:white-walkers"]],
@@ -1316,7 +1316,7 @@ var BIO={
  [3,7,"反對帶布蘭越過長城，講述自己丈夫死後變成屍鬼的經歷，警告北方只有死亡。",["char:bran","term:wights","term:free-folk","term:the-wall"]],
  [3,9,"受布蘭之託帶瑞肯前往最後的壁爐城投靠安柏家，與布蘭一行在塔樓外含淚道別。",["char:rickon","char:bran","house:stark"]],
  [6,3,"與瑞肯一同被安柏家交給拉姆斯，關進臨冬城地牢；她多年保護瑞肯，如今兩人都成了波頓家的人質。",["char:rickon","char:ramsay","term:winterfell"]],
- [6,4,"在臨冬城假意勾引拉姆斯想奪刀刺殺他，卻被識破反殺；她保護瑞肯多年，最後死在波頓家手中。",["char:ramsay","char:rickon","term:winterfell"]],
+ [6,4,"在臨冬城假意勾引拉姆斯想奪刀刺殺他，卻被識破反殺；她保護瑞肯多年，最後死在波頓家手中。",["char:ramsay","char:rickon","term:winterfell"]]
  ],
 "podrick":[
  [2,3,"提利昂的侍從波德瑞克·派恩在君臨侍奉主人，笨拙卻忠心，開始學習宮廷生存之道，身處亂局之中，其已難以再置身事外。",["char:tyrion","term:kings-landing"]],
@@ -1329,7 +1329,7 @@ var BIO={
  [4,3,"探望獄中的提利昂，坦承有人收買他作偽證被他拒絕，奉命離開君臨卻放心不下主人。",["char:tyrion","term:kings-landing","house:court"]],
  [4,4,"被詹姆派去做布蕾妮的侍從，帶著提利昂送的斧頭離開君臨，踏上尋找珊莎之路。",["char:brienne","char:tyrion","term:kings-landing"]],
  [4,5,"跟隨布蕾妮尋找珊莎，烤兔子燒焦、騎馬笨拙，卻坦承曾為救提利昂殺死御林鐵衛。",["char:brienne","char:tyrion","term:kingsguard"]],
- [4,7,"陪布蕾妮在旅店打聽消息，認出熱派提到的艾莉亞，建議往艾林谷尋找史塔克女兒。",["char:brienne","char:arya","term:the-vale"]],
+ [4,7,"陪布蕾妮在旅店打聽消息，認出熱派提到的艾莉亞，建議往艾林谷尋找史塔克女兒。",["char:brienne","char:arya","term:the-vale","char:hotpie"]],
  [4,10,"陪布蕾妮尋找史塔克女兒，認出獵狗與艾莉亞，在決鬥後跟著主人繼續追尋。",["char:brienne","char:arya","term:the-vale"]],
  [5,2,"在旅店先認出小指頭與珊莎，提醒布蕾妮上前相認；混戰中他險些喪命，被布蕾妮救下後繼續陪她追蹤。",["char:brienne","char:sansa","char:littlefinger"]],
  [5,3,"跟著布蕾妮北上學劍，坦承自己因替提利昂效忠才被追殺；他笨拙卻忠心，決心成為配得上她的侍從。",["char:brienne","char:tyrion"]],
@@ -1348,7 +1348,7 @@ var BIO={
  [8,2,"夜裡圍爐為眾人唱起古老的歌謠，陪布蕾妮見證她受封騎士的時刻，這也讓各方關係更加緊張。",["char:brienne","char:jaime","term:winterfell"]],
  [8,3,"跟隨布蕾妮在城外迎戰屍鬼，奮力揮劍，在混戰中活了下來，這場與死者的戰爭沒有退路。",["char:brienne","term:wights","term:winterfell"]],
  [8,4,"在慶功宴上與眾人同樂，陪布蕾妮度過戰後短暫的平靜，留在臨冬城，戰後的臨冬城逐漸恢復平靜。",["char:brienne","term:winterfell","house:stark"]],
- [8,6,"成為御林鐵衛的一員，陪布蘭出席御前會議，推著國王的輪椅進出議事廳，這一步影響了後續的走向。",["char:brienne","char:bran","term:kingsguard","term:small-council"]],
+ [8,6,"成為御林鐵衛的一員，陪布蘭出席御前會議，推著國王的輪椅進出議事廳，這一步影響了後續的走向。",["char:brienne","char:bran","term:kingsguard","term:small-council"]]
  ],
 "pycelle":[
  [1,3,"君臨大學士，參加御前會議，向艾德說明王室財務與瓊恩·艾林之死的表面情況，其在眾人心中的分量也悄然變得不同。",["char:ned","char:jonarryn","term:small-council","term:maesters"]],
@@ -1365,8 +1365,8 @@ var BIO={
  [4,2,"出席王室婚宴，以大學士身分在場，國王中毒時被瑟曦呼來救治卻已回天乏術。",["char:joffrey","char:cersei","term:maesters"]],
  [4,6,"在審判中作證，展示提利昂曾取用的毒藥，附和瑟曦指控他謀殺喬佛里。",["char:tyrion","char:cersei","term:maesters"]],
  [5,2,"在君臨御前會議上反對科本這名被除名的學士入閣，卻被瑟曦當眾壓下，顯示太后正把朝政牢牢抓在自己手裡。",["char:cersei","char:qyburn","term:maesters","term:small-council"]],
- [6,3,"在御前會議上與凱馮一同冷落瑟曦與詹姆，站在教會與提利爾家一邊，顯示朝臣已不再畏懼太后。",["char:cersei","char:jaime","term:maesters","term:small-council"]],
- [6,10,"在紅堡被科本的小小鳥們圍殺，死於自己輕視的對手之手；君臨學士的時代隨大聖堂爆炸一同結束。",["char:qyburn","term:maesters","term:kings-landing","term:red-keep"]],
+ [6,3,"在御前會議上與凱馮一同冷落瑟曦與詹姆，站在教會與提利爾家一邊，顯示朝臣已不再畏懼太后。",["char:cersei","char:jaime","term:maesters","term:small-council","char:kevan"]],
+ [6,10,"在紅堡被科本的小小鳥們圍殺，死於自己輕視的對手之手；君臨學士的時代隨大聖堂爆炸一同結束。",["char:qyburn","term:maesters","term:kings-landing","term:red-keep"]]
  ],
 "qyburn":[
  [3,5,"在赫倫堡替詹姆清理斷手傷口，這名被學城除名的前學士手法大膽，引起詹姆注意。",["char:jaime","term:maesters","house:court","term:harrenhal"]],
@@ -1374,7 +1374,7 @@ var BIO={
  [3,10,"隨詹姆抵達君臨，以治療斷手的功勞尋求進宮效命，逐漸接近蘭尼斯特家的權力核心。",["char:jaime","term:maesters","term:kings-landing"]],
  [4,10,"受瑟曦之命救治中毒的魔山，警告療法會改變他，開始以禁忌醫術進行改造。",["char:cersei","char:mountain","term:maesters"]],
  [5,2,"在君臨被瑟曦任命為情報主管，取代瓦里斯的位置；他也繼續在地窖裡照料那具被他「救治」的龐大身軀。",["char:cersei","char:varys","term:small-council","term:kings-landing"]],
- [5,8,"探望地牢中的瑟曦，報告凱馮已接任國王之手、朝政不再聽她指揮；他也暗示自己準備的「作品」即將完成。",["char:cersei","term:hand-of-the-king"]],
+ [5,8,"探望地牢中的瑟曦，報告凱馮已接任國王之手、朝政不再聽她指揮；他也暗示自己準備的「作品」即將完成。",["char:cersei","term:hand-of-the-king","char:kevan"]],
  [5,10,"在紅堡迎回遊街後的瑟曦，獻上由他改造、誓死效忠的御林鐵衛「魔山」，成為太后復仇的新武器。",["char:cersei","char:mountain","term:kingsguard","term:red-keep"]],
  [6,3,"在紅堡接手瓦里斯的小小鳥情報網，替瑟曦蒐集各地消息；他也繼續照料魔山這具活武器。",["char:cersei","char:mountain","term:red-keep"]],
  [6,8,"向瑟曦報告查證了她所說的「傳言」屬實，暗示紅堡地下的野火儲備可用；這成為太后反擊教會的關鍵。",["char:cersei","term:wildfire","term:red-keep"]],
@@ -1386,31 +1386,31 @@ var BIO={
  [7,7,"在龍穴撿起屍鬼仍在動彈的斷手研究，陪瑟曦謀劃假停戰的後續安排，各方勢力都在盤算下一步。",["char:cersei","term:wights","term:kings-landing","term:dragons"]],
  [8,1,"向瑟曦報告長城陷落的消息，又找上波隆，轉達女王要他北上刺殺詹姆與提利昂的命令，局勢也因此出現新的轉折。",["char:cersei","char:bronn","term:kings-landing","term:the-wall"]],
  [8,4,"在君臨城外與提利昂談判傳話，要求丹妮莉絲投降，協助瑟曦拖延時間，都城上下都籠罩在戰雲之下。",["char:cersei","char:tyrion","term:kings-landing"]],
- [8,5,"勸瑟曦撤離紅堡，途中被魔山隨手摔死，死在自己改造的怪物手中，這一步影響了後續的走向。",["char:cersei","char:mountain","term:kings-landing","term:red-keep"]],
+ [8,5,"勸瑟曦撤離紅堡，途中被魔山隨手摔死，死在自己改造的怪物手中，這一步影響了後續的走向。",["char:cersei","char:mountain","term:kings-landing","term:red-keep"]]
  ],
 "ramsay":[
  [3,10,"向席恩表明身分，寄出他的斷肢向巴隆示威，要求鐵民撤出北境，享受折磨俘虜的樂趣。",["char:theon","char:balon","house:bolton"]],
  [4,2,"在恐怖堡獵殺女子取樂，向父親展示已被馴服的席恩，命他替自己刮鬍子證明忠誠。",["char:roose","char:theon","house:bolton","term:dreadfort"]],
  [4,6,"擊退雅拉的營救後獎勵席恩，命他假扮席恩·葛雷喬伊去勸降卡林灣的鐵民。",["char:theon","char:yara","house:bolton","term:moat-cailin"]],
  [4,8,"命席恩假扮自己勸降卡林灣鐵民，事成後違約剝皮屠殺降兵，被盧斯正式承認為波頓之子。",["char:theon","char:roose","house:bolton","term:moat-cailin"]],
- [5,3,"在臨冬城見到未婚妻珊莎，表面收斂乖順；他身邊的情婦米蘭達卻對這樁婚事充滿嫉妒，暗中盯著珊莎。",["char:sansa","char:roose","term:winterfell"]],
+ [5,3,"在臨冬城見到未婚妻珊莎，表面收斂乖順；他身邊的情婦米蘭達卻對這樁婚事充滿嫉妒，暗中盯著珊莎。",["char:sansa","char:roose","term:winterfell","char:myranda"]],
  [5,5,"在臨冬城晚宴上刻意讓席恩向珊莎道歉取樂，又宣布自己將與珊莎成婚；他享受操控兩人恐懼的快感。",["char:sansa","char:theon","term:winterfell"]],
  [5,6,"在臨冬城娶珊莎為妻，新婚夜當著席恩的面性侵她，以羞辱與恐懼確立支配；他把史塔克家的女兒當戰利品。",["char:sansa","char:theon","term:winterfell"]],
  [5,7,"得知珊莎求救計畫後，剝皮處死替她傳話的老僕人，並把屍體展示給她看，警告她臨冬城內無人能救她。",["char:sansa","char:theon","term:winterfell"]],
  [5,8,"向盧斯提議只帶二十人夜襲史坦尼斯軍營，燒糧草與攻城器械；他想用奇襲證明自己配得上波頓家繼承人的位置。",["char:roose","char:stannis","house:bolton"]],
  [5,9,"率二十人夜襲史坦尼斯軍營，燒毀糧草、攻城器械並殺死大批戰馬，讓被暴雪困住的敵軍陷入絕境。",["char:stannis","house:bolton"]],
  [5,10,"在戰場上虐殺史坦尼斯的傷兵取樂，回到臨冬城卻發現珊莎與席恩已逃走；他失去鞏固北境的關鍵棋子。",["char:sansa","char:theon","term:winterfell"]],
- [6,1,"在臨冬城為死去的情婦米蘭達哀悼片刻便下令餵狗，隨即派兵追捕逃走的珊莎與席恩，要奪回鞏固北境的妻子。",["char:sansa","char:theon","term:winterfell"]],
+ [6,1,"在臨冬城為死去的情婦米蘭達哀悼片刻便下令餵狗，隨即派兵追捕逃走的珊莎與席恩，要奪回鞏固北境的妻子。",["char:sansa","char:theon","term:winterfell","char:myranda"]],
  [6,2,"得知繼母產子後刺殺父親盧斯，又把繼母與嬰兒餵給獵犬，徹底奪取波頓家與北境統治權。",["char:roose","house:bolton","term:winterfell"]],
  [6,3,"在臨冬城接待安柏家來使，對方獻上瑞肯、歐莎與冰原狼頭顱為禮；他得到史塔克家最後的男丁作人質。",["char:rickon","char:osha","term:direwolves","term:winterfell"]],
  [6,4,"在臨冬城殺死試圖刺殺他的歐莎，隨後寫信威脅瓊恩交出珊莎，否則將虐殺瑞肯，挑起北境決戰。",["char:osha","char:jon","char:rickon","term:winterfell"]],
- [6,9,"在決戰前當著瓊恩面射殺瑞肯，戰敗逃回臨冬城被俘；夜裡他被珊莎放出的獵犬活活咬死。",["char:rickon","char:sansa","term:winterfell"]],
+ [6,9,"在決戰前當著瓊恩面射殺瑞肯，戰敗逃回臨冬城被俘；夜裡他被珊莎放出的獵犬活活咬死。",["char:rickon","char:sansa","term:winterfell"]]
  ],
 "raven":[
  [4,10,"在樹根洞穴中接見布蘭，告訴他雖不能再走路，卻能學會飛翔，傳承三眼烏鴉之力。",["char:bran","term:three-eyed-raven","term:weirwood"]],
  [6,2,"帶布蘭在幻象中觀看過去，警告他沉溺往事會迷失自我；他要布蘭學會看見一切，卻不能停留在過去。",["char:bran","term:three-eyed-raven","term:wargs"]],
  [6,3,"帶布蘭觀看極樂塔之戰，及時把他拉出幻象，警告他若停留太久將永遠迷失；他催促布蘭盡快學會一切。",["char:bran","char:ned","term:three-eyed-raven","term:tower-of-joy"]],
- [6,5,"把畢生記憶傳給布蘭後，在洞穴遭夜王襲擊時被殺；他死前告訴布蘭，現在布蘭就是三眼烏鴉了。",["char:bran","char:nightking","term:three-eyed-raven","term:night-king"]],
+ [6,5,"把畢生記憶傳給布蘭後，在洞穴遭夜王襲擊時被殺；他死前告訴布蘭，現在布蘭就是三眼烏鴉了。",["char:bran","char:nightking","term:three-eyed-raven","term:night-king"]]
  ],
 "renly":[
  [1,3,"勞勃幼弟、御前會議律政大臣，參加會議討論王室開支，對兄長的揮霍與比武大會頗有微詞。",["char:robert","term:small-council","term:kings-landing"]],
@@ -1420,10 +1420,10 @@ var BIO={
  [1,7,"勞勃臨終前勸艾德先發制人奪權被拒，政變前夜率人離開君臨，避開瑟曦的清洗，其在眾人心中的分量也悄然變得不同。",["char:ned","char:cersei","term:kings-landing"]],
  [2,3,"自立為王迎娶瑪格麗，與洛拉斯保持私情，拒絕向兄長史坦尼斯臣服，準備與蘭尼斯特決戰。",["char:margaery","char:loras","char:stannis"]],
  [2,4,"與兄長史坦尼斯陣前談判破裂，拒絕臣服，約定翌日決戰，對自己的兵力優勢信心十足，這場風波也讓其更清楚權力背後的代價。",["char:stannis","char:catelyn","char:margaery"]],
- [2,5,"在營帳中被梅莉珊卓的暗影刺客殺死，決戰前夕暴斃，布蕾妮與凱特琳被誣陷為兇手，這一切讓其與原本的生活漸行漸遠。",["char:melisandre","char:brienne","char:catelyn"]],
+ [2,5,"在營帳中被梅莉珊卓的暗影刺客殺死，決戰前夕暴斃，布蕾妮與凱特琳被誣陷為兇手，這一切讓其與原本的生活漸行漸遠。",["char:melisandre","char:brienne","char:catelyn"]]
  ],
 "rhaegar":[
- [7,7,"在布蘭的幻象中與萊安娜私下成婚，證明兩人並非私奔，瓊恩是婚生子而非私生子，這一步影響了後續的走向。",["char:lyanna","char:jon","house:targaryen"]],
+ [7,7,"在布蘭的幻象中與萊安娜私下成婚，證明兩人並非私奔，瓊恩是婚生子而非私生子，這一步影響了後續的走向。",["char:lyanna","char:jon","house:targaryen"]]
  ],
 "rickon":[
  [1,1,"身為史塔克家幼子，在臨冬城迎接王室，也分得一隻冰原狼幼崽毛毛狗，尚不懂大人間的危機。",["house:stark","term:direwolves","term:winterfell"]],
@@ -1440,7 +1440,7 @@ var BIO={
  [3,7,"跟著布蘭一行北行，聽歐莎說起長城以北的可怕，抱緊毛毛狗，不願與哥哥分開。",["char:bran","char:osha","term:direwolves","term:the-wall"]],
  [3,9,"被安排與歐莎前往最後的壁爐城避難，不捨與布蘭分開，抱著毛毛狗踏上另一條逃亡路。",["char:osha","char:bran","term:direwolves"]],
  [6,3,"被安柏家背叛交給拉姆斯，帶進臨冬城成為人質；他與歐莎多年躲藏的生活，就此落入波頓家手中。",["char:ramsay","char:osha","term:winterfell"]],
- [6,9,"被拉姆斯放出後朝瓊恩方向狂奔，在即將獲救時被一箭射穿胸膛，死在兄長面前，史塔克家再失一子。",["char:ramsay","char:jon","house:stark"]],
+ [6,9,"被拉姆斯放出後朝瓊恩方向狂奔，在即將獲救時被一箭射穿胸膛，死在兄長面前，史塔克家再失一子。",["char:ramsay","char:jon","house:stark"]]
  ],
 "robb":[
  [1,1,"陪父親處決逃兵並收養冰原狼灰風，在王室宴會上與喬佛里暗自較勁，仍是臨冬城繼承人的位置。",["char:ned","char:joffrey","term:direwolves","term:winterfell"]],
@@ -1461,10 +1461,10 @@ var BIO={
  [3,1,"率軍抵達被蘭尼斯特棄守的赫倫堡，見滿地被屠殺的俘虜，命盧斯·波頓駐守並追捕詹姆，自己繼續南征。",["char:roose","char:jaime","house:stark","term:harrenhal"]],
  [3,2,"行軍途中得知臨冬城被焚、布蘭與瑞肯據傳已死，又聞外祖父病逝，決定率軍轉往奔流城奔喪。",["char:catelyn","term:winterfell","house:stark","term:riverrun"]],
  [3,3,"抵達奔流城參加外祖父霍斯特的葬禮，面對艾德慕射箭點火屢屢失手的尷尬，仍努力維繫軍心。",["char:catelyn","char:edmure","house:tully","term:riverrun"]],
- [3,5,"在奔流城處決殺害蘭尼斯特俘虜的卡史塔克，導致卡史塔克家撤軍，決定回頭向佛雷家求和。",["char:catelyn","char:walder","house:stark","term:riverrun"]],
+ [3,5,"在奔流城處決殺害蘭尼斯特俘虜的卡史塔克，導致卡史塔克家撤軍，決定回頭向佛雷家求和。",["char:catelyn","char:walder","house:stark","term:riverrun","char:rickard"]],
  [3,6,"在奔流城接見佛雷使者，同意親自向瓦德道歉並讓艾德慕迎娶佛雷之女，以重修同盟。",["char:walder","char:edmure","house:frey","term:riverrun"]],
  [3,7,"在行軍營帳中得知泰莉莎懷孕，喜出望外，與她談起孩子名字，也更堅定要贏得戰爭。",["char:talisa","house:stark","house:frey"]],
- [3,9,"抵達孿河城向瓦德道歉，參加艾德慕婚宴時遭佛雷與波頓背叛，中箭後被盧斯親手刺死。",["char:walder","char:roose","term:red-wedding","term:the-twins"]],
+ [3,9,"抵達孿河城向瓦德道歉，參加艾德慕婚宴時遭佛雷與波頓背叛，中箭後被盧斯親手刺死。",["char:walder","char:roose","term:red-wedding","term:the-twins"]]
  ],
 "robert":[
  [1,1,"國王親赴臨冬城，先到地窖悼念亡故未婚妻萊安娜，再請摯友艾德出任國王之手，並提議兩家聯姻。",["char:ned","char:lyanna","char:sansa","term:hand-of-the-king"]],
@@ -1473,7 +1473,7 @@ var BIO={
  [1,4,"在比武大會上醉醺醺想親自下場，被艾德勸阻；他對治國毫無興趣，只懷念當年征戰，眾人對其立場的判斷也因此開始動搖。",["char:ned","term:kings-landing"]],
  [1,5,"在御前會議下令刺殺懷孕的丹妮莉絲，與艾德決裂；私下向瑟曦承認自己對治國與婚姻的疲憊。",["char:ned","char:dany","char:cersei","term:small-council"]],
  [1,6,"出城狩獵前復任艾德為國王之手，要他代管朝政；獵場上與藍禮爭吵，仍沉溺酒與舊日榮光。",["char:ned","char:renly","term:hand-of-the-king"]],
- [1,7,"狩獵被野豬重傷，臨終取消刺殺丹妮莉絲的命令，託付艾德攝政，隨後傷重身亡，這一切讓其與原本的生活漸行漸遠。",["char:ned","char:dany","term:iron-throne"]],
+ [1,7,"狩獵被野豬重傷，臨終取消刺殺丹妮莉絲的命令，託付艾德攝政，隨後傷重身亡，這一切讓其與原本的生活漸行漸遠。",["char:ned","char:dany","term:iron-throne"]]
  ],
 "robin":[
  [1,5,"萊莎之子、艾林谷少主，體弱被母親溺愛，在鷹巢城大廳吵著要看提利昂「飛」下月門，眾人對其立場的判斷也因此開始動搖。",["char:lysa","char:tyrion","term:the-vale","term:eyrie"]],
@@ -1484,13 +1484,13 @@ var BIO={
  [4,8,"在鷹巢城喪母後由小指頭監護，對母親之死似懂非懂，繼續被當作艾林谷的傀儡少主。",["char:littlefinger","char:sansa","term:the-vale","term:eyrie"]],
  [5,1,"在艾林谷被小指頭託付給羅伊斯家管教，體弱任性的少主第一次離開母親生前的庇護，開始接受領主應有的訓練。",["char:littlefinger","house:arryn","term:the-vale"]],
  [6,4,"在艾林谷被小指頭哄著下令騎士北上，名義上救援表姊珊莎；年幼的領主成了小指頭調兵的藉口。",["char:littlefinger","char:sansa","house:arryn"]],
- [8,6,"赴君臨參加領主會議，代表艾林谷表態支持推舉布蘭為王，模樣已長大成人，都城上下都籠罩在戰雲之下。",["house:arryn","char:bran","term:the-vale","term:kings-landing"]],
+ [8,6,"赴君臨參加領主會議，代表艾林谷表態支持推舉布蘭為王，模樣已長大成人，都城上下都籠罩在戰雲之下。",["house:arryn","char:bran","term:the-vale","term:kings-landing"]]
  ],
 "rodrik":[
  [1,1,"臨冬城武術教頭，指導布蘭射箭與孩子們習武，王室到訪期間負責城中防務與禮儀，其與盟友之間的信任也受到考驗。",["char:bran","term:winterfell","house:stark"]],
  [1,5,"陪凱特琳押送提利昂前往鷹巢城，途中與山地氏族交戰，忠心護衛夫人抵達艾林谷，身處亂局之中，其已難以再置身事外。",["char:catelyn","char:tyrion","term:the-vale","term:eyrie"]],
  [2,5,"奉布蘭之命率臨冬城守軍馳援托倫方場，城堡只剩老弱，埋下被偷襲的危機，其在眾人心中的分量也悄然變得不同。",["char:bran","term:winterfell"]],
- [2,6,"率軍回援臨冬城被俘，拒絕向席恩效忠，當眾被處決，臨冬城武術教頭壯烈而死，其命運就此與這場紛爭綁得更緊。",["char:theon","char:bran","term:winterfell"]],
+ [2,6,"率軍回援臨冬城被俘，拒絕向席恩效忠，當眾被處決，臨冬城武術教頭壯烈而死，其命運就此與這場紛爭綁得更緊。",["char:theon","char:bran","term:winterfell"]]
  ],
 "roose":[
  [2,4,"恐怖堡公爵盧斯·波頓作為羅柏封臣獻策，建議以嚴刑逼供獲取情報，手段冷酷令羅柏不悅。",["char:robb","house:bolton","term:dreadfort"]],
@@ -1499,7 +1499,7 @@ var BIO={
  [3,1,"在赫倫堡受羅柏之命留守城堡並搜捕逃走的詹姆，表面恭順地接下任務，繼續留在北境軍中。",["char:robb","char:jaime","house:bolton","term:harrenhal"]],
  [3,5,"在赫倫堡接待斷手的詹姆與布蕾妮，試探詹姆對羅柏的態度，盤算如何處置這名貴重俘虜。",["char:jaime","char:brienne","house:bolton","term:harrenhal"]],
  [3,6,"在赫倫堡宴請詹姆與布蕾妮，同意放詹姆回君臨換取泰溫好感，卻扣下布蕾妮不放。",["char:jaime","char:brienne","house:bolton","term:harrenhal"]],
- [3,7,"離開赫倫堡前往孿河城參加婚禮，把布蕾妮交給洛克處置，自己先行北上。",["char:walder","char:brienne","house:bolton","term:harrenhal"]],
+ [3,7,"離開赫倫堡前往孿河城參加婚禮，把布蕾妮交給洛克處置，自己先行北上。",["char:walder","char:brienne","house:bolton","term:harrenhal","char:locke"]],
  [3,9,"在孿河城婚宴上與瓦德聯手背叛羅柏，親手刺死北境之王，向蘭尼斯特家獻上投名狀。",["char:robb","char:walder","term:red-wedding","term:the-twins"]],
  [3,10,"在孿河城向瓦德解釋與蘭尼斯特的交易，受封北境守護，準備帶新婚妻子返回恐怖堡。",["char:walder","char:tywin","house:bolton","term:the-twins"]],
  [4,2,"帶新婚妻子回到恐怖堡，斥責拉姆斯折磨席恩毀了人質價值，命他奪回卡林灣證明自己。",["char:ramsay","char:theon","house:bolton","term:dreadfort"]],
@@ -1510,7 +1510,7 @@ var BIO={
  [5,8,"在臨冬城採守勢等待史坦尼斯被暴雪拖垮，同意拉姆斯的夜襲計畫；他提醒兒子，北境諸侯的忠誠並不牢靠。",["char:ramsay","char:stannis","term:winterfell"]],
  [5,10,"在臨冬城輕鬆擊潰史坦尼斯殘軍，警告拉姆斯若讓珊莎逃走，波頓家將失去北境諸侯支持的正當性。",["char:ramsay","char:sansa","house:bolton","term:winterfell"]],
  [6,1,"警告拉姆斯放走珊莎將招致蘭尼斯特家報復、北境諸侯離心，若生不出繼承人，波頓家的地位隨時不保。",["char:ramsay","char:sansa","house:bolton"]],
- [6,2,"妻子產下男嬰後，在臨冬城被拉姆斯一刀刺死；他警告兒子的瘋狂會毀掉波頓家，卻死在自己培養的怪物手裡。",["char:ramsay","house:bolton","term:winterfell"]],
+ [6,2,"妻子產下男嬰後，在臨冬城被拉姆斯一刀刺死；他警告兒子的瘋狂會毀掉波頓家，卻死在自己培養的怪物手裡。",["char:ramsay","house:bolton","term:winterfell"]]
  ],
 "ros":[
  [1,1,"臨冬城外小鎮的妓女，在妓院招待剛抵達的提利昂，言談間透露妓院早已得知他要來；詹姆隨後闖入催他赴宴。",["char:tyrion","char:jaime","term:winterfell"]],
@@ -1526,7 +1526,7 @@ var BIO={
  [3,1,"協助小指頭打理妓院事務，在碼頭遇見雪伊，提醒她留意小指頭對珊莎的企圖，並談起珊莎出生那天臨冬城鐘聲齊鳴。",["char:littlefinger","char:shae","char:sansa","term:winterfell","term:kings-landing"]],
  [3,3,"在妓院協助提利昂與小指頭交接財政紀錄，順手調笑侍從波德瑞克；事後對波德瑞克讓妓女拒收報酬一事嘖嘖稱奇。",["char:tyrion","char:littlefinger","char:podrick","term:kings-landing"]],
  [3,4,"定期向瓦里斯回報小指頭的動向，憑識字之便看出他出航艾林谷的船上備了兩張羽毛床，推斷他打算帶珊莎同行。",["char:varys","char:littlefinger","char:sansa","term:the-vale","term:kings-landing"]],
- [3,6,"監視小指頭一事敗露，被小指頭交給喬佛里，遭綁在床架上以弩箭射殺；小指頭以她的死向瓦里斯示威。",["char:littlefinger","char:joffrey","char:varys","term:kings-landing"]],
+ [3,6,"監視小指頭一事敗露，被小指頭交給喬佛里，遭綁在床架上以弩箭射殺；小指頭以她的死向瓦里斯示威。",["char:littlefinger","char:joffrey","char:varys","term:kings-landing"]]
  ],
 "sam":[
  [1,4,"山姆威爾·塔利被父親送來長城，新兵訓練中膽小怕事，受瓊恩保護，坦承自己害怕一切。",["char:jon","char:thorne","term:castle-black","term:the-wall"]],
@@ -1557,7 +1557,7 @@ var BIO={
  [4,10,"在黑城堡與吉莉重逢，替瓊恩出城談判擔心，記錄戰死弟兄的事蹟，感情更進一步。",["char:gilly","char:jon","term:castle-black"]],
  [5,1,"在黑城堡看著曼斯被處刑，與瓊恩談起守夜人選舉將至；他擔心艾里沙·索恩當上總司令後，兩人都不會有好日子。",["char:jon","char:thorne","term:nights-watch","term:castle-black"]],
  [5,2,"在黑城堡總司令選舉中公開提名瓊恩，指出他曾多次救下弟兄性命；這番話扭轉局勢，讓瓊恩最後險勝艾里沙。",["char:jon","char:thorne","term:nights-watch","term:castle-black"]],
- [5,3,"在黑城堡替瓊恩處理文書，眼看他斬首抗命的傑諾斯；他明白好友已真正扛起總司令的責任，不再只是少年。",["char:jon","term:nights-watch","term:castle-black"]],
+ [5,3,"在黑城堡替瓊恩處理文書，眼看他斬首抗命的傑諾斯；他明白好友已真正扛起總司令的責任，不再只是少年。",["char:jon","term:nights-watch","term:castle-black","char:janos"]],
  [5,5,"在黑城堡替瓊恩查閱古籍尋找對付異鬼的方法，談起龍晶與瓦雷利亞鋼；他也擔心伊蒙學士的身體日漸衰弱。",["char:jon","char:aemon","term:dragonglass","term:valyrian-steel"]],
  [5,7,"在黑城堡送別瓊恩後，守著病逝的伊蒙學士；夜裡他挺身保護被弟兄騷擾的吉莉，兩人關係更進一步。",["char:aemon","char:gilly","term:castle-black"]],
  [5,9,"在黑城堡迎回瓊恩與自由民，聽他講述艱難堡的慘敗；他明白人類若不團結，長夜來臨時無人能倖免。",["char:jon","term:long-night","term:white-walkers","term:castle-black"]],
@@ -1574,7 +1574,7 @@ var BIO={
  [8,2,"把塔利家的瓦雷利亞鋼劍碎心送給喬拉，感謝他父親生前的教導，自己也堅持上戰場，局勢也因此出現新的轉折。",["char:jorah","char:jeor","term:valyrian-steel","term:heartsbane"]],
  [8,3,"在戰場上被屍鬼撲倒，靠同伴救援才活命，退入城內後仍握著龍晶匕首苦撐，眾人只能拚死守住陣地。",["char:jon","term:dragonglass","term:wights","term:dragons"]],
  [8,4,"向瓊恩道別，透露吉莉懷孕的消息，留在臨冬城，不再隨軍南下，這也讓臨冬城的局勢更加微妙。",["char:jon","char:gilly","term:winterfell"]],
- [8,6,"赴君臨參加領主會議，提議由百姓選王被眾人嘲笑，後出任布蘭的大學士，帶來新寫的編年史。",["char:bran","char:tyrion","term:maesters","term:kings-landing"]],
+ [8,6,"赴君臨參加領主會議，提議由百姓選王被眾人嘲笑，後出任布蘭的大學士，帶來新寫的編年史。",["char:bran","char:tyrion","term:maesters","term:kings-landing"]]
  ],
 "sansa":[
  [1,1,"在臨冬城迎接王室，對喬佛里一見傾心，盼著嫁入王室、離開北境前往君臨，收養冰原狼淑女。",["char:joffrey","term:kings-landing","term:direwolves","term:winterfell"]],
@@ -1586,7 +1586,7 @@ var BIO={
  [1,8,"被瑟曦逼寫信勸羅柏臣服，隨後在王座廳向喬佛里求情饒父親一命，喬佛里表面答應給予寬恕。",["char:cersei","char:joffrey","char:ned"]],
  [1,9,"在聖堂前看著父親認罪求饒，喬佛里下令斬首時她崩潰尖叫，被獵狗攔住，親眼目睹父親死亡。",["char:ned","char:joffrey","char:hound"]],
  [1,10,"被喬佛里帶到城牆看父親與家臣的頭顱，險些把他推下城牆被獵狗攔住，淪為君臨人質，其心中的不安隨著局勢升溫而加深。",["char:joffrey","char:ned","char:hound","term:kings-landing"]],
- [2,1,"在君臨如履薄冰，命名日上巧言救下唐托斯一命，學會以順從掩飾對喬佛里的恐懼與恨意。",["char:joffrey","term:kings-landing"]],
+ [2,1,"在君臨如履薄冰，命名日上巧言救下唐托斯一命，學會以順從掩飾對喬佛里的恐懼與恨意。",["char:joffrey","term:kings-landing","char:dontos"]],
  [2,3,"在君臨與瑟曦一家晚餐，雪伊成為她的侍女；她學會言不由衷地讚美喬佛里以求自保，其心中的不安隨著局勢升溫而加深。",["char:cersei","char:shae","char:joffrey","term:kings-landing"]],
  [2,4,"在王座廳被喬佛里命人當眾毆打羞辱，提利昂出面制止，她仍須強顏歡笑保命，往後的道路因此多了幾分難以預料的變數。",["char:joffrey","char:tyrion","char:hound"]],
  [2,6,"君臨暴動中與隊伍失散險遭強暴，獵狗及時趕到救她回紅堡，她對君臨的恐懼加深，未來的局勢將迫使其做出更艱難的抉擇。",["char:hound","char:joffrey","term:kings-landing","term:red-keep"]],
@@ -1603,8 +1603,8 @@ var BIO={
  [3,8,"被迫在君臨嫁給提利昂，婚禮上強忍淚水，洞房時聽他承諾尊重她的意願。",["char:tyrion","char:cersei","house:stark","term:kings-landing"]],
  [3,10,"得知母親與哥哥死於紅色婚禮，在君臨悲痛欲絕，拒絕提利昂的安慰，獨自承受喪親之痛。",["char:tyrion","term:red-wedding","house:stark","term:kings-landing"]],
  [4,1,"在君臨為紅色婚禮喪親而茶飯不思，拒絕提利昂的安慰，只想獨自待在神木林中。",["char:tyrion","term:red-wedding","house:stark","term:kings-landing"]],
- [4,2,"出席喬佛里婚宴被當眾嘲諷，國王中毒後被唐托斯爵士勸說趁亂離開現場。",["char:joffrey","char:tyrion","term:kings-landing"]],
- [4,3,"被唐托斯帶離婚宴乘船逃出君臨，發現幕後主使是小指頭，唐托斯隨即被滅口。",["char:littlefinger","term:kings-landing","house:stark"]],
+ [4,2,"出席喬佛里婚宴被當眾嘲諷，國王中毒後被唐托斯爵士勸說趁亂離開現場。",["char:joffrey","char:tyrion","term:kings-landing","char:dontos"]],
+ [4,3,"被唐托斯帶離婚宴乘船逃出君臨，發現幕後主使是小指頭，唐托斯隨即被滅口。",["char:littlefinger","term:kings-landing","house:stark","char:dontos"]],
  [4,4,"在船上得知自己項鍊藏毒、被小指頭利用毒殺喬佛里，震驚之餘只能跟他前往艾林谷。",["char:littlefinger","char:joffrey","term:the-vale"]],
  [4,5,"以小指頭姪女身分抵達鷹巢城，與萊莎姨媽重逢，被安排將嫁給表弟羅賓。",["char:lysa","char:robin","term:the-vale","term:eyrie"]],
  [4,7,"在鷹巢城庭院堆雪城堡被羅賓破壞，掌摑表弟，又被萊莎撞見小指頭吻她而險被推下月門。",["char:robin","char:lysa","term:the-vale","term:eyrie"]],
@@ -1617,7 +1617,7 @@ var BIO={
  [5,6,"在臨冬城被迫嫁給拉姆斯，新婚夜遭他性侵，還被迫讓席恩在旁觀看；她奪回故鄉的希望化為更深的囚禁。",["char:ramsay","char:theon","term:winterfell"]],
  [5,7,"在臨冬城被拉姆斯囚禁虐待，趁席恩送飯時求他去塔樓點蠟燭向布蕾妮求救；席恩卻轉頭向拉姆斯告密。",["char:theon","char:ramsay","char:brienne","term:winterfell"]],
  [5,8,"在臨冬城質問席恩為何告密，逼他承認布蘭與瑞肯其實沒死、當年燒的是農家男孩；這消息讓她重新燃起希望。",["char:theon","char:bran","char:rickon","term:winterfell"]],
- [5,10,"趁波頓軍出城時逃出房間求救未果，與席恩被米蘭達攔下；席恩出手相救後，兩人從臨冬城牆躍下逃亡。",["char:theon","char:ramsay","term:winterfell"]],
+ [5,10,"趁波頓軍出城時逃出房間求救未果，與席恩被米蘭達攔下；席恩出手相救後，兩人從臨冬城牆躍下逃亡。",["char:theon","char:ramsay","term:winterfell","char:myranda"]],
  [6,1,"與席恩在雪地逃亡被波頓士兵與獵犬追上，布蕾妮及時趕到解圍；她正式接受布蕾妮的效忠宣誓。",["char:theon","char:brienne","house:bolton"]],
  [6,2,"北上途中聽布蕾妮說艾莉亞還活著，燃起家人重聚的希望；她決定前往黑城堡投靠瓊恩，共同對抗拉姆斯。",["char:brienne","char:arya","char:jon","term:castle-black"]],
  [6,4,"抵達黑城堡與瓊恩重逢相擁，勸他率軍奪回臨冬城；收到拉姆斯威脅信後，她堅持北境必須由史塔克家奪回。",["char:jon","char:ramsay","term:winterfell","term:castle-black"]],
@@ -1636,7 +1636,7 @@ var BIO={
  [8,2,"在審判中與丹妮莉絲一同決定詹姆去留，接受布蕾妮的作保；她追問北境戰後能否保持獨立。",["char:dany","char:brienne","term:winterfell"]],
  [8,3,"在城牆上目送大軍迎戰，後躲入地窖安撫百姓，屍鬼闖入時與提利昂握緊匕首準備拚命，這場與死者的戰爭沒有退路。",["char:tyrion","char:arya","term:winterfell","term:wights"]],
  [8,4,"在慶功宴上與獵狗重逢，勸聯軍休整再南下被拒；她把瓊恩的身世秘密告訴提利昂，眾人的命運也隨之改變。",["char:hound","char:tyrion","char:jon"]],
- [8,6,"赴君臨參加領主會議，要求北境保持獨立，獲布蘭同意，回到臨冬城加冕為北境女王，北境自此成為獨立王國。",["char:bran","char:arya","term:winterfell","term:kings-landing"]],
+ [8,6,"赴君臨參加領主會議，要求北境保持獨立，獲布蘭同意，回到臨冬城加冕為北境女王，北境自此成為獨立王國。",["char:bran","char:arya","term:winterfell","term:kings-landing"]]
  ],
 "selyse":[
  [3,5,"在龍石島狂熱信奉光之王，對丈夫與梅莉珊卓的關係毫不在意，還把死產的兒子們泡在罐中保存。",["char:stannis","char:melisandre","term:rhllor","term:dragonstone"]],
@@ -1645,7 +1645,7 @@ var BIO={
  [5,4,"在黑城堡對希琳的疤痕與存在顯得冷淡疏離，把信仰光之王看得比母女情更重，與史坦尼斯的態度形成對比。",["char:shireen","char:stannis","term:rhllor","term:castle-black"]],
  [5,5,"隨軍離開黑城堡南下，對希琳依舊冷淡，只把希望寄託在光之王與丈夫的王業上，母女之間幾乎沒有溫情。",["char:stannis","char:shireen","term:rhllor","term:castle-black"]],
  [5,9,"起初同意獻祭女兒，火刑進行時卻崩潰衝上前想救人，被衛兵攔下；她只能眼睜睜看希琳被活活燒死。",["char:shireen","char:stannis","term:rhllor"]],
- [5,10,"在雪地軍營因希琳之死崩潰，上吊自盡；獻祭換來的融雪，卻讓史坦尼斯的軍隊人心渙散、半數逃亡。",["char:shireen","char:stannis"]],
+ [5,10,"在雪地軍營因希琳之死崩潰，上吊自盡；獻祭換來的融雪，卻讓史坦尼斯的軍隊人心渙散、半數逃亡。",["char:shireen","char:stannis"]]
  ],
 "shae":[
  [1,8,"營妓被波隆帶來陪提利昂，言談機靈不卑不亢，提利昂對她產生興趣，約定不談過去，周遭的目光與壓力隨之落到其身上。",["char:tyrion","char:bronn"]],
@@ -1668,7 +1668,7 @@ var BIO={
  [4,1,"在君臨與提利昂爭吵，抱怨他婚後疏遠自己，又被侍女撞見，兩人關係岌岌可危。",["char:tyrion","char:sansa","term:kings-landing"]],
  [4,2,"被提利昂以言語羞辱趕走，哭著乘船離開君臨前往潘托斯，以為他真的變了心。",["char:tyrion","term:kings-landing","house:court","term:pentos"]],
  [4,6,"在審判中作偽證指控提利昂與珊莎合謀殺喬佛里，聲稱自己只是被迫的妓女。",["char:tyrion","char:sansa","term:kings-landing"]],
- [4,10,"被發現躺在泰溫床上，與提利昂扭打時被他勒死，成為這場父子悲劇的犧牲者。",["char:tyrion","char:tywin","term:kings-landing"]],
+ [4,10,"被發現躺在泰溫床上，與提利昂扭打時被他勒死，成為這場父子悲劇的犧牲者。",["char:tyrion","char:tywin","term:kings-landing"]]
  ],
 "shireen":[
  [3,5,"偷偷溜進龍石島地牢探望戴佛斯，堅持要教這名洋蔥騎士讀書識字，兩人結下忘年之交。",["char:davos","char:stannis","term:dragonstone","term:dragons"]],
@@ -1680,13 +1680,13 @@ var BIO={
  [5,2,"在黑城堡教吉莉識字，談起臉上的灰鱗病疤；她與母親賽麗絲的冷淡形成對比，仍努力親近身邊的人。",["char:gilly","term:greyscale","char:selyse","term:castle-black"]],
  [5,4,"在黑城堡問父親是否羞於有她這個女兒，聽完史坦尼斯當年救她的故事後父女相擁，是她少有的溫暖時刻。",["char:stannis","term:greyscale","term:castle-black"]],
  [5,5,"隨父母大軍南征，途中仍想親近母親卻被冷落；她不知道梅莉珊卓正把她視為獻給光之王的祭品人選。",["char:selyse","char:melisandre","term:rhllor"]],
- [5,9,"被父親以「為王業犧牲」為由綁上火刑台，在哭喊父母中被活活燒死，成為獻給光之王的祭品。",["char:stannis","char:selyse","term:rhllor"]],
+ [5,9,"被父親以「為王業犧牲」為由綁上火刑台，在哭喊父母中被活活燒死，成為獻給光之王的祭品。",["char:stannis","char:selyse","term:rhllor"]]
  ],
 "sparrow":[
  [5,3,"在君臨貧民區施粥傳教，拒絕瑟曦的拉攏姿態卻接受其善意；他清廉謙卑的形象，讓麻雀教團聲勢迅速壯大。",["char:cersei","term:faith-militant","term:kings-landing"]],
  [5,4,"獲瑟曦任命為總主教並重建武裝教會，立刻派人逮捕洛拉斯、以七神律法整肅君臨，教會權力急速膨脹。",["char:cersei","char:loras","term:faith-militant","term:kings-landing"]],
  [5,6,"主持洛拉斯的審問，以證人證詞同時逮捕作偽證的瑪格麗；教會連王后都敢抓，君臨權力格局徹底改變。",["char:margaery","char:loras","term:faith-militant","term:kings-landing"]],
- [5,7,"拒絕奧蓮娜釋放洛拉斯與瑪格麗的要求，隨後憑藍賽爾的自白逮捕瑟曦，太后也被關進聖堂地牢。",["char:cersei","char:olenna","term:faith-militant"]],
+ [5,7,"拒絕奧蓮娜釋放洛拉斯與瑪格麗的要求，隨後憑藍賽爾的自白逮捕瑟曦，太后也被關進聖堂地牢。",["char:cersei","char:olenna","term:faith-militant","char:lancel"]],
  [5,10,"接受瑟曦的認罪與遊街贖罪，放她回紅堡候審；教會羞辱太后的場面，讓君臨百姓第一次看見王權低頭。",["char:cersei","term:faith-militant","term:kings-landing","term:red-keep"]],
  [6,2,"在聖堂警告詹姆，教會背後是千萬平民，貴族若與之為敵將自取滅亡；他的權勢已足以威脅王室。",["char:jaime","term:faith-militant"]],
  [6,3,"在君臨向托曼傳教，談母親與七神的慈愛，逐步影響年輕國王；他把教會的觸角伸進王室核心。",["char:tommen","term:faith-militant","term:kings-landing"]],
@@ -1694,7 +1694,7 @@ var BIO={
  [6,6,"成功讓瑪格麗懺悔、托曼與教會結盟，兵不血刃化解提利爾軍隊威脅；教會權勢達到頂峰。",["char:tommen","char:margaery","term:faith-militant"]],
  [6,7,"在君臨向瑪格麗施壓，要求她與托曼履行夫妻義務誕下繼承人，並暗示奧蓮娜若不懺悔將面臨審判。",["char:margaery","char:tommen","term:faith-militant","term:kings-landing"]],
  [6,8,"說服托曼廢除比武審判，讓瑟曦與洛拉斯只能接受教會審判；他一步步把王室逼入自己設定的規則。",["char:tommen","char:cersei","term:faith-militant","term:trial-by-combat"]],
- [6,10,"在貝勒大聖堂主持審判，察覺瑟曦缺席有異卻來不及疏散，野火爆炸將他與教會眾人一同燒成灰燼。",["char:cersei","term:wildfire","term:faith-militant","term:great-sept"]],
+ [6,10,"在貝勒大聖堂主持審判，察覺瑟曦缺席有異卻來不及疏散，野火爆炸將他與教會眾人一同燒成灰燼。",["char:cersei","term:wildfire","term:faith-militant","term:great-sept"]]
  ],
 "stannis":[
  [2,1,"在龍石島宣稱自己是鐵王座合法繼承人，散布喬佛里身世的信件，並在梅莉珊卓主持下焚燒七神神像。",["char:melisandre","char:davos","char:joffrey","term:dragonstone"]],
@@ -1720,13 +1720,13 @@ var BIO={
  [5,5,"率軍離開黑城堡南征臨冬城，帶上妻女與梅莉珊卓；他拒絕戴佛斯留下家眷的建議，決心一戰奪回北境。",["char:davos","char:melisandre","term:winterfell","term:castle-black"]],
  [5,7,"大軍被暴雪困在往臨冬城的路上，梅莉珊卓提議獻祭希琳換取勝利，他怒斥拒絕，不願拿親生女兒換王位。",["char:melisandre","char:shireen","term:rhllor","term:winterfell"]],
  [5,9,"軍營遭夜襲後補給斷絕，他支開戴佛斯去黑城堡求援，隨後同意梅莉珊卓獻祭希琳，親手把女兒送上火刑台。",["char:shireen","char:melisandre","char:davos","term:castle-black"]],
- [5,10,"率殘軍攻打臨冬城被波頓騎兵擊潰，重傷倒在雪地；布蕾妮以殺害藍禮之罪將他處決，王業夢碎。",["char:brienne","char:renly","term:winterfell"]],
+ [5,10,"率殘軍攻打臨冬城被波頓騎兵擊潰，重傷倒在雪地；布蕾妮以殺害藍禮之罪將他處決，王業夢碎。",["char:brienne","char:renly","term:winterfell"]]
  ],
 "syrio":[
  [1,3,"布拉佛斯前首席劍客，受艾德聘請教艾莉亞水舞劍術，強調觀察與步法，稱劍為身體的延伸。",["char:arya","char:ned","term:braavos"]],
  [1,4,"繼續教艾莉亞水舞劍術，訓練她的步法與專注，師徒關係在君臨的暗流中格外單純，這段經歷成為其性格轉變的重要一環。",["char:arya","term:braavos","term:kings-landing"]],
  [1,6,"繼續教艾莉亞劍術，得知她將離開君臨仍嚴格訓練，強調劍士眼中只有對手與時機，其身分與立場在亂世中愈發難以自處。",["char:arya","term:braavos","term:kings-landing"]],
- [1,8,"衛兵來抓艾莉亞時持木劍迎戰多名士兵，掩護她逃走，自己生死不明，踐行了劍士的教誨。",["char:arya","term:braavos","term:kings-landing"]],
+ [1,8,"衛兵來抓艾莉亞時持木劍迎戰多名士兵，掩護她逃走，自己生死不明，踐行了劍士的教誨。",["char:arya","term:braavos","term:kings-landing"]]
  ],
 "talisa":[
  [2,4,"來自瓦蘭提斯的醫者在戰場救治雙方傷兵，直言批評羅柏的戰爭，兩人初次相遇火花四濺。",["char:robb"]],
@@ -1737,9 +1737,9 @@ var BIO={
  [3,1,"隨羅柏大軍抵達赫倫堡，照料傷兵之餘陪伴丈夫，也感受到凱特琳被軟禁後營中凝重的氣氛。",["char:robb","char:catelyn","house:stark","term:harrenhal"]],
  [3,2,"在行軍途中陪凱特琳談心，聽她自責曾對年幼的瓊恩心懷惡念，也見證羅柏軍中士氣日漸低落。",["char:catelyn","char:robb","house:stark"]],
  [3,3,"隨羅柏抵達奔流城，陪他出席霍斯特葬禮，也見到艾德慕與布林登，逐漸融入史塔克家族。",["char:robb","char:catelyn","house:tully","term:riverrun"]],
- [3,5,"陪羅柏在奔流城面對卡史塔克叛離的危機，寫信給母親談起丈夫與戰事，憂心局勢。",["char:robb","char:catelyn","house:stark","term:riverrun"]],
+ [3,5,"陪羅柏在奔流城面對卡史塔克叛離的危機，寫信給母親談起丈夫與戰事，憂心局勢。",["char:robb","char:catelyn","house:stark","term:riverrun","char:rickard"]],
  [3,7,"告訴羅柏自己懷了身孕，兩人在營帳中談起未來，短暫忘卻佛雷婚事帶來的壓力。",["char:robb","house:stark","house:frey"]],
- [3,9,"陪羅柏出席孿河城婚宴，談起腹中孩子，屠殺開始時腹部連中數刀，倒在丈夫面前。",["char:robb","term:red-wedding","house:stark","term:the-twins"]],
+ [3,9,"陪羅柏出席孿河城婚宴，談起腹中孩子，屠殺開始時腹部連中數刀，倒在丈夫面前。",["char:robb","term:red-wedding","house:stark","term:the-twins"]]
  ],
 "theon":[
  [1,1,"艾德的養子，在臨冬城長大，陪同處決逃兵並幫忙安置冰原狼幼崽，言行帶著鐵民的張揚。",["char:ned","term:direwolves","term:winterfell","house:greyjoy"]],
@@ -1771,7 +1771,7 @@ var BIO={
  [5,6,"被拉姆斯逼著觀看珊莎新婚夜受辱，渾身顫抖卻不敢反抗；他的奴性與愧疚，在這一夜同時達到頂點。",["char:sansa","char:ramsay"]],
  [5,7,"不敢替珊莎點蠟燭求救，反而向拉姆斯告密，害傳話的老僕人被剝皮處死；他的恐懼再次壓過良知。",["char:sansa","char:ramsay","term:winterfell"]],
  [5,8,"在珊莎逼問下崩潰坦承：他沒有殺布蘭與瑞肯，兩人早已逃走；這是他多年來第一次說出真相。",["char:sansa","char:bran","char:rickon"]],
- [5,10,"在臨冬城塔樓殺死持弓威脅珊莎的米蘭達，終於反抗拉姆斯；他牽著珊莎從城牆躍下雪地，一同逃亡。",["char:sansa","char:ramsay","term:winterfell"]],
+ [5,10,"在臨冬城塔樓殺死持弓威脅珊莎的米蘭達，終於反抗拉姆斯；他牽著珊莎從城牆躍下雪地，一同逃亡。",["char:sansa","char:ramsay","term:winterfell","char:myranda"]],
  [6,1,"在逃亡中引開追兵保護珊莎，又在混戰中殺死一名波頓士兵救波德瑞克；他逐漸找回席恩的勇氣。",["char:sansa","char:podrick","house:bolton"]],
  [6,2,"護送珊莎到半路後決定離開，不敢面對瓊恩與自己犯下的罪；他打算回鐵群島，尋找贖罪與歸屬。",["char:sansa","char:jon","term:iron-islands"]],
  [6,4,"回到派克島與雅拉重逢，坦承自己犯下的罪與受過的折磨，表態支持姊姊繼承王位，不與她爭奪。",["char:yara","term:iron-islands","house:greyjoy","term:pyke"]],
@@ -1785,7 +1785,7 @@ var BIO={
  [7,7,"在龍石島與瓊恩深談後重拾勇氣，痛打挑釁的鐵民，說服殘部隨他去救雅拉，島上的眾人都在等待下一步。",["char:jon","char:yara","house:greyjoy","term:dragonstone"]],
  [8,1,"夜襲攸倫的旗艦救出雅拉，奪船逃離君臨；他決定不回鐵群島，改赴臨冬城為史塔克而戰。",["char:yara","char:euron","term:winterfell","term:kings-landing"]],
  [8,2,"回到臨冬城向珊莎表明想為史塔克而戰，志願率鐵民在神木林守護布蘭，贖回過去的罪，為即將到來的大戰添了變數。",["char:sansa","char:bran","term:weirwood","term:winterfell"]],
- [8,3,"率鐵民在神木林死守布蘭，戰至最後一人，聽布蘭道謝後持矛衝向夜王，被殺身亡，眾人的命運也隨之改變。",["char:bran","char:nightking","term:weirwood","term:night-king"]],
+ [8,3,"率鐵民在神木林死守布蘭，戰至最後一人，聽布蘭道謝後持矛衝向夜王，被殺身亡，眾人的命運也隨之改變。",["char:bran","char:nightking","term:weirwood","term:night-king"]]
  ],
 "thorne":[
  [1,3,"黑城堡教頭，對瓊恩冷嘲熱諷，稱他為「雪諾大人」，訓練新兵時毫不留情，未來的局勢將迫使其做出更艱難的抉擇。",["char:jon","term:castle-black","term:nights-watch"]],
@@ -1798,13 +1798,13 @@ var BIO={
  [4,7,"否決瓊恩封堵隧道的提議，堅持守夜人傳統打法，對瓊恩的威望日漸忌憚。",["char:jon","term:castle-black","house:nw","term:nights-watch"]],
  [4,9,"在黑城堡之役身先士卒演講激勵弟兄，與托蒙德決鬥重傷退下，把指揮交給瓊恩。",["char:jon","char:tormund","term:castle-black"]],
  [5,2,"在黑城堡競選總司令，一度與瓊恩票數相同，最後敗給伊蒙學士的一票；他接受結果，卻難掩對瓊恩的不滿。",["char:jon","char:aemon","term:nights-watch","term:castle-black"]],
- [5,3,"被瓊恩任命為首席遊騎兵，意外之餘接受任命；他看著傑諾斯被斬首，明白新總司令並非任人欺負的軟弱之輩。",["char:jon","term:nights-watch"]],
+ [5,3,"被瓊恩任命為首席遊騎兵，意外之餘接受任命；他看著傑諾斯被斬首，明白新總司令並非任人欺負的軟弱之輩。",["char:jon","term:nights-watch","char:janos"]],
  [5,7,"瓊恩北上後留守黑城堡，對放自由民南遷的政策滿腹怨言；他警告山姆，瓊恩遲早會為這決定付出代價。",["char:jon","char:sam","term:free-folk","term:castle-black"]],
  [5,9,"在長城上遲疑良久才下令開門放自由民入關，他看瓊恩的眼神充滿不滿，叛變的種子已悄悄埋下。",["char:jon","term:free-folk","term:the-wall"]],
  [5,10,"帶頭在黑城堡院子刺殺瓊恩，宣稱是為了守夜人；他把放自由民入關視為背叛，親手殺死總司令。",["char:jon","term:nights-watch","term:free-folk","term:castle-black"]],
  [6,1,"接管黑城堡，向弟兄宣稱刺殺瓊恩是為守夜人著想；他給房內忠誠派最後通牒，要他們交出屍體投降。",["char:jon","char:davos","term:nights-watch","term:castle-black"]],
  [6,2,"被自由民攻入黑城堡後逮捕入獄，刺殺總司令的叛變失敗；他等待瓊恩的忠誠派決定自己的命運。",["char:tormund","char:jon","term:nights-watch","term:castle-black"]],
- [6,3,"在黑城堡被瓊恩親手絞死，臨刑前仍堅稱刺殺是為守夜人好，並警告瓊恩將與自由民一同戰死。",["char:jon","term:nights-watch","term:free-folk","term:castle-black"]],
+ [6,3,"在黑城堡被瓊恩親手絞死，臨刑前仍堅稱刺殺是為守夜人好，並警告瓊恩將與自由民一同戰死。",["char:jon","term:nights-watch","term:free-folk","term:castle-black"]]
  ],
 "thoros":[
  [3,5,"在洞穴中以光之王之名祈禱，讓戰死的貝里再次復活，向艾莉亞解釋這已不是第一次。",["char:beric","char:arya","term:rhllor"]],
@@ -1813,7 +1813,7 @@ var BIO={
  [6,8,"與貝里一同審判叛徒，邀獵狗同行北上；他以光之王信仰指引兄弟會，對抗長夜即將來臨的黑暗。",["char:beric","char:hound","term:rhllor","term:long-night"]],
  [7,1,"在農舍讓獵狗凝視火焰，引他看見長城附近的異象，動搖了他長久以來對諸神的嘲諷，局勢也因此出現新的轉折。",["char:hound","term:rhllor","term:the-wall"]],
  [7,5,"隨貝里被囚於東海望，獲釋後加入抓屍鬼的小隊，帶著酒壺與火焰劍北上，死者大軍的威脅已近在眼前。",["char:beric","char:jon","term:brotherhood","term:eastwatch"]],
- [7,6,"北上途中為救獵狗被屍熊重傷，夜裡傷重不治，遺體被同伴焚燒以防屍變，小隊失去了一位同伴。",["char:hound","char:beric","term:wights"]],
+ [7,6,"北上途中為救獵狗被屍熊重傷，夜裡傷重不治，遺體被同伴焚燒以防屍變，小隊失去了一位同伴。",["char:hound","char:beric","term:wights"]]
  ],
 "tommen":[
  [2,3,"小王子與母親、姊姊晚餐，天真溫順，與殘暴的哥哥喬佛里形成鮮明對比，其肩上的責任也比先前更加沉重。",["char:cersei","char:myrcella","char:joffrey"]],
@@ -1827,12 +1827,12 @@ var BIO={
  [5,4,"親自去聖堂要求釋放洛拉斯，卻被武裝教會與群眾擋下，只能退回紅堡；他的懦弱讓瑪格麗與瑟曦同時失望。",["char:margaery","char:sparrow","term:faith-militant","term:red-keep"]],
  [5,6,"眼看妻子瑪格麗在審問現場被逮捕，卻無力阻止武裝教會；他的軟弱讓王權在教會面前徹底失勢。",["char:margaery","char:sparrow","term:faith-militant"]],
  [5,7,"得知母親被教會逮捕後束手無策，既不敢派兵攻打聖堂，也說服不了大麻雀，國王的權威蕩然無存。",["char:cersei","char:sparrow","term:faith-militant"]],
- [5,8,"母親被囚後把自己關在房裡拒絕進食，凱馮接掌朝政；年輕國王面對教會與家族危機，完全不知所措。",["char:cersei","term:hand-of-the-king"]],
+ [5,8,"母親被囚後把自己關在房裡拒絕進食，凱馮接掌朝政；年輕國王面對教會與家族危機，完全不知所措。",["char:cersei","term:hand-of-the-king","char:kevan"]],
  [6,2,"在君臨向瑟曦道歉沒能保護她，請求母親教他變得堅強；他開始意識到國王的軟弱害了所有人。",["char:cersei","char:sparrow","term:kings-landing"]],
  [6,3,"去聖堂要求大麻雀讓瑟曦探望彌賽菈墓地，反被對方說教影響；他對教會的態度從對抗轉為親近。",["char:sparrow","char:cersei","term:faith-militant"]],
  [6,6,"在聖堂前宣布王權與七神信仰合一，罷免詹姆御林鐵衛職務，命他去河間地協助佛雷家奪回奔流城。",["char:jaime","char:sparrow","house:frey","term:kingsguard"]],
  [6,8,"宣布廢除比武審判，斷絕瑟曦靠魔山決鬥脫罪的路；他被大麻雀影響日深，與母親的裂痕無法彌補。",["char:cersei","char:sparrow","term:trial-by-combat"]],
- [6,10,"被瑟曦軟禁在紅堡錯過審判，目睹大聖堂爆炸、瑪格麗身亡後，從窗口跳樓自盡，拜拉席恩王朝就此終結。",["char:cersei","char:margaery","house:baratheon","term:red-keep"]],
+ [6,10,"被瑟曦軟禁在紅堡錯過審判，目睹大聖堂爆炸、瑪格麗身亡後，從窗口跳樓自盡，拜拉席恩王朝就此終結。",["char:cersei","char:margaery","house:baratheon","term:red-keep"]]
  ],
 "tormund":[
  [3,1,"在自由民大營中迎接被帶來的瓊恩，起初被誤認成塞外之王，粗豪地打量這名自稱叛逃的守夜人。",["char:jon","char:mance","term:free-folk","term:nights-watch"]],
@@ -1867,13 +1867,13 @@ var BIO={
  [8,2,"趕到臨冬城警告死者大軍天亮前抵達，夜裡圍爐講起巨人往事，向布蕾妮獻殷勤，城內的備戰氣氛也愈發緊繃。",["char:brienne","term:free-folk","term:wights","term:winterfell"]],
  [8,3,"率自由民在城外迎戰屍鬼，被屍潮衝散後退守城內，苦戰至夜王被殺，長夜的陰影籠罩著所有人。",["term:free-folk","term:wights","term:winterfell","term:night-king"]],
  [8,4,"在慶功宴上盛讚瓊恩，情場失意後決定帶自由民回長城以北，並受託帶走冰原狼白靈，為接下來的衝突埋下伏筆。",["char:jon","char:brienne","term:direwolves","term:free-folk"]],
- [8,6,"在黑城堡迎回被放逐的瓊恩，率自由民與他一同走出長城，回到北方的土地，眾人的命運也隨之改變。",["char:jon","term:free-folk","term:the-wall","term:castle-black"]],
+ [8,6,"在黑城堡迎回被放逐的瓊恩，率自由民與他一同走出長城，回到北方的土地，眾人的命運也隨之改變。",["char:jon","term:free-folk","term:the-wall","term:castle-black"]]
  ],
 "trystane":[
  [5,6,"在水花園與彌賽菈幽會時遭詹姆打斷，混戰中被波隆打昏；他與彌賽菈的婚約，成了多恩與君臨角力的籌碼。",["char:myrcella","char:jaime","house:martell","term:kings-landing"]],
  [5,9,"陪彌賽菈登船前往君臨，準備接替奧柏倫進入御前會議；他對這趟旅程充滿期待，不知多恩暗流洶湧。",["char:myrcella","term:small-council","house:martell","term:kings-landing"]],
  [5,10,"在船上目睹未婚妻彌賽菈毒發身亡，被困在前往君臨的船上，成了多恩與蘭尼斯特家仇恨的人質。",["char:myrcella","char:jaime","house:martell","term:kings-landing"]],
- [6,1,"在君臨港船上被潛入的沙蛇刺殺，死於彌賽菈遺體旁；道朗的獨子就這樣成為艾拉莉亞奪權的犧牲品。",["char:ellaria","char:myrcella","house:martell","term:kings-landing"]],
+ [6,1,"在君臨港船上被潛入的沙蛇刺殺，死於彌賽菈遺體旁；道朗的獨子就這樣成為艾拉莉亞奪權的犧牲品。",["char:ellaria","char:myrcella","house:martell","term:kings-landing"]]
  ],
 "tyrion":[
  [1,1,"隨王室到臨冬城，多半流連妓院與酒杯之間，與瓊恩談起私生子與侏儒的處境，顯得玩世不恭。",["char:jon","term:bastard-surnames","term:winterfell","house:lannister"]],
@@ -1886,9 +1886,9 @@ var BIO={
  [1,9,"被泰溫派上戰場迎擊北境軍佯攻部隊，開戰前被自己人撞暈，醒來時戰鬥已結束，雪伊守在身邊。",["char:tywin","char:shae","char:bronn"]],
  [1,10,"被泰溫任命為代理國王之手前往君臨制衡瑟曦與喬佛里，帶著波隆與雪伊啟程南下，其肩上的責任也比先前更加沉重。",["char:tywin","char:cersei","char:shae","term:hand-of-the-king"]],
  [2,1,"抵達君臨出任代理國王之手，當眾諷刺喬佛里與瑟曦，表明奉泰溫之命來收拾爛攤子，姊弟交鋒。",["char:cersei","char:joffrey","char:tywin","term:hand-of-the-king"]],
- [2,2,"在君臨整頓朝政，流放出賣艾德的都城守備隊長傑諾斯去長城，提拔波隆接任，震懾宮廷。",["char:bronn","char:ned","term:nights-watch","term:kings-landing"]],
+ [2,2,"在君臨整頓朝政，流放出賣艾德的都城守備隊長傑諾斯去長城，提拔波隆接任，震懾宮廷。",["char:bronn","char:ned","term:nights-watch","term:kings-landing","char:janos"]],
  [2,3,"以三種說法測試小指頭、瓦里斯、派席爾誰向瑟曦洩密，揪出派席爾並將他囚禁，安排雪伊當珊莎侍女。",["char:pycelle","char:shae","char:sansa"]],
- [2,4,"阻止喬佛里虐待珊莎，釋放派席爾並逐出御前會議，抓住瑟曦與藍賽爾私情把柄安插耳目。",["char:joffrey","char:sansa","char:cersei","term:small-council"]],
+ [2,4,"阻止喬佛里虐待珊莎，釋放派席爾並逐出御前會議，抓住瑟曦與藍賽爾私情把柄安插耳目。",["char:joffrey","char:sansa","char:cersei","term:small-council","char:lancel"]],
  [2,5,"得知瑟曦囤積野火準備守城，接管計畫並命煉金術士加速生產，準備以火攻迎擊史坦尼斯艦隊。",["char:cersei","char:stannis","term:wildfire"]],
  [2,6,"不顧瑟曦反對將彌賽菈送往多恩聯姻，君臨暴動時怒斥喬佛里並掌摑他，代理國王之手威信大增。",["char:myrcella","char:cersei","char:joffrey","term:dorne"]],
  [2,7,"在君臨部署圍城防務，與瑟曦談起喬佛里的暴戾難制，姊弟罕見地坦承對王權的憂慮，其心中的不安隨著局勢升溫而加深。",["char:cersei","char:joffrey","term:kings-landing"]],
@@ -1942,7 +1942,7 @@ var BIO={
  [8,3,"被安排躲進地窖，屍鬼闖入時與珊莎躲在墓後，握著匕首準備與她一同赴死，眾人只能拚死守住陣地。",["char:sansa","char:varys","term:winterfell","term:wights"]],
  [8,4,"在慶功宴上與眾人飲酒作樂，從珊莎口中得知瓊恩身世，轉告瓦里斯，兩人憂心繼承之爭。",["char:sansa","char:varys","char:jon"]],
  [8,5,"向丹妮莉絲告發瓦里斯，私放被俘的詹姆進城勸降，約定以鐘聲為投降訊號，卻眼看計畫破滅。",["char:jaime","char:dany","char:cersei"]],
- [8,6,"在君臨廢墟中找到詹姆與瑟曦的遺體，當眾辭去女王之手被囚；他說服各領主推舉布蘭為王，自己任首相。",["char:bran","char:dany","term:hand-of-the-king","term:kings-landing"]],
+ [8,6,"在君臨廢墟中找到詹姆與瑟曦的遺體，當眾辭去女王之手被囚；他說服各領主推舉布蘭為王，自己任首相。",["char:bran","char:dany","term:hand-of-the-king","term:kings-landing"]]
  ],
 "tywin":[
  [1,7,"凱岩城公爵在營地剝鹿皮訓誡詹姆，下令進攻河間地，表明蘭尼斯特有債必償、絕不示弱。",["char:jaime","char:tyrion","house:lannister","term:casterly-rock"]],
@@ -1970,7 +1970,7 @@ var BIO={
  [4,5,"告訴瑟曦蘭尼斯特家金礦已枯竭、王室欠鐵金庫巨債，必須靠提利爾家聯姻救財政。",["char:cersei","term:iron-bank","house:tyrell"]],
  [4,6,"主持提利昂審判，聽取眾證人指控，私下與詹姆交易：提利昂認罪流放、詹姆回凱岩城繼承。",["char:tyrion","char:jaime","term:kings-landing","term:casterly-rock"]],
  [4,8,"主持比武審判，奧柏倫戰死後當場宣判提利昂死刑，維護蘭尼斯特家的權威。",["char:tyrion","char:oberyn","term:trial-by-combat"]],
- [4,10,"與瑟曦爭論婚事後，在廁所被逃獄的提利昂以弩箭射殺，蘭尼斯特家主就此殞命。",["char:tyrion","char:cersei","house:lannister"]],
+ [4,10,"與瑟曦爭論婚事後，在廁所被逃獄的提利昂以弩箭射殺，蘭尼斯特家主就此殞命。",["char:tyrion","char:cersei","house:lannister"]]
  ],
 "varys":[
  [1,3,"御前會議情報總管，在君臨迎接艾德並參與會議，消息靈通，對王室債務與各方動向瞭若指掌。",["char:ned","term:small-council","term:kings-landing"]],
@@ -2014,14 +2014,14 @@ var BIO={
  [8,2,"在作戰會議上聽取迎戰部署，準備與非戰鬥人員一同躲進地窖，等待大戰結果，局勢也因此出現新的轉折。",["char:tyrion","term:winterfell","term:wights"]],
  [8,3,"躲在臨冬城地窖，聽著頭頂的廝殺聲，與提利昂等人等待命運揭曉，生死全繫於城外的戰局。",["char:tyrion","term:winterfell","term:wights"]],
  [8,4,"從提利昂口中得知瓊恩身世，認為瓊恩比丹妮莉絲更適合王位，開始暗中盤算，這也讓各方關係更加緊張。",["char:tyrion","char:jon","char:dany"]],
- [8,5,"在龍石島寫信散播瓊恩身世，勸瓊恩奪位被拒；提利昂告密後，他被丹妮莉絲以龍焰處死。",["char:jon","char:dany","char:tyrion","term:dragonstone"]],
+ [8,5,"在龍石島寫信散播瓊恩身世，勸瓊恩奪位被拒；提利昂告密後，他被丹妮莉絲以龍焰處死。",["char:jon","char:dany","char:tyrion","term:dragonstone"]]
  ],
 "viserys":[
  [1,1,"流亡王子自認鐵王座繼承人，把妹妹丹妮莉絲嫁給卓戈，盤算借多斯拉克騎兵奪回七大王國。",["char:dany","char:drogo","term:iron-throne","term:dothraki"]],
  [1,2,"隨卡拉薩同行，急著要卓戈兌現出兵承諾，對妹妹逐漸受多斯拉克人敬重感到不滿與嫉妒。",["char:dany","char:drogo","term:dothraki"]],
  [1,3,"在草原上因丹妮莉絲下令停隊而怒打她，反被多斯拉克人制住，威信掃地，怨恨加深，其在眾人心中的分量也悄然變得不同。",["char:dany","term:dothraki"]],
  [1,4,"在卡拉薩中備受冷落，怒斥丹妮莉絲與多斯拉克人，堅持自己才是真龍與王位繼承人，眾人對其立場的判斷也因此開始動搖。",["char:dany","term:dothraki","term:dragons"]],
- [1,6,"在宴會上持劍威脅丹妮莉絲與腹中孩子，索討王冠，卓戈以熔金澆頭「加冕」，他當場慘死。",["char:dany","char:drogo","term:dothraki"]],
+ [1,6,"在宴會上持劍威脅丹妮莉絲與腹中孩子，索討王冠，卓戈以熔金澆頭「加冕」，他當場慘死。",["char:dany","char:drogo","term:dothraki"]]
  ],
 "walder":[
  [1,9,"孿河城主瓦德·佛雷與凱特琳談判，以羅柏娶佛雷之女、艾莉亞嫁佛雷之子為條件放北境軍過河。",["char:catelyn","char:robb","char:arya","house:frey"]],
@@ -2029,7 +2029,7 @@ var BIO={
  [3,9,"在孿河城假意接受羅柏道歉，主持艾德慕婚禮，席間下令屠殺史塔克家賓客，報毀約之仇。",["char:robb","char:catelyn","term:red-wedding","term:the-twins"]],
  [3,10,"在孿河城與盧斯談起紅色婚禮的收穫，得意於報了毀約之仇，又獲泰溫獎賞奔流城。",["char:roose","char:tywin","term:red-wedding","term:riverrun"]],
  [6,6,"在孿河城得知黑魚奪回奔流城，怒斥兒子無能，決定以人質艾德慕威脅黑魚投降，奪回河間地控制權。",["char:blackfish","char:edmure","house:frey","term:riverrun"]],
- [6,10,"在孿河城慶祝奪回奔流城，夜裡被偽裝成侍女的艾莉亞割喉，臨死前看見兒子被做成派餅，佛雷家血債血償。",["char:arya","house:frey","term:red-wedding","term:riverrun"]],
+ [6,10,"在孿河城慶祝奪回奔流城，夜裡被偽裝成侍女的艾莉亞割喉，臨死前看見兒子被做成派餅，佛雷家血債血償。",["char:arya","house:frey","term:red-wedding","term:riverrun"]]
  ],
 "yara":[
  [2,2,"巴隆之女、艦隊指揮，假扮船婦戲弄多年未見的弟弟席恩，在父親面前展現鐵民的強悍，其與盟友之間的信任也受到考驗。",["char:theon","char:balon","term:iron-islands"]],
@@ -2048,13 +2048,13 @@ var BIO={
  [7,3,"被攸倫押進君臨遊街示眾，眼看艾拉莉亞母女被獻給瑟曦，自己則淪為階下囚，都城上下都籠罩在戰雲之下。",["char:euron","char:ellaria","term:kings-landing"]],
  [8,1,"被席恩救出後決定率船回鐵群島奪回領地，留作聯軍退路，並放手讓弟弟去臨冬城，這也讓臨冬城的局勢更加微妙。",["char:theon","term:iron-islands","house:greyjoy","term:winterfell"]],
  [8,4,"趁攸倫不在奪回鐵群島，消息傳到臨冬城，成為聯軍在西邊僅存的盟友據點，鐵群島暫時脫離攸倫的掌控。",["char:euron","term:iron-islands","house:greyjoy","term:winterfell"]],
- [8,6,"赴君臨參加領主會議，質問瓊恩的處置，接受布蘭為王，代表鐵群島歸順新朝，鐵群島的歸屬就此定案。",["char:jon","char:bran","term:iron-islands","term:kings-landing"]],
+ [8,6,"赴君臨參加領主會議，質問瓊恩的處置，接受布蘭為王，代表鐵群島歸順新朝，鐵群島的歸屬就此定案。",["char:jon","char:bran","term:iron-islands","term:kings-landing"]]
  ],
 "ygritte":[
  [2,6,"自由民女戰士被瓊恩俘虜，言語挑逗試探他的誓言，趁機逃脫引他追入雪原，其心中的不安隨著局勢升溫而加深。",["char:jon","term:free-folk"]],
  [2,7,"被瓊恩押解途中不斷挑逗試探，趁夜逃脫並引他進入同伴埋伏，俘虜了這名守夜人，這場風波也讓其更清楚權力背後的代價。",["char:jon","term:free-folk","term:nights-watch"]],
  [2,8,"押送俘虜瓊恩前往自由民大軍，言語間繼續試探他的誓言與對自由生活的嚮往，其心中的不安隨著局勢升溫而加深。",["char:jon","term:free-folk"]],
- [2,10,"目睹瓊恩殺死斷掌科林，自由民接納他加入，兩人隨大軍向長城方向推進，其所珍視的人事物也因此面臨威脅。",["char:jon","term:free-folk","term:the-wall"]],
+ [2,10,"目睹瓊恩殺死斷掌科林，自由民接納他加入，兩人隨大軍向長城方向推進，其所珍視的人事物也因此面臨威脅。",["char:jon","term:free-folk","term:the-wall","char:qhorin"]],
  [3,1,"押送瓊恩進入自由民大營，沿途嘲笑他沒見過巨人，見他向曼斯下跪時在一旁看他如何自圓其說。",["char:jon","char:mance","term:free-folk"]],
  [3,2,"陪瓊恩隨自由民行軍，談起他們不跪國王的生活，也警告他總有一天必須在她與守夜人之間抉擇。",["char:jon","term:free-folk","term:nights-watch"]],
  [3,3,"加入攀越長城的小隊，與瓊恩一同隨托蒙德出發，對能親眼看見長城以南既興奮又戒備。",["char:jon","char:tormund","term:the-wall"]],
@@ -2066,7 +2066,381 @@ var BIO={
  [4,1,"隨托蒙德在長城以南紮營，與瑟恩人互相提防，心中仍掛念逃走的瓊恩。",["char:tormund","char:jon","term:free-folk","term:the-wall"]],
  [4,3,"隨托蒙德襲擊北境村莊，射殺村民，宣告自由民要奪回屬於自己的土地。",["char:tormund","term:free-folk","term:the-wall"]],
  [4,8,"隨自由民襲擊鼴鼠鎮，發現躲藏的吉莉與嬰兒卻放她一命，繼續往黑城堡進攻。",["char:gilly","char:tormund","term:free-folk","term:castle-black"]],
- [4,9,"隨自由民進攻黑城堡，射殺守夜人，瞄準瓊恩時猶豫不決，反被奧利一箭射死在他懷中。",["char:jon","char:tormund","term:castle-black","term:nights-watch"]],
+ [4,9,"隨自由民進攻黑城堡，射殺守夜人，瞄準瓊恩時猶豫不決，反被奧利一箭射死在他懷中。",["char:jon","char:tormund","term:castle-black","term:nights-watch","char:olly"]]
  ],
+"lancel":[
+ [1,4,"藍賽爾是勞勃國王的侍從，負責斟酒更衣，卻常被國王當眾戲弄名字與出身，只能陪笑忍耐。",["char:robert","house:lannister"]],
+ [1,6,"藍賽爾隨勞勃出獵，不斷替國王斟酒；勞勃遭野豬重傷送回君臨，侍從生涯就此結束，宮廷局勢也隨之劇變。",["char:robert","term:kings-landing"]],
+ [1,10,"詹姆被俘期間，藍賽爾成了瑟曦的情人；他急於打聽戰局，卻被瑟曦不耐煩地趕回床上，不許他多問。",["char:cersei","char:jaime"]],
+ [2,4,"藍賽爾受封騎士替瑟曦傳令，卻被提利昂揭穿私情，要脅他反過來當眼線，否則告知喬佛里。",["char:cersei","char:tyrion","char:joffrey"]],
+ [2,5,"藍賽爾向提利昂密報瑟曦囤積野火守城的計畫，提利昂順勢接管煉金術士公會囤積的大量野火。",["char:tyrion","char:cersei","term:kings-landing"]],
+ [2,9,"黑水河之戰中藍賽爾手臂中箭，仍奉瑟曦之命召回喬佛里；他頂撞瑟曦，反被她狠戳傷口，痛得倒地。",["char:cersei","char:joffrey","term:battle-of-blackwater"]],
+ [5,1,"傷癒的藍賽爾在泰溫葬禮上現身，已投身麻雀教派；他向瑟曦請求寬恕舊日私情與斟酒之罪。",["char:tywin","char:cersei","char:kevan"]],
+ [5,3,"藍賽爾率麻雀闖入小指頭的妓院，拖出嫖妓的總主教遊街示眾，宣示教派整肅君臨的決心。",["char:littlefinger","term:kings-landing"]],
+ [5,4,"藍賽爾額頭刻上七芒星，正式加入重組的信仰武裝，隨即參與逮捕洛拉斯，罪名是違反神律。",["char:loras","term:faith-militant","term:great-sept"]],
+ [6,6,"藍賽爾守在大麻雀身旁，面對詹姆與梅斯率軍逼宮毫不退讓，直到托曼宣布王權與信仰結盟。",["char:sparrow","char:jaime","char:mace","char:tommen","term:great-sept"]],
+ [6,8,"藍賽爾赴紅堡傳喚瑟曦，被魔山當場撕殺一名弟兄震懾，只能率眾倉皇退走，不敢再上前一步。",["char:cersei","char:mountain","term:red-keep","term:faith-militant"]],
+ [6,10,"藍賽爾追蹤可疑孩童進入地道被刺傷脊椎，眼睜睜看著野火引爆，葬身於貝勒大聖堂的野火爆炸之中。",["char:cersei","term:great-sept"]]
+ ],
+"kevan":[
+ [1,8,"凱馮是泰溫的弟弟，隨兄長在河間地軍營議事，迎接逃出鷹巢城的提利昂與他帶來的山地部落戰士。",["char:tywin","char:tyrion","house:lannister"]],
+ [1,10,"凱馮在軍議中主張議和，被泰溫否決；泰溫派提利昂回君臨代理國王之手，凱馮在旁聽令。",["char:tywin","char:tyrion","term:hand-of-the-king"]],
+ [2,5,"凱馮在赫倫堡參與泰溫的軍議，研判史坦尼斯攻打君臨的局勢，是兄長最信任、也最倚重的副手。",["char:tywin","char:stannis","term:kings-landing"]],
+ [5,1,"凱馮回君臨出席泰溫葬禮，為兒子藍賽爾投身麻雀教派向瑟曦致歉，父子兩人的立場已然明顯分歧。",["char:tywin","char:lancel","char:cersei","term:kings-landing"]],
+ [5,2,"凱馮拒絕瑟曦任命的御前會議職位，直言她無權任命，隨即返回凱岩城，不願留在君臨受她擺布。",["char:cersei","term:small-council","term:casterly-rock"]],
+ [6,3,"凱馮出任托曼的國王之手主持御前會議，卻被闖入的瑟曦與詹姆打斷，身為國王之手的權威屢遭挑戰。",["char:tommen","char:cersei","char:jaime","term:small-council","term:hand-of-the-king"]],
+ [6,8,"凱馮在王座廳宣讀托曼廢除比武審判的諭令，瑟曦只能眼看自己失去以比武翻盤的最後機會。",["char:tommen","char:cersei","term:iron-throne"]],
+ [6,10,"凱馮出席瑟曦的審判，在貝勒大聖堂的野火爆炸中與眾人一同喪生，蘭尼斯特家再失支柱。",["char:cersei","term:great-sept","house:lannister"]]
+ ],
+"mace":[
+ [4,2,"梅斯是高庭領主、瑪格麗與洛拉斯之父，盛裝出席女兒與喬佛里的婚禮，席間國王中毒身亡。",["char:margaery","char:loras","char:joffrey","term:highgarden","term:purple-wedding"]],
+ [4,3,"梅斯入御前會議任海軍大臣，卻被泰溫與奧柏倫的交鋒晾在一旁，完全插不上話，只能陪笑點頭。",["char:tywin","char:oberyn","term:small-council"]],
+ [4,6,"梅斯擔任提利昂弒君案的法官之一，審判在瑟曦操弄下步步進逼，被告提利昂憤而要求比武審判。",["char:tyrion","char:cersei","term:kings-landing"]],
+ [5,1,"梅斯在御前會議中附和瑟曦的安排，提利爾家與蘭尼斯特家的聯姻同盟表面上仍勉強維持著和平。",["char:cersei","term:small-council","house:tyrell"]],
+ [5,4,"梅斯被瑟曦任命為財政大臣並派往布拉佛斯談王室債務，他欣然領命，不知是被支開君臨。",["char:cersei","term:braavos","term:iron-bank"]],
+ [5,9,"梅斯在布拉佛斯與泰可談判債務，還高歌一曲助興；馬林在旁護衛，心思卻完全不在談判桌上。",["char:tycho","char:meryn","term:braavos","term:iron-bank"]],
+ [6,6,"梅斯率提利爾軍隨詹姆抵達貝勒大聖堂，意圖救出瑪格麗與洛拉斯，卻被托曼的結盟宣言化解。",["char:margaery","char:loras","char:jaime","char:tommen","term:great-sept"]],
+ [6,10,"梅斯出席瑟曦的審判，察覺異狀時已來不及離開，與兒女一同葬身貝勒大聖堂的野火爆炸。",["char:margaery","char:loras","char:cersei","term:great-sept"]]
+ ],
+"janos":[
+ [1,4,"傑諾斯是君臨都城守備隊司令，出身平民卻掌管金袍子，艾德試圖拉攏他以備君臨政局隨時生變。",["char:ned","term:kings-landing"]],
+ [1,7,"傑諾斯收了好處倒戈，金袍子在王座廳逮捕艾德；他因此獲封赫倫堡領主，一躍成為有封地的貴族。",["char:ned","char:cersei","term:gold-cloaks","term:iron-throne"]],
+ [2,2,"傑諾斯被提利昂清算舊帳，褫奪爵位流放長城；他高喊自己有宮中靠山，仍被金袍子當場押走。",["char:tyrion","term:the-wall","term:nights-watch"]],
+ [4,9,"黑城堡之戰時傑諾斯躲進儲藏室避戰，被吉莉撞見；守夜人苦戰自由民，他卻毫無貢獻，只求自保。",["char:gilly","term:castle-black","house:nw"]],
+ [5,2,"傑諾斯在守夜人選舉中支持索恩，嘲笑山姆與吉莉的關係，卻卻眼睜睜看著瓊恩當選總司令。",["char:thorne","char:sam","char:jon","term:castle-black"]],
+ [5,3,"傑諾斯拒絕瓊恩派他駐守灰衛堡的命令並出言辱罵，被瓊恩當眾斬首，以儆效尤，震懾全軍。",["char:jon","term:castle-black","term:nights-watch"]]
+ ],
+"meryn":[
+ [1,8,"馬林是御林鐵衛，奉命捉拿艾莉亞，與西利歐在紅堡交手；西利歐以木劍阻擋，下落不明。",["char:arya","char:syrio","term:kingsguard","term:red-keep"]],
+ [1,10,"馬林奉喬佛里之命在朝堂上毆打珊莎，還逼她看父親的首級，成了艾莉亞仇恨名單上的人。",["char:joffrey","char:sansa","char:ned"]],
+ [2,4,"馬林再奉喬佛里之命毆打珊莎，被及時趕到的提利昂喝止，提利昂怒斥他根本不配當一名騎士。",["char:joffrey","char:sansa","char:tyrion","term:kingsguard"]],
+ [4,2,"馬林在喬佛里與瑪格麗的婚禮上擔任護衛，國王中毒身亡後，整個朝堂頓時陷入一片混亂。",["char:joffrey","char:margaery","term:purple-wedding","term:kingsguard"]],
+ [5,9,"馬林護送梅斯到布拉佛斯，夜裡在妓院虐打幼女；暗中監視的艾莉亞立刻認出了這張熟悉的臉。",["char:mace","char:arya","term:braavos"]],
+ [5,10,"馬林在布拉佛斯妓院被艾莉亞刺瞎雙眼、割喉而死，死狀淒慘，她終於報了西利歐與珊莎之仇。",["char:arya","char:syrio","char:sansa","term:braavos"]]
+ ],
+"ilyn":[
+ [1,2,"伊林是國王的劊子手，人稱「國王的正義」，沉默寡言的模樣嚇得珊莎與艾莉亞不敢靠近。",["char:robert","char:sansa","char:arya"]],
+ [1,9,"伊林奉喬佛里之命在貝勒大聖堂前斬首艾德，珊莎哭喊求情也無法阻止，北境諸侯就此起兵南下。",["char:joffrey","char:ned","char:sansa","term:great-sept"]],
+ [2,9,"黑水河之戰時伊林守在瑟曦身邊，瑟曦坦言城破時將命他處決在場婦孺，以免她們活著落入敵手受辱。",["char:cersei","char:sansa","term:battle-of-blackwater","term:red-keep"]]
+ ],
+"dontos":[
+ [2,1,"唐托斯醉醺醺地遲到比武大會，喬佛里下令淹死他，珊莎求情改讓他當弄臣，硬是救下了他的一條命。",["char:joffrey","char:sansa","term:kings-landing"]],
+ [4,1,"唐托斯在神木林向珊莎致謝，贈她一條紫水晶項鍊，約定在婚禮之夜帶她帶她悄悄逃離君臨城。",["char:sansa","term:red-keep"]],
+ [4,2,"喬佛里在婚禮上中毒身亡，唐托斯趁亂帶珊莎逃出君臨城，登上小指頭事先安排好的船隻。",["char:joffrey","char:sansa","char:littlefinger","term:purple-wedding"]],
+ [4,3,"唐托斯領了酬金正要離開，卻被小指頭下令射殺滅口；珊莎這才知項鍊原來只是毒藥的載體而已。",["char:littlefinger","char:sansa"]]
+ ],
+"unella":[
+ [5,7,"烏奈拉是麻雀教派修女，監視被囚的瑪格麗；瑟曦探監後隨即也被教派逮捕，關進了地牢。",["char:margaery","char:cersei","term:faith-militant"]],
+ [5,8,"烏奈拉在牢中反覆逼瑟曦懺悔，只給她少量飲水，瑟曦的驕傲在飢渴中一點一點地逐漸崩解。",["char:cersei","term:great-sept"]],
+ [5,10,"瑟曦贖罪遊街時，烏奈拉跟在後方搖鈴高喊「恥辱」，君臨百姓沿途唾罵並投擲各種穢物。",["char:cersei","term:kings-landing","term:great-sept"]],
+ [6,6,"烏奈拉守在大麻雀身旁，面對詹姆與梅斯率軍逼宮毫不退讓，直到托曼宣布王權正式與信仰結盟。",["char:sparrow","char:jaime","char:mace","char:tommen","term:great-sept"]],
+ [6,10,"烏奈拉被瑟曦囚禁在紅堡地牢，交給魔山折磨；瑟曦離去時，她的慘叫聲仍在地牢中迴盪不止。",["char:cersei","char:mountain","term:red-keep"]]
+ ],
+"tycho":[
+ [4,6,"泰可是布拉佛斯鐵金庫代表，先拒絕史坦尼斯的貸款請求，被戴佛斯說服後才同意出資支持史坦尼斯。",["char:stannis","char:davos","term:iron-bank","term:braavos"]],
+ [5,9,"泰可在布拉佛斯接待前來談債務的梅斯，態度客氣卻不鬆口，王室欠款該還的分文都不能少。",["char:mace","term:iron-bank","term:braavos"]],
+ [7,3,"泰可赴君臨向瑟曦催討王室債務，瑟曦承諾兩週內清償，他對蘭尼斯特家的信用將信將疑。",["char:cersei","term:iron-bank","term:kings-landing"]],
+ [7,4,"泰可收到瑟曦償還的巨額債務，驚訝之餘暗示鐵金庫願再貸款，助她招募黃金團傭兵助戰。",["char:cersei","term:iron-bank"]]
+ ],
+"ebrose":[
+ [7,1,"埃布羅斯是舊鎮學城的樞機學士，拒絕山姆進入禁書區，卻坦承相信他關於異鬼與長夜的警告。",["char:sam","term:citadel","term:oldtown","term:maesters"]],
+ [7,2,"埃布羅斯診斷喬拉的灰鱗病已無藥可救，給他一天時間決定去留，山姆卻卻私下冒險嘗試治療。",["char:jorah","char:sam","term:citadel"]],
+ [7,3,"埃布羅斯檢查後確認喬拉灰鱗病痊癒，雖責備山姆擅自治療，仍仍肯定他冒險救人的勇氣。",["char:jorah","char:sam","term:citadel","term:maesters"]],
+ [7,5,"埃布羅斯在學城會議上討論布蘭的渡鴉警告，眾學士大多存疑，決定先寫信向君臨求證再說。",["char:bran","char:sam","term:citadel","term:kings-landing"]]
+ ],
+"edd":[
+ [2,1,"守夜人事務官，隨莫爾蒙的遠征隊深入長城以北，悲觀的冷笑話是他面對寒冷與危險的方式。",["char:jeor","char:jon","house:nw","term:the-wall"]],
+ [2,6,"遠征隊在先民拳峰紮營，他與瓊恩、山姆等弟兄守望荒原，自由民大軍的威脅日漸逼近。",["char:jon","char:sam","house:nw"]],
+ [3,1,"先民拳峰遭屍鬼夜襲後生還，隨殘部退回長城，親眼見識死者大軍的可怕與守夜人的弱小。",["char:sam","term:wights","term:the-wall","house:nw"]],
+ [4,5,"隨瓊恩突襲卡斯特堡壘，討伐殺害莫爾蒙的叛徒，戰後一把火燒了這座罪惡的堡壘。",["char:jon","char:karl","term:crasters-keep","house:nw"]],
+ [4,9,"黑城堡之戰中守城，自由民南北夾擊之下與弟兄們死守長城，熬到史坦尼斯援軍抵達。",["char:jon","term:castle-black","term:free-folk","char:stannis"]],
+ [5,8,"隨瓊恩乘船赴艱難堡營救自由民，在屍鬼大軍圍攻下撤上船隻，再次從死神手裡逃生。",["char:jon","term:hardhome","term:wights","term:free-folk"]],
+ [6,3,"瓊恩處決叛徒後離開黑城堡，把守夜人交給他代理；不情願的艾德成了黑城堡的主事者。",["char:jon","term:castle-black","house:nw"]],
+ [8,3,"臨冬城之戰中為救被屍鬼撲倒的山姆而上前，自己卻被屍鬼刺穿背部，倒在長夜的戰場上。",["char:sam","term:battle-of-winterfell","term:wights","term:winterfell"]]
+ ],
+"olly":[
+ [4,3,"贈地農家男孩，村莊遭瑟恩人與自由民襲擊，父母當面被殺，斯迪爾放他去黑城堡報信示警。",["char:styr","term:free-folk","term:castle-black"]],
+ [4,4,"留在黑城堡跟著守夜人生活，在訓練場自誇是村裡最好的弓箭手，對自由民的恨意深埋心底。",["char:jon","char:grenn","term:castle-black","house:nw"]],
+ [4,9,"黑城堡之戰負責升降梯，混亂中拿起弓箭，射殺正要對瓊恩放箭的耶哥蕊特，替父母報了仇。",["char:jon","char:ygritte","term:castle-black","term:free-folk"]],
+ [5,3,"瓊恩當選總司令後任命他為事務官，帶在身邊學習，如當年莫爾蒙栽培瓊恩一樣寄予厚望。",["char:jon","char:jeor","term:castle-black","house:nw"]],
+ [5,8,"瓊恩決定放自由民入關避難，奧利無法理解：殺害父母的人，怎能成為並肩作戰的盟友。",["char:jon","char:sam","term:free-folk","term:castle-black"]],
+ [5,10,"被索恩一夥說服參與叛變，在雪地裡對瓊恩刺下最後一刀，含淚喊出「為了守夜人」。",["char:jon","char:thorne","char:bowen","term:castle-black"]],
+ [6,3,"瓊恩復活後處決叛徒，奧利拒絕留下遺言，只以仇恨的目光瞪著瓊恩，隨眾人被絞死。",["char:jon","char:thorne","char:bowen","term:castle-black"]]
+ ],
+"yoren":[
+ [1,3,"守夜人募兵官，常年在君臨與各地招募新兵，與提利昂在黑城堡共飲，談起長城的艱苦。",["char:tyrion","term:castle-black","house:nw"]],
+ [1,5,"在君臨向艾德通報凱特琳逮捕提利昂的消息，提醒他蘭尼斯特家絕不會善罷甘休。",["char:ned","char:catelyn","char:tyrion","house:lannister"]],
+ [1,9,"艾德在聖堂前被斬首，他一把抓住人群中的艾莉亞，剪短她的頭髮，掩護她逃離君臨。",["char:arya","char:ned","house:nw"]],
+ [1,10,"把艾莉亞扮成男孩混進新兵隊伍，帶著詹德利等人北上，承諾把她送回臨冬城家人身邊。",["char:arya","char:gendry","term:winterfell","house:nw"]],
+ [2,3,"北上隊伍遭蘭尼斯特士兵夜襲，他為掩護孩子們力戰而死，艾莉亞與詹德利隨即被俘。",["char:arya","char:gendry","house:lannister"]]
+ ],
+"grenn":[
+ [1,3,"守夜人新兵，出身農家，身材壯碩卻頭腦簡單，訓練時被瓊恩打得鼻青臉腫，心懷不服。",["char:jon","char:pypar","term:castle-black"]],
+ [1,4,"與派普等人夜裡圍堵瓊恩報復，反被提利昂一番話點醒，漸漸與瓊恩化敵為友。",["char:jon","char:pypar","char:tyrion","term:castle-black"]],
+ [1,7,"立誓成為遊騎兵，與瓊恩、山姆、派普在神木林前宣誓，正式成為守夜人弟兄。",["char:jon","char:sam","char:pypar","house:nw"]],
+ [2,1,"隨莫爾蒙遠征隊深入長城以北，在卡斯特的堡壘外紮營，見識自由民的殘酷生活。",["char:jeor","char:jon","char:edd","term:the-wall"]],
+ [4,9,"黑城堡之戰死守隧道內門，與五名弟兄力戰巨人瑪格，門守住了，人卻再也沒有出來。",["char:jon","term:castle-black","term:free-folk","house:nw"]]
+ ],
+"pypar":[
+ [1,3,"守夜人新兵，人稱派普，原是戲班子弟，因偷竊被送上長城，嘴巴比劍更利。",["char:jon","char:grenn","term:castle-black"]],
+ [1,7,"立誓成為事務官，與瓊恩、山姆、葛倫結為摯友，在黑城堡互相扶持度過寒冬。",["char:jon","char:sam","char:grenn","house:nw"]],
+ [3,10,"山姆帶著吉莉逃回黑城堡，他與弟兄們迎接這位生還者，聽他講述龍晶殺死異鬼之事。",["char:sam","char:gilly","term:dragonglass","term:white-walkers"]],
+ [4,8,"鼴鼠村遭自由民血洗的消息傳來，黑城堡人心惶惶，他與弟兄們加緊備戰迎敵。",["term:mole-town","term:free-folk","term:castle-black","char:jon"]],
+ [4,9,"黑城堡之戰中被耶哥蕊特一箭射穿喉嚨，死在山姆懷裡，沒能等到天亮。",["char:ygritte","char:sam","term:castle-black","term:free-folk"]]
+ ],
+"jory":[
+ [1,1,"臨冬城衛隊長，羅德利克爵士的姪子，陪艾德處決逃兵，忠心耿耿守護史塔克一家。",["char:ned","char:rodrik","term:winterfell","house:stark"]],
+ [1,3,"隨艾德南下君臨就任國王之手，統領衛隊保護主人，在陌生而危險的宮廷中步步為營。",["char:ned","house:stark"]],
+ [1,4,"替艾德打探前任國王之手瓊恩·艾林之死的線索，拜訪其舊部，嗅到君臨暗流洶湧。",["char:ned","char:jonarryn","house:stark"]],
+ [1,5,"艾德在妓院外遭詹姆率人圍攻，他挺身護主，被詹姆一劍刺穿眼睛，當場死在街頭。",["char:ned","char:jaime","house:lannister"]]
+ ],
+"greatjon":[
+ [1,8,"最後壁爐城主，響應羅柏召集率軍而來，因不滿座次與羅柏爭執，被冰原狼灰風咬斷手指。",["char:robb","term:direwolves","term:winterfell","house:stark"]],
+ [1,9,"手指被咬後反而大笑服氣，隨北境大軍南下，在河間地與蘭尼斯特軍周旋作戰。",["char:robb","house:lannister","house:stark"]],
+ [1,10,"艾德死訊傳來，他率先拔劍擁立羅柏為北境之王，北境諸侯紛紛跪下宣誓效忠。",["char:robb","char:ned","char:rickard","house:stark"]],
+ [6,3,"多年未有音訊，直到兒子小瓊恩告訴拉姆斯：大瓊恩已經死了，最後壁爐城換了主人。",["char:smalljon","char:ramsay","house:stark"]]
+ ],
+"rickard":[
+ [1,10,"卡霍城主，卡史塔克家主，繼大瓊恩之後跪下擁立羅柏為北境之王，誓言血債血償。",["char:robb","char:greatjon","house:stark"]],
+ [2,1,"隨羅柏征戰西境，兒子死於詹姆之手，復仇的怒火日夜煎熬，漸漸不滿羅柏的克制。",["char:robb","char:jaime","house:stark"]],
+ [3,4,"凱特琳私放詹姆後怒不可遏，夜裡潛入地牢，殺害兩名蘭尼斯特家少年俘虜洩憤。",["char:catelyn","char:jaime","house:lannister","char:robb"]],
+ [3,5,"羅柏不顧眾人勸阻，以叛國罪親自斬下他的頭；卡史塔克軍隨即離去，北境軍力大損。",["char:robb","house:stark"]]
+ ],
+"locke":[
+ [3,2,"波頓家的獵手，奉命追捕逃亡的詹姆與布蕾妮，在河邊將兩人擒獲，押往赫倫堡。",["char:jaime","char:brienne","char:roose","house:bolton"]],
+ [3,3,"為羞辱詹姆，當眾砍斷他的持劍右手，讓名震七國的弒君者淪為廢人。",["char:jaime","char:brienne","house:lannister"]],
+ [3,7,"把布蕾妮丟進熊坑取樂，詹姆跳下坑中救人，逼得他不得不放兩人離開赫倫堡。",["char:brienne","char:jaime","term:harrenhal","house:bolton"]],
+ [4,4,"奉拉姆斯之命潛入守夜人，假意入伍接近瓊恩，實則追查布蘭·史塔克的下落。",["char:ramsay","char:jon","char:bran","term:castle-black"]],
+ [4,5,"在卡斯特堡壘找到布蘭，正要擄人時被布蘭附身的阿多扭斷脖子，死於自己的獵物之手。",["char:bran","char:hodor","term:crasters-keep","house:bolton"]]
+ ],
+"qhorin":[
+ [2,5,"傳奇遊騎兵，人稱半手，在先民拳峰與莫爾蒙會合，警告自由民已在塞外之王旗下集結成軍。",["char:jeor","char:jon","term:free-folk"]],
+ [2,6,"率小隊深入霜雪之牙偵察，瓊恩自告奮勇同行，他教這年輕人長城外的生存之道。",["char:jon","term:free-folk","house:nw"]],
+ [2,8,"小隊遭自由民伏擊，他與瓊恩被俘；他私下交代瓊恩：必要時做該做的事。",["char:jon","char:ygritte","term:free-folk"]],
+ [2,10,"為讓瓊恩取信自由民潛伏敵營，他故意激怒瓊恩，死在瓊恩劍下，以命換取情報。",["char:jon","char:ygritte","term:free-folk","house:nw"]]
+ ],
+"karl":[
+ [3,3,"守夜人遊騎兵，拳峰之戰後隨殘部退到卡斯特堡壘，饑寒交迫下怨氣沖天。",["char:craster","term:crasters-keep","house:nw"]],
+ [3,4,"帶頭叛變，殺害卡斯特與總司令莫爾蒙，守夜人在長城外自相殘殺，秩序崩壞。",["char:craster","char:jeor","term:crasters-keep","house:nw"]],
+ [4,4,"佔據卡斯特堡壘自立為王，奴役卡斯特的妻女，瓊恩率隊前來討伐叛徒。",["char:jon","term:crasters-keep","house:nw"]],
+ [4,5,"與瓊恩單挑時佔盡上風，卻被卡斯特之女刺傷分心，終被瓊恩一劍穿喉而死。",["char:jon","term:crasters-keep","house:nw"]]
+ ],
+"bowen":[
+ [5,1,"黑城堡首席事務官，掌管糧草後勤，在曼斯被處決時站在索恩一側，立場保守強硬。",["char:mance","char:thorne","term:castle-black","house:nw"]],
+ [5,2,"守夜人選舉總司令，他負責計票，瓊恩以一票之差勝出，他對結果心懷疑慮。",["char:jon","char:thorne","term:castle-black","house:nw"]],
+ [5,10,"瓊恩放自由民入關觸怒守舊派，他參與叛變，在雪地裡刺下第一刀，口稱為了守夜人。",["char:jon","char:thorne","char:olly","term:free-folk"]],
+ [6,3,"瓊恩復活後處決叛徒，他留下遺言盼瓊恩死去，隨索恩與奧利一同被絞死。",["char:jon","char:thorne","char:olly","term:castle-black"]]
+ ],
+"orell":[
+ [3,2,"自由民易形者，能附身老鷹從高空偵察，隨曼斯大軍南下，對瓊恩的投誠始終懷疑。",["char:mance","char:jon","term:wargs","term:free-folk"]],
+ [3,6,"隨托蒙德先遣隊攀越長城，途中屢次挑釁瓊恩，警告耶哥蕊特瓊恩終將背叛他們。",["char:tormund","char:ygritte","char:jon","term:the-wall"]],
+ [3,9,"瓊恩拒絕殺害無辜老人而暴露身分，他與瓊恩交手被殺，臨死意識轉入老鷹撲傷瓊恩。",["char:jon","char:ygritte","term:wargs","term:free-folk"]]
+ ],
+"styr":[
+ [4,1,"瑟恩人首領，瑟恩的馬格拿，帶著食人族戰士與托蒙德會合，準備攻打黑城堡。",["char:tormund","char:mance","term:free-folk"]],
+ [4,3,"襲擊贈地村莊，殺害奧利父母，故意放男孩去黑城堡報信，意圖引守夜人出城。",["char:olly","term:castle-black","term:free-folk"]],
+ [4,8,"率自由民血洗鼴鼠村，耶哥蕊特放過吉莉母子，村中其餘人幾乎無一倖免。",["term:mole-town","char:ygritte","char:gilly","term:free-folk"]],
+ [4,9,"黑城堡之戰與瓊恩肉搏，被瓊恩以鐵鎚砸碎頭顱，瑟恩人的攻勢隨之瓦解。",["char:jon","term:castle-black","term:free-folk"]]
+ ],
+"wunwun":[
+ [5,8,"艱難堡的巨人，屍鬼大軍來襲時徒手撕碎敵人，隨自由民登船南撤，沉默而可靠。",["char:jon","char:tormund","term:hardhome","term:wights"]],
+ [6,2,"瓊恩屍身被索恩一夥圍困時，他撞破黑城堡大門震懾眾人，助艾德一方奪回控制。",["char:jon","char:edd","char:thorne","term:castle-black"]],
+ [6,9,"私生子之戰身中數十箭仍撞開臨冬城門，讓史塔克軍攻入城內，隨後被拉姆斯射穿眼睛。",["char:jon","char:ramsay","term:battle-of-the-bastards","term:winterfell"]]
+ ],
+"karsi":[
+ [5,8,"自由民女首領，在艱難堡與瓊恩談判，力排眾議支持南撤，只求族人孩子能活下去。",["char:jon","char:tormund","term:hardhome","term:free-folk"]],
+ [5,8,"屍鬼大軍壓境，她率族人登船撤離，望著岸上死者如潮，知道艱難堡已經守不住。",["term:hardhome","term:wights","term:army-of-the-dead","char:jon"]],
+ [5,8,"面對化為屍鬼的孩童，她一時不忍下手，隨即被群起圍攻殺害，倒在艱難堡的雪地裡。",["term:hardhome","term:wights","term:white-walkers"]]
+ ],
+"leaf":[
+ [4,10,"森林之子，布蘭一行在三眼烏鴉洞穴外遭屍鬼襲擊時出手相救，引他們進入洞中。",["char:bran","char:raven","term:children-of-the-forest","term:wights"]],
+ [6,2,"在洞穴中守護布蘭修行，見證他隨三眼烏鴉回望過去，對人類的所作所為始終沉默。",["char:bran","char:raven","term:children-of-the-forest"]],
+ [6,5,"布蘭在幻象中看見真相：森林之子為對抗人類，親手創造了夜王，她承認鑄下大錯。",["char:bran","char:nightking","term:children-of-the-forest","term:white-walkers"]],
+ [6,5,"夜王率屍鬼攻入洞穴，她自爆斷後掩護布蘭與梅拉逃亡，森林之子就此凋零殆盡。",["char:bran","char:meera","char:nightking","term:wights"]]
+ ],
+"harald":[
+ [6,2,"卡霍城主，瑞卡德的幼子，因父親被羅柏處決而投靠波頓，向盧斯報告追兵死訊。",["char:rickard","char:robb","char:roose","house:bolton"]],
+ [6,3,"在臨冬城見證小瓊恩把瑞肯與歐莎獻給拉姆斯，卡史塔克與安柏兩家都站到了波頓一邊。",["char:smalljon","char:rickon","char:osha","char:ramsay"]],
+ [6,9,"私生子之戰率卡史塔克騎兵為波頓衝鋒，在亂軍中戰死，卡霍城由女兒艾麗絲繼承。",["char:ramsay","char:jon","term:battle-of-the-bastards","term:karhold"]]
+ ],
+"alys":[
+ [7,1,"卡霍女城主，父親哈拉德戰死後繼承家業，在北境會議上向瓊恩宣誓效忠，獲赦免保留封地。",["char:harald","char:rickard","char:jon","term:karhold"]],
+ [7,2,"瓊恩南下龍石島前召集諸侯，她與北境領主們留在臨冬城，備戰死者大軍的進犯。",["char:jon","char:sansa","term:winterfell","term:army-of-the-dead"]],
+ [8,1,"率卡史塔克軍抵達臨冬城，由約恩·羅伊斯迎接入城，準備迎戰夜王的大軍。",["char:yohn","term:winterfell","term:karhold","char:nightking"]],
+ [8,3,"臨冬城之戰與席恩一同在神木林護衛布蘭，被湧入的屍鬼殺害，卡史塔克家就此絕嗣。",["char:bran","char:theon","term:battle-of-winterfell","term:wights"]]
+ ],
+"smalljon":[
+ [6,3,"最後壁爐城主，大瓊恩之子，為對抗自由民與拉姆斯結盟，把瑞肯與歐莎獻作投名狀。",["char:greatjon","char:rickon","char:osha","char:ramsay"]],
+ [6,9,"私生子之戰率波頓步兵圍困史塔克軍，與托蒙德肉搏時被咬斷喉嚨，死在戰場上。",["char:tormund","char:jon","term:battle-of-the-bastards","term:free-folk"]],
+ [6,9,"他背棄安柏家世代對史塔克的忠誠，最終與波頓軍一同覆滅，最後壁爐城由幼子繼承。",["house:stark","house:bolton","term:battle-of-the-bastards","term:last-hearth"]]
+ ],
+"wyman":[
+ [6,10,"白港城主，北境最富有的封臣，史塔克家奪回臨冬城後，他與諸侯一同前來覲見瓊恩。",["char:jon","term:white-harbor","term:winterfell","house:stark"]],
+ [6,10,"萊安娜·莫爾蒙當眾斥責諸侯背棄誓言，他羞愧致歉，承認曼德勒家未盡忠誠。",["char:lyannam","char:jon","char:sansa","house:stark"]],
+ [6,10,"他率先附和擁立瓊恩為北境之王，高呼白港與北境永遠效忠史塔克家。",["char:jon","char:sansa","term:winterfell","house:stark"]]
+ ],
+"robett":[
+ [6,7,"深林堡主，瓊恩與珊莎上門求援，他以羅柏未能保護葛洛佛家為由，拒絕出兵對抗波頓。",["char:jon","char:sansa","char:robb","house:bolton"]],
+ [6,10,"史塔克家奪回臨冬城後，他在諸侯會議上擁立瓊恩為北境之王，重新效忠史塔克家。",["char:jon","char:sansa","term:winterfell","house:stark"]],
+ [7,1,"北境會議上主張嚴懲背叛的安柏與卡史塔克兩家，被瓊恩以寬容政策否決。",["char:jon","char:alys","term:winterfell","house:stark"]],
+ [8,1,"死者大軍壓境，他卻拒絕率軍赴臨冬城，退守深林堡自保，令珊莎大失所望。",["char:sansa","char:jon","term:winterfell","term:army-of-the-dead"]]
+ ],
+"wolkan":[
+ [6,1,"學士，在恐怖堡侍奉波頓家，向盧斯與拉姆斯稟報珊莎逃亡與追兵的動向。",["char:roose","char:ramsay","char:sansa","house:bolton"]],
+ [6,2,"拉姆斯殺害盧斯後，他被迫發渡鴉向北境諸侯謊稱盧斯是被敵人毒殺身亡。",["char:ramsay","char:roose","char:harald","house:bolton"]],
+ [6,10,"史塔克家奪回臨冬城，他留任城中學士，改為侍奉珊莎與瓊恩，處理文書與渡鴉。",["char:sansa","char:jon","term:winterfell","house:stark"]],
+ [7,7,"在臨冬城侍奉史塔克家，見證小指頭被珊莎與艾莉亞揭穿罪行，當場處決。",["char:sansa","char:arya","char:littlefinger","term:winterfell"]],
+ [8,3,"臨冬城之戰爆發，他與婦孺一同躲入地窖避難，熬過長夜，迎來黎明。",["term:battle-of-winterfell","term:winterfell","char:sansa"]]
+ ],
+"yohn":[
+ [4,8,"谷地領主，人稱青銅約恩，與諸侯一同審問小指頭，質疑萊莎之死另有隱情。",["char:littlefinger","char:lysa","char:sansa","term:eyrie"]],
+ [5,1,"受小指頭之託督導羅賓·艾林練劍，年幼的谷地之主怯懦無力，令他憂心忡忡。",["char:robin","char:littlefinger","term:the-vale","house:arryn"]],
+ [6,9,"率谷地騎士隨珊莎馳援臨冬城，在私生子之戰關鍵時刻殺到，扭轉戰局擊潰波頓軍。",["char:sansa","char:jon","term:battle-of-the-bastards","house:arryn"]],
+ [7,7,"留在臨冬城輔佐珊莎，見證小指頭罪行被揭穿處決，谷地與北境的同盟更加穩固。",["char:sansa","char:littlefinger","char:arya","term:winterfell"]],
+ [8,6,"出席君臨的領主議會，參與推舉布蘭為王，見證七大王國迎來新的秩序。",["char:bran","char:sansa","house:arryn"]]
+ ],
+"mirri":[
+ [1,8,"拉扎林女祭司，村莊被多斯拉克人洗劫時獲丹妮莉絲庇護，自願為受傷的卓戈卡奧療傷，態度恭順。",["char:dany","char:drogo","term:dothraki"]],
+ [1,9,"卓戈傷勢惡化，她警告血魔法須以命換命，仍應丹妮莉絲懇求在帳中舉行儀式，嚴禁任何人闖入。",["char:dany","char:drogo"]],
+ [1,10,"坦承儀式是為族人復仇：卓戈成活死人、孩子胎死腹中。她被綁上火葬堆，在龍蛋孵化之夜燒死。",["char:dany","char:drogo","term:dragon-eggs"]]
+ ],
+"illyrio":[
+ [1,1,"潘托斯富商，收留流亡的坦格利安兄妹，安排丹妮莉絲嫁給卓戈卡奧，並贈她三顆石化龍蛋為賀禮。",["char:dany","char:viserys","char:drogo","term:pentos","term:dragon-eggs"]],
+ [1,5,"悄悄來到君臨，在地窖與瓦里斯密談坦格利安與多斯拉克人的動向，談話被躲藏的艾莉亞聽見。",["char:varys","char:arya","term:dothraki"]],
+ [5,1,"瓦里斯把逃亡的提利昂藏進他在潘托斯的宅邸；他本人未露面，宅邸仍是密謀者往來厄索斯的據點。",["char:tyrion","char:varys","term:pentos","term:essos"]]
+ ],
+"xaro":[
+ [2,4,"魁爾斯十三巨子之一，在城門外以血誓作保，說服其他巨子放丹妮莉絲一行入城，並接待他們。",["char:dany","term:qarth"]],
+ [2,5,"在自家豪宅款待丹妮莉絲，炫耀財富與金庫，暗示自己能資助她奪回鐵王座，條件另有盤算。",["char:dany","term:qarth"]],
+ [2,6,"向丹妮莉絲求婚，承諾以半數財產換她出兵維斯特洛；她聽從喬拉勸告，婉拒這場交易式婚姻。",["char:dany","char:jorah","term:qarth"]],
+ [2,10,"與多莉亞共謀竊龍敗露，金庫被發現空無一物；丹妮莉絲把兩人鎖進金庫，任其在黑暗中等死。",["char:dany","char:doreah","term:qarth","term:dragons"]]
+ ],
+"kraznys":[
+ [3,1,"阿斯塔波奴隸商人，向丹妮莉絲兜售無垢者，經翻譯之口口出穢言，以為她聽不懂瓦雷利亞語。",["char:dany","term:astapor","term:unsullied","term:slavers-bay"]],
+ [3,3,"接受丹妮莉絲以一條龍換八千無垢者的出價，連身邊的翻譯一併贈送，自認佔了天大便宜。",["char:dany","term:astapor","term:unsullied"]],
+ [3,4,"交割時丹妮莉絲以瓦雷利亞語下令，無垢者倒戈；他被卓耿的龍焰當場燒死，奴隸城易主。",["char:dany","char:missandei","term:astapor","term:unsullied","term:dragons"]]
+ ],
+"hizdahr":[
+ [4,6,"彌林古老家族的貴族，父親是被丹妮莉絲釘上十字架的大奴隸主之一；他請願安葬父親，獲准。",["char:dany","term:meereen"]],
+ [5,5,"鷹身女妖之子作亂後被囚，丹妮莉絲親自到牢中宣布重開競技場，並決定嫁給他以安撫彌林貴族。",["char:dany","term:meereen","term:sons-of-the-harpy"]],
+ [5,7,"陪丹妮莉絲觀看小競技場的比武，提利昂與喬拉在場中現身；他對流血娛樂的態度與女王相左。",["char:dany","char:tyrion","char:jorah","term:meereen"]],
+ [5,9,"與丹妮莉絲成婚後出席大競技場開幕，鷹身女妖之子突襲，他在混亂中被刺客連刺數刀身亡。",["char:dany","term:meereen","term:sons-of-the-harpy"]]
+ ],
+"waif":[
+ [5,3,"黑白之院的學徒，初見艾莉亞便充滿敵意，逼問她是誰，以藤條抽打測試她是否真能成為無名之人。",["char:arya","term:house-of-black-and-white","term:faceless-men","term:braavos"]],
+ [5,6,"與艾莉亞玩「真話假話」的遊戲，識破她對身世的謊言；賈昆在一旁觀察，判斷艾莉亞尚未放下自我。",["char:arya","char:jaqen","term:house-of-black-and-white"]],
+ [5,10,"戴著賈昆的臉現身，逼艾莉亞面對自己擅殺名單外之人的後果；真正的賈昆飲毒倒下，她仍冷眼旁觀。",["char:arya","char:jaqen","term:faceless-men"]],
+ [6,2,"艾莉亞失明後，她日日持棍毆打訓練，逼她不用眼睛也能格擋；下手毫不留情，近乎享受折磨。",["char:arya","term:house-of-black-and-white","term:braavos"]],
+ [6,5,"艾莉亞奉命刺殺克蘭恩夫人，她暗中監視，並向賈昆討得承諾：任務失敗，艾莉亞的命歸她處置。",["char:arya","char:lady-crane","char:jaqen","term:faceless-men"]],
+ [6,7,"扮成老婦在橋上刺傷艾莉亞腹部，追殺至劇團一帶才失去蹤跡，認定重傷的獵物活不過今晚。",["char:arya","term:braavos"]],
+ [6,8,"殺死庇護艾莉亞的克蘭恩夫人後一路追殺，卻被引入黑暗房間，艾莉亞熄燭反殺，她的臉被掛上牆。",["char:arya","char:lady-crane","term:house-of-black-and-white"]]
+ ],
+"lady-crane":[
+ [6,5,"布拉佛斯劇團的當家女演員，在諷刺劇中扮演瑟曦，演技動人；她不知道自己已成無面者的目標。",["char:cersei","term:braavos","term:faceless-men"]],
+ [6,6,"艾莉亞在她的酒中下毒又反悔打翻，警告有人要殺她；她不以為意，反而邀艾莉亞加入劇團遠走。",["char:arya","term:braavos"]],
+ [6,7,"在後台發現重傷的艾莉亞，把她帶回家縫合傷口、餵藥照料，像母親一樣勸她離開布拉佛斯。",["char:arya","term:braavos"]],
+ [6,8,"流浪兒扮成青年闖入家中將她殺害，屍體被艾莉亞發現；她的死逼得艾莉亞正面迎戰追殺者。",["char:arya","char:waif","term:braavos"]]
+ ],
+"rakharo":[
+ [1,3,"卓戈的血盟衛之一，丹妮莉絲下令隊伍停下時，韋賽里斯拔劍威脅，他以鞭纏頸制止王子。",["char:dany","char:viserys","char:drogo","term:dothraki"]],
+ [1,10,"卓戈死後多斯拉克人四散，他選擇留下，向走出火葬堆的丹妮莉絲下跪，成為她最初的血盟衛。",["char:dany","char:drogo","term:dothraki","term:dragons"]],
+ [2,1,"隨丹妮莉絲穿越紅色荒原，被派往不同方向探尋水源與城市；她稱他是自己最後的希望，命他務必找到出路。",["char:dany","term:red-waste"]],
+ [2,2,"他的馬獨自返回營地，鞍袋裡裝著他的頭顱與辮子，疑遭敵對卡拉薩殺害；伊麗為他哀哭。",["char:dany","char:irri","term:red-waste","term:dothraki"]]
+ ],
+"obara":[
+ [5,4,"奧柏倫長女，沙蛇之首，慣用長矛。她與妹妹們在沙漠會合艾拉莉亞，誓言為父親向蘭尼斯特復仇。",["char:oberyn","char:ellaria","term:sand-snakes","term:dorne"]],
+ [5,6,"與妹妹們潛入水花園企圖綁走彌賽菈，與詹姆、波隆交手，最終被阿利歐率衛隊逮捕下獄。",["char:myrcella","char:jaime","char:bronn","char:areo","term:water-gardens"]],
+ [5,9,"在水花園看著艾拉莉亞向道朗宣誓效忠，送別彌賽菈返航；復仇計畫表面被壓下，實則暗中進行。",["char:ellaria","char:doran","char:myrcella","term:water-gardens"]],
+ [6,1,"多恩政變之日，她與二妹登上船隻刺殺崔斯坦，艾拉莉亞則在陽戟城殺死道朗，沙蛇奪下多恩。",["char:trystane","char:ellaria","char:doran","term:sunspear","term:dorne"]],
+ [7,2,"隨艾拉莉亞乘雅拉的艦隊北上，夜襲中與攸倫交手被長矛刺死，屍體被吊在船首示眾，死狀慘烈。",["char:ellaria","char:yara","char:euron","term:sand-snakes"]]
+ ],
+"nymeria-sand":[
+ [5,4,"奧柏倫次女，沙蛇之一，慣用長鞭。她與姊妹們會合艾拉莉亞，力主以彌賽菈之命逼多恩開戰。",["char:oberyn","char:ellaria","char:myrcella","term:sand-snakes","term:dorne"]],
+ [5,6,"與姊妹們在水花園襲擊彌賽菈一行，長鞭纏鬥波隆，最終被阿利歐率衛隊逮捕，與姊妹一同下獄。",["char:myrcella","char:bronn","char:areo","term:water-gardens"]],
+ [5,9,"在水花園看著艾拉莉亞向道朗宣誓，送別彌賽菈；她與姊妹表面順從，復仇之心未曾熄滅。",["char:ellaria","char:doran","char:myrcella","term:water-gardens"]],
+ [6,1,"多恩政變之日，她與長姊登船刺殺崔斯坦，配合艾拉莉亞在陽戟城弒殺道朗，沙蛇奪下多恩。",["char:trystane","char:ellaria","char:doran","term:sunspear","term:dorne"]],
+ [7,2,"隨艾拉莉亞乘雅拉的艦隊北上，夜襲中被攸倫以自己的長鞭勒死，與長姊的屍體一同吊在船首。",["char:ellaria","char:yara","char:euron","term:sand-snakes"]]
+ ],
+"tyene":[
+ [5,4,"奧柏倫與艾拉莉亞之女，沙蛇中最年輕，擅用塗毒匕首。她與姊姊們會合母親，誓言為父親復仇。",["char:oberyn","char:ellaria","term:sand-snakes","term:dorne"]],
+ [5,6,"與姊姊們在水花園襲擊彌賽菈一行，毒匕首劃傷波隆手臂，最終被阿利歐率衛隊逮捕下獄。",["char:myrcella","char:bronn","char:areo","term:water-gardens"]],
+ [5,7,"在牢中戲弄毒發的波隆，待他求饒才交出解藥；她深諳毒藥之道，也享受掌控他人生死的快感。",["char:bronn","term:dorne"]],
+ [5,9,"在水花園看著母親向道朗宣誓，送別彌賽菈；艾拉莉亞暗中以毒吻送行，她與姊姊們心知肚明。",["char:ellaria","char:doran","char:myrcella","term:water-gardens"]],
+ [6,1,"多恩政變之日，她從背後刺殺侍衛隊長阿利歐，母親隨即殺死道朗，沙蛇一派奪下多恩大權。",["char:areo","char:ellaria","char:doran","term:sunspear"]],
+ [7,2,"隨母親乘雅拉的艦隊北上，夜襲中姊姊們戰死，她與母親被攸倫生擒，作為獻給瑟曦的禮物。",["char:ellaria","char:yara","char:euron","char:cersei","term:sand-snakes"]],
+ [7,3,"被囚於君臨地牢，瑟曦以同樣的毒吻毒殺她，逼艾拉莉亞眼睜睜看著女兒在面前慢慢死去。",["char:cersei","char:ellaria","term:dorne"]]
+ ],
+"areo":[
+ [5,2,"道朗親王的侍衛隊長，來自諾佛斯，持長柄斧寸步不離。他警告艾拉莉亞，親王的耐心有限。",["char:doran","char:ellaria","term:water-gardens","term:dorne"]],
+ [5,6,"率衛隊趕到水花園，制止沙蛇綁架彌賽菈的混戰，將沙蛇三姊妹與詹姆、波隆一併逮捕下獄。",["char:myrcella","char:jaime","char:bronn","term:sand-snakes","term:water-gardens"]],
+ [5,9,"在水花園監督艾拉莉亞向道朗宣誓效忠，送別彌賽菈返航；他對沙蛇一派的戒心從未放下。",["char:doran","char:ellaria","char:myrcella","term:water-gardens"]],
+ [6,1,"道朗接獲彌賽菈死訊時，他被泰茵從背後一刀刺穿脊背，當場身亡，終究未能護住他效忠一生的親王。",["char:doran","char:tyene","char:myrcella","term:sunspear"]]
+ ],
+"randyll":[
+ [6,6,"角陵領主，在晚宴上羞辱山姆與吉莉；山姆離家時偷走祖傳寶劍「碎心」，令他震怒不已。",["char:sam","char:gilly","term:horn-hill","term:heartsbane"]],
+ [7,2,"在君臨受瑟曦召見，詹姆以南境守護之位相誘，他終究背棄提利爾家，倒向蘭尼斯特，誓言效忠新女王。",["char:cersei","char:jaime","house:tyrell","house:lannister"]],
+ [7,3,"隨蘭尼斯特軍攻陷高庭，提利爾家就此覆滅；他向詹姆回報戰況，神情冷峻毫無喜色，只談軍務。",["char:jaime","char:olenna","term:highgarden"]],
+ [7,4,"率塔利軍隨詹姆護送高庭糧草，在玫瑰大道遭丹妮莉絲與多斯拉克騎兵伏擊，兵敗被俘，糧草盡失。",["char:jaime","char:dany","term:field-of-fire","term:highgarden"]],
+ [7,5,"拒絕向丹妮莉絲屈膝，寧死不降；提利昂勸阻無效，他與狄肯一同被卓耿的龍焰燒死，毫不退縮。",["char:dany","char:dickon","char:tyrion"]]
+ ],
+"dickon":[
+ [6,6,"角陵晚宴上與山姆重逢，席間對吉莉的出身頗不以為然，是父親眼中理想的繼承人選，前途無量。",["char:sam","char:gilly","term:horn-hill"]],
+ [7,2,"隨父赴君臨覲見瑟曦，詹姆屢次叫錯他的名字；塔利家就此倒向蘭尼斯特陣營作戰，聽候調遣。",["char:randyll","char:cersei","char:jaime"]],
+ [7,4,"攻陷高庭後向詹姆坦言殺戮氣味難忘；玫瑰大道伏擊之中，他出手救下詹姆一命，贏得敬意。",["char:jaime","term:field-of-fire","term:highgarden"]],
+ [7,5,"父親拒降後他主動站出同死，拒絕屈膝與流放守夜人，與藍道一同被龍焰處死，父子同命。",["char:randyll","char:dany","char:tyrion"]]
+ ],
+"walda":[
+ [4,2,"隨盧斯抵達恐怖堡，初見繼子拉姆斯；她是瓦德·佛雷的孫女，嫁妝據說與體重等值的白銀。",["char:roose","char:ramsay","char:walder","term:dreadfort"]],
+ [5,3,"隨波頓家遷入臨冬城，迎接前來成婚的珊莎，對拉姆斯的真面目似乎一無所知，天真無邪。",["char:sansa","char:ramsay","term:winterfell"]],
+ [5,5,"懷孕的消息在晚宴上宣布，盧斯透露是個男孩；這讓私生子拉姆斯的繼承地位岌岌可危，暗流洶湧。",["char:roose","char:ramsay"]],
+ [6,2,"產下兒子不久，拉姆斯弒父後將她與嬰孩騙入犬舍，母子二人被獵犬活活咬死，無人相救。",["char:ramsay","char:roose","term:winterfell"]]
+ ],
+"roslin":[
+ [3,9,"瓦德之女，在孿河城與艾德慕成婚；艾德慕原以為新娘貌醜，揭開面紗後大感意外驚喜，滿心歡喜。",["char:edmure","char:walder","term:the-twins"]],
+ [3,9,"婚宴進行到鬧洞房環節時被帶離大廳；隨後紅色婚禮爆發，她因此躲過了屠殺現場，保住性命。",["char:edmure","term:red-wedding","term:the-twins"]],
+ [6,8,"據詹姆所言，她已為艾德慕生下一子；詹姆以母子性命要脅被囚的艾德慕交出奔流城，毫不留情。",["char:edmure","char:jaime","term:riverrun"]]
+ ],
+"black-walder":[
+ [3,6,"與洛薩奉瓦德之命到奔流城，提出佛雷家重返北境軍的條件：艾德慕須迎娶佛雷之女，別無選擇。",["char:lothar","char:walder","char:robb","term:riverrun"]],
+ [3,9,"紅色婚禮上，凱特琳挾持瓦德之妻要脅放人，他仍割開凱特琳的喉嚨，冷酷無情，毫不猶豫。",["char:catelyn","char:walder","term:red-wedding"]],
+ [6,6,"奉父親之命與洛薩率軍圍攻奔流城，企圖奪回被黑魚佔據的徒利家堡壘與河間地，勢在必得。",["char:lothar","char:walder","char:blackfish","term:riverrun"]],
+ [6,10,"與洛薩被艾莉亞殺害，屍體被做成派餅端給瓦德；艾莉亞隨即割喉，為家人復仇，血債血償。",["char:lothar","char:arya","char:walder","term:the-twins"]]
+ ],
+"lothar":[
+ [3,6,"與黑瓦德到奔流城談判，代表父親提出艾德慕聯姻條件，換取佛雷家原諒羅柏毀約，重修舊好。",["char:black-walder","char:walder","char:robb","char:edmure","term:riverrun"]],
+ [3,9,"紅色婚禮樂聲響起之時，他連刺懷孕的泰莉莎腹部，成為屠殺開始的殘忍序幕，血流滿地。",["char:talisa","char:robb","term:red-wedding"]],
+ [6,7,"圍攻奔流城時以絞死艾德慕要脅黑魚投降，卻被黑魚識破只是虛張聲勢的把戲，徒勞無功。",["char:edmure","char:blackfish","char:black-walder","term:riverrun"]],
+ [6,10,"與黑瓦德同被艾莉亞殺害做成派餅；瓦德吃下之後才得知真相，隨即被割喉而死，父子同亡。",["char:black-walder","char:arya","char:walder","term:the-twins"]]
+ ],
+"myranda":[
+ [4,2,"拉姆斯的情婦，陪他帶著獵犬追獵少女，以弓箭射傷獵物取樂，性格殘忍而嫉妒，令人髮指。",["char:ramsay","char:theon","term:dreadfort"]],
+ [5,6,"在臨冬城替珊莎沐浴時提起拉姆斯舊情人的下場，話裡帶刺，意在恐嚇這位新娘，暗藏敵意。",["char:sansa","char:ramsay","term:winterfell"]],
+ [5,10,"持弩在城牆上攔截逃亡的珊莎，揚言只傷不殺；席恩挺身將她推下城牆，當場摔死，命喪當場。",["char:sansa","char:theon","term:winterfell"]]
+ ],
+"aeron":[
+ [6,2,"巴隆墜橋身亡之後，他以淹神祭司身分在派克主持葬禮，宣布將召開選王會選出新王，鐵民齊聚。",["char:balon","char:yara","term:pyke","term:iron-islands"]],
+ [6,5,"主持選王會，雅拉與席恩爭取鐵民支持之時，攸倫現身自承弒兄，贏得眾人擁戴，無人能擋。",["char:yara","char:theon","char:euron","term:kingsmoot"]],
+ [6,5,"將攸倫按入海中施行淹溺儀式，攸倫自行甦醒之後，他為其加冕為鐵群島之王，儀式完成。",["char:euron","term:kingsmoot","term:iron-islands"]]
+ ],
+"salladhor":[
+ [2,2,"里斯海盜船長，戴佛斯的舊識；他受雇率艦隊助史坦尼斯攻打君臨，覬覦豐厚戰利品，精打細算。",["char:davos","char:stannis","term:dragonstone"]],
+ [3,1,"黑水河之役後，戴佛斯漂流到礁石上求生，他的船隻將老友救起，勸他別再送死，保住性命。",["char:davos","char:stannis","term:battle-of-blackwater"]],
+ [4,6,"在布拉佛斯浴場與戴佛斯重逢，戴佛斯正為史坦尼斯向鐵金庫借貸募兵而四處奔走，舊情未減。",["char:davos","char:stannis"]]
+ ],
+"hotpie":[
+ [1,10,"君臨麵包學徒，隨守夜人新兵隊伍北上；他與詹德利、女扮男裝的艾莉亞一路同行，相依為命。",["char:arya","char:gendry","term:kingsroad"]],
+ [2,5,"被蘭尼斯特軍俘虜後押往赫倫堡，他靠一手廚藝在廚房謀得差事，遠離戰場廝殺，勉強保命。",["char:arya","char:gendry","term:harrenhal"]],
+ [3,3,"隨艾莉亞被無旗兄弟會帶到十字路口旅店，他以麵包手藝換得廚師工作，決定留下，安頓下來。",["char:arya","char:gendry","term:brotherhood"]],
+ [4,7,"布蕾妮與波德瑞克投宿旅店，他透露艾莉亞曾被兄弟會擄走，說不定還活在世上，指引方向。",["char:brienne","char:podrick","char:arya","term:brotherhood"]],
+ [7,2,"艾莉亞重返旅店，他端上派餅招待，並告訴她波頓家已滅、瓊恩成了北境之王，改變行程。",["char:arya","char:jon","house:bolton"]]
+ ],
+"aerys":[
+ [1,2,"坦格利安王朝末代國王，晚年瘋狂殘暴，被詹姆弒殺；他的暴政引發勞勃的叛亂，坦格利安王朝就此覆滅。",["char:jaime","char:robert","house:targaryen","term:roberts-rebellion"]],
+ [6,5,"布蘭在幻象中看見他高喊「把他們全燒了」，瘋王臨死前的瘋狂，成為坦格利安家族揮之不去的陰影。",["char:bran","house:targaryen"]]
+ ],
+"jonarryn":[
+ [1,1,"勞勃的國王之手、艾林谷公爵，劇集開場前猝逝；他的死引出艾德南下君臨接任，也埋下重重疑雲。",["char:robert","char:ned","house:arryn","term:hand-of-the-king"]],
+ [4,5,"萊莎臨死前供出：當年是她受小指頭唆使毒殺丈夫瓊恩·艾林，嫁禍蘭尼斯特，挑起兩家猜忌。",["char:lysa","char:littlefinger","house:lannister"]]
+ ]
 };
 /*BIO_END*/

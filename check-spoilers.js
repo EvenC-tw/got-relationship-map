@@ -66,7 +66,7 @@ const PHOTO_MIN={tommen:[[4,3]],myrcella:[[5,4]],daario:[[4,1]],mountain:[[2,1],
  jaime:[[3,3],[4,1],[7,7],[8,2]],bran:[[4,10],[7,3],[8,6]],theon:[[2,6],[4,2],[6,7],[8,1]],
  sam:[[3,8],[6,10],[8,1]],davos:[[5,10],[7,1],[8,6]],jorah:[[4,8],[7,5],[8,3]],varys:[[5,1],[7,1],[8,5]],
  brienne:[[4,4],[6,2],[8,2]],hound:[[3,8],[6,7],[8,5]],littlefinger:[[4,5],[6,10],[7,7]],
- margaery:[[3,2],[5,3],[6,10]],robb:[[1,10],[3,1]],tywin:[[2,10],[4,1]],joffrey:[[1,7],[4,2]]};
+ margaery:[[3,2],[5,3],[6,10]],robb:[[1,10],[3,1]],tywin:[[2,10],[4,1]],joffrey:[[1,7],[4,2]],lancel:[[5,1]]};
 let photoChars=0,photoLooks=0;
 G.CHARS.forEach(c=>{const L=PT[c.id];if(!L)return;photoChars++;
  if(ix(L[0][0])!==ix(c.introduced))errors.push(`portrait ${c.id} first look ${ep(L[0][0])} must start at intro ${ep(c.introduced)}`);
