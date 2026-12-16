@@ -191,7 +191,7 @@ body.ego-open{overflow:hidden}
 /* perf: height:100vh (not inset:0) so the iOS toolbar showing/hiding does not resize and re-raster this layer */
 #hbg{position:fixed;top:0;left:0;right:0;height:100vh;z-index:0;pointer-events:none;contain:strict;
  background:radial-gradient(ellipse 95% 60% at 50% 34%,var(--ht1,transparent),transparent 78%),linear-gradient(180deg,var(--ht1b,transparent),var(--ht2,transparent))}
-#hbg .hmark{position:absolute;left:50%;top:calc(var(--hdr) + (100vh - var(--hdr)) * .5);width:min(84vw,440px);height:min(84vw,440px);transform:translate(-50%,-50%);
+#hbg img.hmark{object-fit:contain}#hbg .hmark{position:absolute;left:50%;top:calc(var(--hdr) + (100vh - var(--hdr)) * .5);width:min(84vw,440px);height:min(84vw,440px);transform:translate(-50%,-50%);
  color:var(--hmark,#5a3d24);opacity:.085;animation:hbgIn .3s ease-out both}
 @keyframes hbgIn{from{opacity:0}to{opacity:.085}}
 #hbg.season-in .hmark{animation:hbgIn .3s ease-out both}
@@ -264,7 +264,7 @@ select{border:1px solid var(--gold);border-radius:6px;background-color:var(--pap
 section.house{margin:16px 10px 8px;padding:10px 10px 12px;border:1px solid var(--edge);border-radius:14px;background:linear-gradient(180deg,rgba(255,250,235,.5),rgba(255,250,235,.14));box-shadow:inset 0 0 0 3px rgba(255,250,235,.35),0 3px 10px rgba(59,35,12,.14)}
 section.house::after{transition:opacity .3s;box-shadow:0 0 0 2px var(--gold2),0 0 18px rgba(196,154,82,.5)}
 .hhead{padding:2px 4px 10px;border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(255,250,235,.55)}
-.sigil svg{width:82%;height:82%;display:block}.sigil.mini{width:24px;height:26px;border-width:1.5px}.sigil{width:44px;height:48px;border-radius:46% 46% 50% 50%/34% 34% 66% 66%;box-shadow:0 2px 5px rgba(59,35,12,.3),inset 0 0 0 2px rgba(255,248,226,.35);font-size:16px}
+.sigil svg{width:82%;height:82%;display:block}.sigil img{width:100%;height:100%;display:block;object-fit:contain}.sigil.real{background:transparent!important;border:none;box-shadow:none;border-radius:0;overflow:visible}.sigil.real.mini{width:22px;height:24px}.sigil.mini{width:24px;height:26px;border-width:1.5px}.sigil{width:44px;height:48px;border-radius:46% 46% 50% 50%/34% 34% 66% 66%;box-shadow:0 2px 5px rgba(59,35,12,.3),inset 0 0 0 2px rgba(255,248,226,.35);font-size:16px}
 .hhead h2{font-size:19px;letter-spacing:.1em}
 .hhead .hsub{letter-spacing:.03em}
 .node,.ecard{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--cardhi),var(--card));box-shadow:var(--shadow)}
@@ -379,7 +379,7 @@ footer::before{color:var(--ink2)}
 <li>人物傳記時間軸：逐集事實查證自 Game of Thrones Wiki 的分集說明，文字為原創 zh-TW 撰寫；人物、關係與英文原名解說依影集內容自行整理。</li>
 <li>人物頭像：以演員的真實照片裁切臉部，縮成 48×48 像素、28 色的像素圖（屬改作）。照片優先採用 <a href="https://commons.wikimedia.org/" rel="noopener" target="_blank">Wikimedia Commons</a> 的自由授權圖（CC BY、CC BY-SA、CC0 或公有領域），依各授權標示作者；CC BY-SA 圖的像素化版本以相同授權釋出。找不到自由授權照片的少數角色，改用經 Game of Thrones Wiki 取得的影集劇照或演員照片，版權屬原權利人（HBO 等），僅作粉絲非營利用途。
 <details class="pcred" id="pcred"><summary id="pcredSum">頭像來源</summary><ol id="pcredList"></ol></details></li>
-<li>《權力遊戲》（Game of Thrones）與《冰與火之歌》（A Song of Ice and Fire）的版權屬於 HBO 與喬治·R·R·馬丁（George R. R. Martin）。本站是非官方的粉絲整理，與 HBO 無關。家徽浮水印為自繪的簡化圖形，非官方圖像。</li>
+<li>《權力遊戲》（Game of Thrones）與《冰與火之歌》（A Song of Ice and Fire）的版權屬於 HBO 與喬治·R·R·馬丁（George R. R. Martin）。本站是非官方的粉絲整理，與 HBO 無關。家族家徽圖檔取自 Game of Thrones Wiki 各家族頁的家徽盾圖（版權屬 HBO 等原權利人，僅作粉絲非營利用途）；守夜人、自由民、宮廷與其他勢力無正式家徽，圖示為自繪象徵圖形。</li>
 </ul></details></footer>
 <section id="ego" aria-label="人物關係圖（聚焦）"></section>
 <script>
@@ -389,6 +389,8 @@ footer::before{color:var(--ink2)}
 /*@@AVATARS@@*/
 /*@@PORTRAITS@@*/
 /*@@BIO@@*/
+/*@@SIGILS@@*/
+if(typeof SIGIL_IMG==="undefined")var SIGIL_IMG={};
 if(typeof PORTRAITS==="undefined"){var PORTRAITS={},PORTRAIT_CREDITS=[];}
 if(typeof AV_LOOKS==='undefined'){var AV_LOOKS={},AV_PAL={};}
 if(typeof NAME_NOTES==='undefined')var NAME_NOTES=[];
@@ -715,7 +717,7 @@ function renderCredits(){var L=creditsAt(cur),fr=0,ot=0;L.forEach(function(k){if
  $('pcredList').innerHTML=L.map(function(k){if(k.none)return '<li>'+esc(k.zh)+'：沒有合適的照片，沿用自繪像素頭像</li>';
   return '<li>'+esc(k.zh)+(k.first?'':'（'+epTxt(k.from)+'起）')+'｜<span class="en">'+esc(k.actor)+'</span>｜'+(k.free?'攝影：':'權利人：')+'<span class="en">'+esc(k.author)+'</span>｜'+(k.licenseUrl?'<a href="'+esc(k.licenseUrl)+'" rel="noopener" target="_blank">'+esc(k.license)+'</a>':esc(k.license))+'｜<a href="'+esc(k.page)+'" rel="noopener" target="_blank">'+(k.free?'Wikimedia Commons':'Game of Thrones Wiki')+'</a></li>';}).join('');}
 $('pcred').addEventListener('toggle',renderCredits);$('about').addEventListener('toggle',renderCredits);
-// ---- house background: muted tint + faint hand-drawn sigil watermark (simple original shapes, not copied art) ----
+// ---- house background: muted tint + faint real house-sigil shield watermark (SIGIL_IMG; symbolic SVG fallback for factions) ----
 function starPts(n,r1,r2,cx,cy,rot){var p=[];for(var i=0;i<n*2;i++){var r=i%2?r2:r1,a=(rot||0)+Math.PI*i/n-Math.PI/2;p.push((cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1));}return 'M'+p.join(' L')+'Z';}
 function circ(cx,cy,r){return 'M'+(cx-r)+' '+cy+'a'+r+' '+r+' 0 1 0 '+(2*r)+' 0a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0Z';}
 var SIG_F=function(d){return '<path fill-rule="evenodd" d="'+d+'"/>';},SIG_S=function(d,w){return '<path fill="none" stroke="currentColor" stroke-width="'+(w||7)+'" stroke-linecap="round" stroke-linejoin="round" d="'+d+'"/>';};
@@ -736,7 +738,8 @@ var SIGILS={
  court:function(){var s='';for(var i=0;i<11;i++){var a=(-75+15*i)*Math.PI/180;s+='M100 150L'+(100+92*Math.sin(a)).toFixed(1)+' '+(150-92*Math.cos(a)).toFixed(1);}return SIG_S(s,5)+SIG_F('M60 140H140V164H60Z M68 164H80V192H68Z M120 164H132V192H120Z');},
  other:function(){return SIG_F(starPts(8,86,20,100,100)+' '+circ(100,100,10))+SIG_S(circ(100,100,62).replace(/Z$/,''),3);}
 };
-function sigilSVG(h,cls){var bg=h.id==='tully'?'linear-gradient(180deg,#2f5d8a 0 34%,#8f2a22 34% 52%,#2f5d8a 52% 70%,#8f2a22 70% 84%,#2f5d8a 84%)':h.c1;
+function sigilSVG(h,cls){if(SIGIL_IMG[h.id])return '<span class="sigil real '+(cls||'')+'" role="img" aria-label="'+esc(h.zh)+'家徽：'+esc(h.sig)+'"><img src="'+SIGIL_IMG[h.id]+'" alt="" decoding="async" draggable="false"></span>';
+ var bg=h.c1;
  return '<span class="sigil '+(cls||'')+'" style="background:'+bg+';color:'+h.c2+'" role="img" aria-label="'+esc(h.zh)+'家徽：'+esc(h.sig)+'"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true" focusable="false">'+(SIGILS[h.id]||SIGILS.other)()+'</svg></span>';}
 function hexRgb(h){h=h.replace('#','');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16);});}
 function mixRgb(a,b,t){return a.map(function(v,i){return Math.round(v*(1-t)+b[i]*t);});}
@@ -749,7 +752,7 @@ function applyHouseTheme(id){
  rs.setProperty('--ht1','rgba('+m1+',.22)');rs.setProperty('--ht1b','rgba('+m1+',.09)');rs.setProperty('--ht2','rgba('+m2+',.1)');rs.setProperty('--hedge','rgba('+m1+',.45)');rs.setProperty('--hmark','rgb('+mk+')');
  if(!hbgEl)hbgEl=document.getElementById('hbg');
  hbgEl.setAttribute('data-h',id);
- hbgEl.innerHTML='<svg class="hmark" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true" focusable="false">'+(SIGILS[id]||SIGILS.other)()+'</svg>';
+ hbgEl.innerHTML=SIGIL_IMG[id]?'<img class="hmark" src="'+SIGIL_IMG[id]+'" alt="" decoding="async" draggable="false">':'<svg class="hmark" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true" focusable="false">'+(SIGILS[id]||SIGILS.other)()+'</svg>';
 }
 function renderHouse(){
  applyHouseTheme(curHouse);
