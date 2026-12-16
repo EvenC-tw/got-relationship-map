@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
 <meta name="theme-color" content="#e9d6ad">
 <link rel="icon" href="data:,">
-<meta name="got-map-version" content="v9-contrast">
+<meta name="got-map-version" content="v10-house-theme">
 <title>維斯特洛人物關係圖・權力遊戲</title>
 <style>
 :root{
@@ -342,6 +342,93 @@ select,.hbtn,.chip,.back,.node,.ecard,.gl-search,.legend .legclose{color:var(--i
 .node.dead,.ecard.dead,.ego-center.dead{opacity:.72}
 .about a{color:var(--seal)}
 footer::before{color:var(--ink2)}
+
+/* ===== v10 house-colour theming: content below the faction switcher takes the house sigil palette.
+   Header / season selectors / faction switcher keep the per-season theme. Roles: --hbg tinted parchment
+   (dark houses go truly dark), --hink deepest sigil colour, --haccent original sigil colour for small
+   areas only, --hacctx accent darkened/brightened to AA for text links. All text pairs audited >=4.5:1. */
+body[data-house="stark"]{--hbg:#f4f1ea;--hbg2:#e7e2d6;--hink:#2e3438;--hink2:#4c565e;--hcard:#fbf9f4;--hcardhi:#ffffff;--haccent:#5b6670;--hacctx:#46525c;--hseal:#3d4852;--hsealtx:#f4f1ea;--hcur:#ece7db;--hsoft:#eef0ee}
+body[data-house="lannister"]{--hbg:#f7ecea;--hbg2:#eed8d2;--hink:#5c0f14;--hink2:#7a3038;--hcard:#fdf6f2;--hcardhi:#fffaf6;--haccent:#8c1d24;--hacctx:#7d161d;--hseal:#7d161d;--hsealtx:#f8ead0;--hcur:#f3ddd4;--hsoft:#f8e9e2}
+body[data-house="baratheon"]{--hbg:#f7efdb;--hbg2:#eee0bc;--hink:#241a05;--hink2:#54451c;--hcard:#fdf8ea;--hcardhi:#fffdf4;--haccent:#b98a1e;--hacctx:#75580e;--hseal:#6e520c;--hsealtx:#f8ead0;--hcur:#f2e3ba;--hsoft:#f8efd6}
+body[data-house="targaryen"]{--hbg:#17151a;--hbg2:#100e13;--hink:#f2e9e4;--hink2:#cdbcb2;--hcard:#221e26;--hcardhi:#2a242e;--haccent:#c1272d;--hacctx:#ec7568;--hseal:#a31f26;--hsealtx:#f8ead0;--hcur:#2b1d22;--hsoft:#262028}
+body[data-house="arryn"]{--hbg:#e9f1f8;--hbg2:#d8e6f2;--hink:#123a5c;--hink2:#33597c;--hcard:#f6fafd;--hcardhi:#ffffff;--haccent:#2f6da3;--hacctx:#20567f;--hseal:#1d4e73;--hsealtx:#f2f7fb;--hcur:#dbe9f4;--hsoft:#eef4fa}
+body[data-house="tully"]{--hbg:#eaf0f6;--hbg2:#d9e4ef;--hink:#12355e;--hink2:#365476;--hcard:#f7fafc;--hcardhi:#ffffff;--haccent:#2f5d8a;--hacctx:#9c2b2e;--hseal:#1d4e73;--hsealtx:#f2f7fb;--hcur:#f0e2dd;--hsoft:#edf2f7}
+body[data-house="greyjoy"]{--hbg:#15161a;--hbg2:#0f1013;--hink:#ece5d3;--hink2:#c9bfa4;--hcard:#1e2126;--hcardhi:#272b31;--haccent:#c9a227;--hacctx:#d9b84a;--hseal:#7d610f;--hsealtx:#fff6dd;--hcur:#26241c;--hsoft:#22252b}
+body[data-house="martell"]{--hbg:#fbeee2;--hbg2:#f6ddc4;--hink:#5e2408;--hink2:#7d4520;--hcard:#fdf7ee;--hcardhi:#fffaf2;--haccent:#c75b16;--hacctx:#9c4410;--hseal:#9c3a10;--hsealtx:#fdeedd;--hcur:#f7e0c8;--hsoft:#fbeadd}
+body[data-house="tyrell"]{--hbg:#edf3e4;--hbg2:#dde9cb;--hink:#1e3d1a;--hink2:#3f5c33;--hcard:#f8fbf2;--hcardhi:#ffffff;--haccent:#7a9426;--hacctx:#4c6414;--hseal:#3e5c1e;--hsealtx:#f4f8e8;--hcur:#e2edcb;--hsoft:#f0f5e4}
+body[data-house="bolton"]{--hbg:#f7e8ea;--hbg2:#efd3d8;--hink:#4a1220;--hink2:#6e3342;--hcard:#fdf5f6;--hcardhi:#fffafb;--haccent:#a13a4d;--hacctx:#8c2a3e;--hseal:#7d2236;--hsealtx:#f9e8ea;--hcur:#f2d7dc;--hsoft:#f8e9ec}
+body[data-house="frey"]{--hbg:#eceef2;--hbg2:#dde1e8;--hink:#26324a;--hink2:#46536c;--hcard:#f8f9fb;--hcardhi:#ffffff;--haccent:#4a5f86;--hacctx:#3a4f73;--hseal:#33476a;--hsealtx:#eef1f6;--hcur:#dde3ec;--hsoft:#eef0f4}
+body[data-house="nw"]{--hbg:#14181d;--hbg2:#0e1216;--hink:#e8edf2;--hink2:#b9c8d4;--hcard:#1c222a;--hcardhi:#242c36;--haccent:#7d93a8;--hacctx:#a9c2d6;--hseal:#33505e;--hsealtx:#eaf2f8;--hcur:#1e2a33;--hsoft:#20272f}
+body[data-house="free"]{--hbg:#e8eef0;--hbg2:#d7e2e4;--hink:#22303a;--hink2:#43565f;--hcard:#f6f9fa;--hcardhi:#ffffff;--haccent:#5d7d8c;--hacctx:#3d5a68;--hseal:#33505e;--hsealtx:#eef4f6;--hcur:#dbe7e9;--hsoft:#ecf2f3}
+body[data-house="court"]{--hbg:#1d1a26;--hbg2:#14121c;--hink:#f0e6cf;--hink2:#cbbd9d;--hcard:#272233;--hcardhi:#2f2940;--haccent:#c9a227;--hacctx:#dcbc5e;--hseal:#6d5510;--hsealtx:#f8ead0;--hcur:#2c2438;--hsoft:#282233}
+body[data-house="other"]{--hbg:#e9ece7;--hbg2:#d9ded6;--hink:#26332f;--hink2:#4a5a52;--hcard:#f7f9f6;--hcardhi:#ffffff;--haccent:#2c4a52;--hacctx:#2c4a52;--hseal:#2c4a52;--hsealtx:#eef3f0;--hcur:#dde5dd;--hsoft:#edf0eb}
+body[data-house]{--hline:color-mix(in srgb,var(--hink) 34%,transparent);
+ background-color:var(--hbg);background-image:radial-gradient(ellipse 90% 55% at 50% 0%,color-mix(in srgb,var(--hcardhi) 50%,transparent),transparent 70%),linear-gradient(180deg,var(--hbg),var(--hbg2) 55%,var(--hbg));
+ transition:background-color .3s ease-out}
+#map,footer,#ego,#glossary,#termdetail{--ink:var(--hink);--ink2:var(--hink2);--paper3:var(--hcard);--card:var(--hcard);--cardhi:var(--hcardhi);--edge:var(--haccent);--red:var(--hacctx);--gold:var(--haccent);--gold2:var(--haccent);--seal:var(--hseal);--line:var(--hline);color:var(--hink)}
+#map *,footer *,#ego *,#glossary *,#termdetail *{transition:background-color .3s ease-out,color .3s ease-out,border-color .3s ease-out,transform .18s ease-out,opacity .18s ease-out}
+#hbg{background:none}
+#hbg .hmark{opacity:.08}
+body[data-house="targaryen"] #hbg .hmark,body[data-house="greyjoy"] #hbg .hmark,body[data-house="court"] #hbg .hmark{opacity:.16}
+body[data-house="nw"] #hbg .hmark{color:#b8c7d4;opacity:.12}
+body[data-house="free"] #hbg .hmark{color:#43565f;opacity:.1}
+body[data-house="other"] #hbg .hmark{color:#2c4a52;opacity:.1}
+section.house{border-color:var(--hline);background:linear-gradient(180deg,color-mix(in srgb,var(--hcard) 55%,transparent),transparent);box-shadow:none}
+section.house::after{box-shadow:0 0 0 2px var(--haccent)}
+.hhead{border-bottom:2px solid var(--haccent);box-shadow:none}
+.node,.ecard{border-color:var(--hline);background:linear-gradient(180deg,var(--hcardhi),var(--hcard));color:var(--hink);-webkit-text-fill-color:var(--hink)}
+.cnt,.elabel,.ego-center .meta{background:var(--hsoft);border-color:var(--hline)}
+.elabel{color:var(--hink)}
+.node.dead,.ecard.dead,.ego-center.dead{opacity:.85}
+#ego{background:linear-gradient(180deg,var(--hbg),var(--hbg2))}
+.ego-top{background:linear-gradient(180deg,var(--hbg) 80%,transparent)}
+.back{background:var(--hcard);border-color:var(--haccent);color:var(--hink);-webkit-text-fill-color:var(--hink)}
+.backprev{background:var(--hseal);color:var(--hsealtx);-webkit-text-fill-color:var(--hsealtx);border-color:var(--haccent)}
+.ego-center{border-color:var(--haccent);background:linear-gradient(180deg,var(--hcardhi),var(--hcard));box-shadow:0 5px 16px rgba(0,0,0,.25)}
+.ego-center::before{color:var(--hacctx)}
+.ego-center::after{background:var(--hseal);color:var(--hsealtx)}
+.egrp{color:var(--hink)}
+.bio li,.td-seg{border-color:var(--hline);border-left:3px solid var(--haccent);background:linear-gradient(180deg,var(--hcardhi),var(--hcard))}
+.bio li.cur,.td-seg.cur{border-left-color:var(--hacctx);background:var(--hcur)}
+.bio::before{background:var(--hline)}
+.bio li::before{background:var(--hcardhi);border-color:var(--haccent)}
+.bio li.cur::before{background:var(--hseal);border-color:var(--hsealtx)}
+.bio .bep{background:var(--hink);color:var(--hbg)}
+.bio li.cur .bep{background:var(--hseal);color:var(--hsealtx)}
+.biolink{color:var(--hacctx);text-decoration-color:color-mix(in srgb,var(--hacctx) 55%,transparent)}
+.biolink:active{color:var(--hacctx)}
+.refbtn{background:var(--hsoft);border-color:var(--hline);color:var(--hacctx)}
+.refbtn:active{background:var(--hcur)}
+#glossary,#termdetail{background:var(--hcard);border-color:var(--haccent)}
+.gl-search{background:var(--hcardhi);border-color:var(--haccent);color:var(--hink);-webkit-text-fill-color:var(--hink)}
+.gl-search::placeholder{color:var(--hink2);opacity:1}
+.chip{background:var(--hcardhi);border-color:var(--hline);color:var(--hink);-webkit-text-fill-color:var(--hink)}
+.chip[aria-pressed="true"]{background:var(--hseal);color:var(--hsealtx);-webkit-text-fill-color:var(--hsealtx);border-color:var(--haccent)}
+.chip:disabled{opacity:.75}
+.gl-item{border-bottom-color:var(--hline)}
+.gl-item .cat{border-color:var(--hink2)}
+footer{color:var(--hink)}
+.about summary{background:var(--hsoft);border-color:var(--hline)}
+.about[open] summary{background:var(--hcur)}
+.about a{color:var(--hacctx)}
+#map :focus-visible,#ego :focus-visible,#glossary :focus-visible,#termdetail :focus-visible,footer :focus-visible{outline-color:var(--hacctx)}
+.node.active{box-shadow:0 0 0 3px var(--haccent),0 3px 10px rgba(0,0,0,.3)}
+/* relationship arc strokes were hardcoded dark brown: recolour via attribute selectors */
+#map svg.arcs path[stroke="#3a2312"],#ego svg path[stroke="#3a2312"]{stroke:var(--hink)}
+#map svg.arcs path[stroke="#8a1c1c"],#ego svg path[stroke="#8a1c1c"]{stroke:var(--hacctx)}
+#map svg.arcs path[stroke="#6b5a45"],#ego svg path[stroke="#6b5a45"]{stroke:var(--hink2)}
+#map svg.arcs path[stroke="#efdfba"],#ego svg path[stroke="#f0e0bb"],#ego svg path[stroke="#efe0bd"]{stroke:var(--hbg)}
+#map svg.arcs circle[fill="#3a2312"],#ego svg circle[fill="#3a2312"]{fill:var(--hink)}
+#map svg.arcs circle[fill="#8a1c1c"],#ego svg circle[fill="#8a1c1c"]{fill:var(--hacctx)}
+@media (hover:hover) and (pointer:fine){
+ .node:hover,.ecard:hover{background:var(--hcardhi);border-color:var(--haccent)}
+ #ego .back:hover{background:var(--hcardhi);border-color:var(--haccent)}
+}
+@media (min-width:1024px){
+ #ego{border-left:3px double var(--haccent)}
+ #ego:empty::before{color:var(--hink2);border-color:var(--haccent);background:var(--hsoft)}
+}
+@media (prefers-reduced-motion:reduce){#map *,footer *,#ego *,#glossary *,#termdetail *,body[data-house]{transition:none}}
 </style>
 </head>
 <body data-season="1">
@@ -745,7 +832,7 @@ function hexRgb(h){h=h.replace('#','');return [0,2,4].map(function(i){return par
 function mixRgb(a,b,t){return a.map(function(v,i){return Math.round(v*(1-t)+b[i]*t);});}
 var hbgEl=null,hbgFor=null;
 function applyHouseTheme(id){
- if(id===hbgFor||!HMAP[id])return;hbgFor=id;var h=HMAP[id];
+ if(id===hbgFor||!HMAP[id])return;hbgFor=id;var h=HMAP[id];document.body.setAttribute('data-house',id);
  var grey=[140,130,116],m1=mixRgb(hexRgb(h.c1),grey,.42),m2=mixRgb(hexRgb(h.c2),grey,.5);
  var lum=function(a){return .3*a[0]+.59*a[1]+.11*a[2];},dark=lum(hexRgb(h.c1))<lum(hexRgb(h.c2))?hexRgb(h.c1):hexRgb(h.c2),mk=mixRgb(dark,[58,35,18],.25);
  var rs=document.documentElement.style;
