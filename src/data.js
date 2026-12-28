@@ -13,7 +13,7 @@ var HOUSES=[
  {id:'frey',zh:'佛雷',en:'Frey',sub:'孿河城',c1:'#b9c0c6',c2:'#3d5a80',sig:'雙塔'},
  {id:'nw',zh:'守夜人',en:"Night's Watch",sub:'黑城堡與長城',c1:'#232120',c2:'#b8b0a2',sig:'長城'},
  {id:'free',zh:'自由民',en:'Free Folk',sub:'長城之外',c1:'#7a5c3e',c2:'#f9efd6',sig:'野人'},
- {id:'court',zh:'紅堡宮廷',en:'Red Keep Court',sub:'君臨王室、御前會議與御林鐵衛',c1:'#3d3358',c2:'#d9a91f',sig:'鐵王座'},
+ {id:'court',zh:'宮廷',en:'Court',sub:'君臨紅堡的王室、御前會議與御林鐵衛',c1:'#3d3358',c2:'#d9a91f',sig:'鐵王座'},
  {id:'unaligned',zh:'無勢力／旅人',en:'Unaligned',sub:'傭兵、旅人與不屬於任何家族的人',c1:'#e6ddcb',c2:'#6b5a45',sig:'羅盤星'},
  {id:'brotherhood',zh:'無旗兄弟會',en:'Brotherhood Without Banners',sub:'河間地的游擊隊',c1:'#2e2a24',c2:'#d98a3c',sig:'火焰'},
  {id:'faith',zh:'七神信仰',en:'Faith of the Seven',sub:'麻雀教團與信仰武裝',c1:'#e8e2d4',c2:'#7a6a4a',sig:'七芒星'},
