@@ -19,11 +19,11 @@ var NAME_NOTES=[
  {id:'the-twins',kind:'place',en:'the Twins',from:[1,1],text:'Twins（雙胞胎）：河的兩岸各有一座相同的城堡，以橋相連',on:{house:['frey']}},
  // ---- 組織與頭銜 ----
  {id:'nights-watch',kind:'group',en:"Night's Watch",from:[1,1],text:"Night（夜）＋Watch（守望、守夜）",on:{house:['nw'],term:['nights-watch']}},
- {id:'white-walkers',kind:'group',en:'White Walkers',from:[1,1],text:'字面是「白色的行者」；中文「異鬼」是意譯',on:{term:['white-walkers']}},
- {id:'kingsguard',kind:'group',en:'Kingsguard',from:[1,3],text:"King's（國王的）＋guard（護衛）",on:{term:['kingsguard']}},
+ {id:'white-walkers',kind:'group',en:'White Walkers',from:[1,1],text:'字面是「白色的行者」；中文「異鬼」是意譯',on:{house:['whitewalkers'],term:['white-walkers']}},
+ {id:'kingsguard',kind:'group',en:'Kingsguard',from:[1,3],text:"King's（國王的）＋guard（護衛）",on:{house:['court'],term:['kingsguard']}},
  {id:'hand-of-the-king',kind:'group',en:'Hand of the King',from:[1,1],text:'字面是「國王的手」：替國王辦事的人，職位徽章就是一隻手',on:{term:['hand-of-the-king']}},
  {id:'unsullied',kind:'group',en:'Unsullied',from:[3,1],text:'Unsullied（未受玷汙的、潔淨無瑕的）',on:{term:['unsullied']}},
- {id:'faceless-men',kind:'group',en:'Faceless Men',from:[5,3],text:'Faceless（沒有臉的）＋Men（人）',on:{term:['faceless-men']}},
+ {id:'faceless-men',kind:'group',en:'Faceless Men',from:[5,3],text:'Faceless（沒有臉的）＋Men（人）',on:{house:['faceless'],term:['faceless-men']}},
  {id:'house-words',kind:'group',en:'House words',from:[1,1],text:'words 在這裡指家族的「格言」，例如 Winter Is Coming（冬天就要來了）',on:{term:['house-words']}},
  // ---- 家訓（各家族出現時顯示） ----
  {id:'words-stark',kind:'words',en:'Winter Is Coming',from:[1,1],text:'凜冬將至（冬天就要來了）',on:{house:['stark']}},

@@ -361,7 +361,15 @@ body[data-house="frey"]{--hbg:#eceef2;--hbg2:#dde1e8;--hink:#26324a;--hink2:#465
 body[data-house="nw"]{--hbg:#14181d;--hbg2:#0e1216;--hink:#e8edf2;--hink2:#b9c8d4;--hcard:#1c222a;--hcardhi:#242c36;--haccent:#7d93a8;--hacctx:#a9c2d6;--hseal:#33505e;--hsealtx:#eaf2f8;--hcur:#1e2a33;--hsoft:#20272f}
 body[data-house="free"]{--hbg:#e8eef0;--hbg2:#d7e2e4;--hink:#22303a;--hink2:#43565f;--hcard:#f6f9fa;--hcardhi:#ffffff;--haccent:#5d7d8c;--hacctx:#3d5a68;--hseal:#33505e;--hsealtx:#eef4f6;--hcur:#dbe7e9;--hsoft:#ecf2f3}
 body[data-house="court"]{--hbg:#1d1a26;--hbg2:#14121c;--hink:#f0e6cf;--hink2:#cbbd9d;--hcard:#272233;--hcardhi:#2f2940;--haccent:#c9a227;--hacctx:#dcbc5e;--hseal:#6d5510;--hsealtx:#f8ead0;--hcur:#2c2438;--hsoft:#282233}
-body[data-house="other"]{--hbg:#e9ece7;--hbg2:#d9ded6;--hink:#26332f;--hink2:#4a5a52;--hcard:#f7f9f6;--hcardhi:#ffffff;--haccent:#2c4a52;--hacctx:#2c4a52;--hseal:#2c4a52;--hsealtx:#eef3f0;--hcur:#dde5dd;--hsoft:#edf0eb}
+body[data-house="unaligned"]{--hbg:#f2ecdf;--hbg2:#e6dcc4;--hink:#3d3222;--hink2:#5d4f38;--hcard:#fbf7ec;--hcardhi:#ffffff;--haccent:#8a6d3c;--hacctx:#6e5526;--hseal:#5d4a22;--hsealtx:#f8ead0;--hcur:#eadfc6;--hsoft:#f0e8d6}
+body[data-house="brotherhood"]{--hbg:#211d18;--hbg2:#171410;--hink:#f0e2cc;--hink2:#d3b98f;--hcard:#2c2620;--hcardhi:#352d24;--haccent:#d98a3c;--hacctx:#eda95e;--hseal:#8a4d16;--hsealtx:#fdeedd;--hcur:#33241a;--hsoft:#2e2820}
+body[data-house="faith"]{--hbg:#f0ead9;--hbg2:#e2d8bf;--hink:#40351f;--hink2:#5f5238;--hcard:#faf6ea;--hcardhi:#fffdf4;--haccent:#8a7648;--hacctx:#6b5a32;--hseal:#5d4c26;--hsealtx:#f8ead0;--hcur:#e9dfc6;--hsoft:#efe8d4}
+body[data-house="faceless"]{--hbg:#171719;--hbg2:#101012;--hink:#ece8de;--hink2:#c9c4b8;--hcard:#222226;--hcardhi:#2a2a2e;--haccent:#b8b2a4;--hacctx:#d8d2c4;--hseal:#4a4a4e;--hsealtx:#f2eee4;--hcur:#26262a;--hsoft:#232326}
+body[data-house="citadel"]{--hbg:#1f2a24;--hbg2:#16201a;--hink:#e9e2cc;--hink2:#c4b995;--hcard:#2a3830;--hcardhi:#33443a;--haccent:#c9a86a;--hacctx:#dec088;--hseal:#6e5a2e;--hsealtx:#f8ead0;--hcur:#2c3524;--hsoft:#28342c}
+body[data-house="dothraki"]{--hbg:#f6ead6;--hbg2:#eed9b8;--hink:#4a2f14;--hink2:#6e4a26;--hcard:#fdf6e8;--hcardhi:#fffaf0;--haccent:#a86a2e;--hacctx:#85521e;--hseal:#74461a;--hsealtx:#fdeedd;--hcur:#f2dfc0;--hsoft:#f6ecd8}
+body[data-house="essos"]{--hbg:#f7e8dc;--hbg2:#f0d4c0;--hink:#4d2418;--hink2:#71402e;--hcard:#fdf4ea;--hcardhi:#fffaf2;--haccent:#b05a34;--hacctx:#8f4222;--hseal:#7d3a1e;--hsealtx:#fdeedd;--hcur:#f2d8c4;--hsoft:#f7eadd}
+body[data-house="oldgods"]{--hbg:#1c2b21;--hbg2:#131f17;--hink:#e2ecd8;--hink2:#b3c4a4;--hcard:#27382c;--hcardhi:#304636;--haccent:#8ab06a;--hacctx:#a8cc8a;--hseal:#3d5c2e;--hsealtx:#eef6e4;--hcur:#243428;--hsoft:#26362a}
+body[data-house="whitewalkers"]{--hbg:#131e26;--hbg2:#0d151c;--hink:#e0eef4;--hink2:#aec6d4;--hcard:#1d2c36;--hcardhi:#253845;--haccent:#7ab8cc;--hacctx:#a3d4e6;--hseal:#2e5a6e;--hsealtx:#e8f4f8;--hcur:#1e3038;--hsoft:#202f38}
 body[data-house]{--hline:color-mix(in srgb,var(--hink) 34%,transparent);
  background-color:var(--hbg);background-image:radial-gradient(ellipse 90% 55% at 50% 0%,color-mix(in srgb,var(--hcardhi) 50%,transparent),transparent 70%),linear-gradient(180deg,var(--hbg),var(--hbg2) 55%,var(--hbg));
  transition:background-color .3s ease-out}
@@ -372,7 +380,8 @@ body[data-house]{--hline:color-mix(in srgb,var(--hink) 34%,transparent);
 body[data-house="targaryen"] #hbg .hmark,body[data-house="greyjoy"] #hbg .hmark,body[data-house="court"] #hbg .hmark{opacity:.16}
 body[data-house="nw"] #hbg .hmark{color:#b8c7d4;opacity:.12}
 body[data-house="free"] #hbg .hmark{color:#43565f;opacity:.1}
-body[data-house="other"] #hbg .hmark{color:#2c4a52;opacity:.1}
+body[data-house="brotherhood"] #hbg .hmark,body[data-house="faceless"] #hbg .hmark,body[data-house="citadel"] #hbg .hmark,body[data-house="oldgods"] #hbg .hmark,body[data-house="whitewalkers"] #hbg .hmark{color:#e8e0cc;opacity:.13}
+body[data-house="unaligned"] #hbg .hmark,body[data-house="faith"] #hbg .hmark,body[data-house="dothraki"] #hbg .hmark,body[data-house="essos"] #hbg .hmark{color:#5d4a2e;opacity:.1}
 section.house{border-color:var(--hline);background:linear-gradient(180deg,color-mix(in srgb,var(--hcard) 55%,transparent),transparent);box-shadow:none}
 section.house::after{box-shadow:0 0 0 2px var(--haccent)}
 .hhead{border-bottom:2px solid var(--haccent);box-shadow:none}
@@ -466,7 +475,7 @@ footer{color:var(--hink)}
 <li>人物傳記時間軸：逐集事實查證自 Game of Thrones Wiki 的分集說明，文字為原創 zh-TW 撰寫；人物、關係與英文原名解說依影集內容自行整理。</li>
 <li>人物頭像：影集劇照裁切的小圖（少數角色為演員照片），來源逐一列於下方「頭像來源」；版權屬原權利人（HBO 等），僅作粉絲非營利用途。
 <details class="pcred" id="pcred"><summary id="pcredSum">頭像來源</summary><ol id="pcredList"></ol></details></li>
-<li>本站是非官方、非營利的粉絲參考站，出於喜愛與推廣《權力遊戲》（Game of Thrones）而製作：無廣告、無販售任何商品或服務，目的在幫助觀眾依觀看進度理解人物關係，並非取代或侵害原作的商業價值。本站與 HBO、Warner Bros. 及喬治·R·R·馬丁（George R. R. Martin）無任何隸屬或授權關係；《權力遊戲》《冰與火之歌》（A Song of Ice and Fire）及劇中影像、家徽、名稱等一切權利均屬各自的權利人。站內傳記與解說為依分集事實原創撰寫的進度摘要；家族家徽圖檔取自 Game of Thrones Wiki 各家族頁的家徽盾圖，守夜人、自由民、宮廷與其他勢力無正式家徽，圖示為自繪象徵圖形。如權利人認為本站內容有不妥，請透過 <a href="https://github.com/evenc-tw/got-relationship-map" rel="noopener" target="_blank">GitHub 專案頁</a> 聯絡站方，將配合移除。</li>
+<li>本站是非官方、非營利的粉絲參考站，出於喜愛與推廣《權力遊戲》（Game of Thrones）而製作：無廣告、無販售任何商品或服務，目的在幫助觀眾依觀看進度理解人物關係，並非取代或侵害原作的商業價值。本站與 HBO、Warner Bros. 及喬治·R·R·馬丁（George R. R. Martin）無任何隸屬或授權關係；《權力遊戲》《冰與火之歌》（A Song of Ice and Fire）及劇中影像、家徽、名稱等一切權利均屬各自的權利人。站內傳記與解說為依分集事實原創撰寫的進度摘要；家族家徽圖檔取自 Game of Thrones Wiki 各家族頁的家徽盾圖，守夜人、自由民、紅堡宮廷、無勢力／旅人、無旗兄弟會、七神信仰、無面者、學城、多斯拉克、東方城邦、森林之子／舊神與異鬼無正式家徽，圖示為自繪象徵圖形。如權利人認為本站內容有不妥，請透過 <a href="https://github.com/evenc-tw/got-relationship-map" rel="noopener" target="_blank">GitHub 專案頁</a> 聯絡站方，將配合移除。</li>
 </ul></details></footer>
 <section id="ego" aria-label="人物關係圖（聚焦）"></section>
 <script>
@@ -485,8 +494,16 @@ var HOUSES=[
  {id:'frey',zh:'佛雷',en:'Frey',sub:'孿河城',c1:'#b9c0c6',c2:'#3d5a80',sig:'雙塔'},
  {id:'nw',zh:'守夜人',en:"Night's Watch",sub:'黑城堡與長城',c1:'#232120',c2:'#b8b0a2',sig:'長城'},
  {id:'free',zh:'自由民',en:'Free Folk',sub:'長城之外',c1:'#7a5c3e',c2:'#f9efd6',sig:'野人'},
- {id:'court',zh:'宮廷／無家族',en:'Court & Unaligned',sub:'君臨、騎士、傭兵與旅人',c1:'#3d3358',c2:'#d9a91f',sig:'鐵王座'},
- {id:'other',zh:'其他勢力',en:'Other Powers',sub:'信仰、無面者與異鬼',c1:'#2c4a52',c2:'#cfe3e6',sig:'未知'}
+ {id:'court',zh:'紅堡宮廷',en:'Red Keep Court',sub:'君臨王室、御前會議與御林鐵衛',c1:'#3d3358',c2:'#d9a91f',sig:'鐵王座'},
+ {id:'unaligned',zh:'無勢力／旅人',en:'Unaligned',sub:'傭兵、旅人與不屬於任何家族的人',c1:'#e6ddcb',c2:'#6b5a45',sig:'羅盤星'},
+ {id:'brotherhood',zh:'無旗兄弟會',en:'Brotherhood Without Banners',sub:'河間地的游擊隊',c1:'#2e2a24',c2:'#d98a3c',sig:'火焰'},
+ {id:'faith',zh:'七神信仰',en:'Faith of the Seven',sub:'麻雀教團與信仰武裝',c1:'#e8e2d4',c2:'#7a6a4a',sig:'七芒星'},
+ {id:'faceless',zh:'無面者',en:'Faceless Men',sub:'布拉佛斯黑白之院',c1:'#1c1c1e',c2:'#e8e4da',sig:'黑白面具'},
+ {id:'citadel',zh:'學城',en:'The Citadel',sub:'舊鎮的學士組織',c1:'#3a4a42',c2:'#d9c9a3',sig:'鎖鏈'},
+ {id:'dothraki',zh:'多斯拉克',en:'Dothraki',sub:'草原上的騎馬民族',c1:'#8a5a2e',c2:'#f0dfc0',sig:'彎刀'},
+ {id:'essos',zh:'東方城邦',en:'Essosi Cities',sub:'潘托斯、魁爾斯與奴隸灣的權貴',c1:'#7a3b2e',c2:'#e8c9a3',sig:'金字塔'},
+ {id:'oldgods',zh:'森林之子／舊神',en:'Children of the Forest',sub:'魚梁木與舊神信仰',c1:'#24382c',c2:'#cfe0c8',sig:'魚梁木'},
+ {id:'whitewalkers',zh:'異鬼',en:'White Walkers',sub:'長城以北的亡者軍團',c1:'#16222c',c2:'#bfe0ea',sig:'冰晶'}
 ];
 /* C(id, house(s), 中文名, English, introduced[s,e], roles[[s,e,text]...], death[s,e]|null, revived[s,e]|null) */
 var RAW_CHARS=[
@@ -503,7 +520,7 @@ var RAW_CHARS=[
  ['luwin','stark','魯溫學士','Maester Luwin',[1,1],[[1,1,'臨冬城的學士'],[2,10,'臨冬城陷落時重傷，請歐莎給他解脫']],[2,10]],
  ['rodrik','stark','羅德利克·凱索爵士','Ser Rodrik Cassel',[1,1],[[1,1,'臨冬城的武術教頭'],[2,6,'被席恩處決']],[2,6]],
  ['hodor','stark','阿多','Hodor',[1,3],[[1,3,'臨冬城的馬僮，只會說「阿多」'],[1,4,'背著布蘭四處走'],[6,5,'為布蘭「擋住門」而死']],[6,5]],
- ['osha','stark','歐莎','Osha',[1,5],[[1,5,'被俘的自由民女子，留在臨冬城'],[2,10,'帶著瑞肯逃亡'],[6,4,'刺殺拉姆斯未果被殺']],[6,4]],
+ ['osha',[[1, 5, 'free'], [2, 10, 'stark']],'歐莎','Osha',[1,5],[[1,5,'被俘的自由民女子，留在臨冬城'],[2,10,'帶著瑞肯逃亡'],[6,4,'刺殺拉姆斯未果被殺']],[6,4]],
  ['talisa','stark','泰莉莎','Talisa',[2,4],[[2,4,'在戰場救治傷兵的醫者'],[2,8,'不顧婚約，與羅柏成婚'],[3,9,'懷著身孕死於紅色婚禮']],[3,9]],
  ['jojen','stark','玖健·黎德','Jojen Reed',[3,2],[[3,2,'能見綠色預知夢的少年'],[4,10,'在三眼烏鴉洞穴前戰死']],[4,10]],
  ['meera','stark','梅拉·黎德','Meera Reed',[3,2],[[3,2,'玖健的姊姊，保護布蘭北上'],[7,4,'把布蘭送回臨冬城後返鄉']]],
@@ -512,7 +529,7 @@ var RAW_CHARS=[
  ['tywin','lannister','泰溫·蘭尼斯特','Tywin Lannister',[1,7],[[1,7,'凱岩城公爵、蘭尼斯特家主'],[2,10,'擔任國王之手'],[4,10,'被提利昂在廁所射殺']],[4,10]],
  ['cersei','lannister','瑟曦·蘭尼斯特','Cersei Lannister',[1,1],[[1,1,'王后、勞勃之妻'],[1,7,'勞勃死後的太后'],[5,7,'被麻雀教團逮捕'],[5,10,'被迫赤身遊街贖罪'],[6,10,'炸毀貝勒大聖堂，登上鐵王座'],[8,5,'在紅堡崩塌中身亡']],[8,5]],
  ['jaime','lannister','詹姆·蘭尼斯特','Jaime Lannister',[1,1],[[1,1,'御林鐵衛，人稱「弒君者」，瑟曦的雙胞胎弟弟'],[1,9,'在囈語森林被羅柏俘虜'],[3,3,'被砍斷持劍的右手'],[3,10,'回到君臨'],[7,7,'離開瑟曦，獨自北上'],[8,5,'回到瑟曦身邊，一同葬身紅堡']],[8,5]],
- ['tyrion','lannister','提利昂·蘭尼斯特','Tyrion Lannister',[1,1],[[1,1,'泰溫的么子，人稱「小惡魔」'],[1,4,'被凱特琳逮捕'],[2,1,'代理國王之手'],[4,2,'被誣指毒殺喬佛里'],[4,10,'殺死泰溫後逃離君臨'],[6,10,'丹妮莉絲的女王之手'],[8,6,'布蘭國王的首相']]],
+ ['tyrion',[[1, 1, 'lannister'], [6, 10, 'targaryen'], [8, 6, 'court']],'提利昂·蘭尼斯特','Tyrion Lannister',[1,1],[[1,1,'泰溫的么子，人稱「小惡魔」'],[1,4,'被凱特琳逮捕'],[2,1,'代理國王之手'],[4,2,'被誣指毒殺喬佛里'],[4,10,'殺死泰溫後逃離君臨'],[6,10,'丹妮莉絲的女王之手'],[8,6,'布蘭國王的首相']]],
  ['joffrey','lannister','喬佛里·拜拉席恩','Joffrey Baratheon',[1,1],[[1,1,'王太子，勞勃與瑟曦的長子'],[1,7,'登上鐵王座；艾德查出他其實是詹姆與瑟曦所生'],[4,2,'在自己的婚宴上中毒身亡']],[4,2]],
  ['myrcella','lannister','彌賽菈·拜拉席恩','Myrcella Baratheon',[1,1],[[1,1,'勞勃與瑟曦的女兒'],[1,7,'公主；艾德查出她其實是詹姆所生'],[2,3,'被許配到多恩'],[5,10,'在離開多恩的船上毒發身亡']],[5,10]],
  ['tommen','lannister','托曼·拜拉席恩','Tommen Baratheon',[1,1],[[1,1,'勞勃與瑟曦的幼子'],[1,7,'王子；艾德查出他其實是詹姆所生'],[4,3,'喬佛里死後繼位'],[5,3,'迎娶瑪格麗'],[6,10,'大聖堂爆炸後跳樓身亡']],[6,10]],
@@ -522,22 +539,22 @@ var RAW_CHARS=[
  ['stannis','baratheon','史坦尼斯·拜拉席恩','Stannis Baratheon',[2,1],[[2,1,'勞勃的大弟，自稱鐵王座合法繼承人'],[2,9,'黑水河之役戰敗'],[5,9,'將女兒希琳獻祭給光之王'],[5,10,'兵敗後遭布蕾妮處決']],[5,10]],
  ['selyse','baratheon','賽麗絲·拜拉席恩','Selyse Baratheon',[3,5],[[3,5,'史坦尼斯之妻，狂熱信奉光之王'],[5,10,'女兒死後上吊自盡']],[5,10]],
  ['shireen','baratheon','希琳·拜拉席恩','Shireen Baratheon',[3,5],[[3,5,'史坦尼斯的獨生女，臉上有灰鱗病疤'],[5,9,'被當作祭品燒死']],[5,9]],
- ['davos','baratheon','戴佛斯·席渥斯','Davos Seaworth',[2,1],[[2,1,'「洋蔥騎士」，史坦尼斯的親信'],[6,3,'留在黑城堡輔佐瓊恩'],[8,6,'布蘭國王的船政大臣']]],
- ['melisandre','baratheon','梅莉珊卓','Melisandre',[2,1],[[2,1,'光之王的紅袍女祭司，史坦尼斯的顧問'],[6,2,'讓瓊恩死而復生'],[6,10,'被瓊恩逐出北境'],[8,3,'臨冬城之戰後卸下項鍊，化為塵土']],[8,3]],
+ ['davos',[[2, 1, 'baratheon'], [5, 10, 'unaligned'], [6, 10, 'stark'], [8, 6, 'court']],'戴佛斯·席渥斯','Davos Seaworth',[2,1],[[2,1,'「洋蔥騎士」，史坦尼斯的親信'],[6,3,'留在黑城堡輔佐瓊恩'],[8,6,'布蘭國王的船政大臣']]],
+ ['melisandre',[[2, 1, 'baratheon'], [6, 10, 'unaligned']],'梅莉珊卓','Melisandre',[2,1],[[2,1,'光之王的紅袍女祭司，史坦尼斯的顧問'],[6,2,'讓瓊恩死而復生'],[6,10,'被瓊恩逐出北境'],[8,3,'臨冬城之戰後卸下項鍊，化為塵土']],[8,3]],
  ['gendry','baratheon','詹德利','Gendry',[1,4],[[1,4,'君臨的鐵匠學徒'],[2,2,'勞勃的私生子，遭金袍子追捕'],[8,4,'被丹妮莉絲封為風息堡公爵']]],
  // ---- Targaryen ----
  ['dany','targaryen','丹妮莉絲·坦格利安','Daenerys Targaryen',[1,1],[[1,1,'流亡公主，被哥哥嫁給卓戈卡奧'],[1,10,'從火葬堆中孵出三條龍，「龍之母」'],[3,4,'解放阿斯塔波的無垢者'],[4,4,'攻下彌林並統治當地'],[7,1,'率軍登陸龍石島'],[8,5,'焚燒投降後的君臨'],[8,6,'被瓊恩刺殺身亡']],[8,6]],
  ['viserys','targaryen','韋賽里斯·坦格利安','Viserys Targaryen',[1,1],[[1,1,'流亡王子，自認坦格利安王位繼承人'],[1,6,'被卓戈以熔金「加冕」而死']],[1,6]],
  ['rhaegar','targaryen','雷加·坦格利安','Rhaegar Targaryen',[1,1],[[1,1,'已故王子；勞勃的說法：雷加擄走了萊安娜'],[7,7,'曾與萊安娜秘密成婚，是瓊恩的生父']],[1,1]],
  ['aerys','targaryen','伊里斯二世','Aerys II "The Mad King"',[1,2],[[1,2,'「瘋王」，遭詹姆弒殺']],[1,2]],
- ['drogo','targaryen','卓戈卡奧','Khal Drogo',[1,1],[[1,1,'多斯拉克卡奧，丹妮莉絲的丈夫'],[1,10,'傷重不起，被丹妮莉絲親手了結']],[1,10]],
+ ['drogo','dothraki','卓戈卡奧','Khal Drogo',[1,1],[[1,1,'多斯拉克卡奧，丹妮莉絲的丈夫'],[1,10,'傷重不起，被丹妮莉絲親手了結']],[1,10]],
  ['jorah','targaryen','喬拉·莫爾蒙','Jorah Mormont',[1,1],[[1,1,'流亡騎士，誓忠丹妮莉絲'],[1,8,'暗中向瓦里斯回報丹妮莉絲的消息'],[4,8,'身分曝光，被丹妮莉絲放逐'],[5,5,'染上灰鱗病'],[7,4,'治癒後回到丹妮莉絲身邊'],[8,3,'在臨冬城之戰守護女王而死']],[8,3]],
  ['missandei','targaryen','彌桑黛','Missandei',[3,4],[[3,4,'通曉多種語言的通譯，獲丹妮莉絲解放'],[8,4,'被瑟曦俘虜處決']],[8,4]],
  ['greyworm','targaryen','灰蟲子','Grey Worm',[3,5],[[3,5,'無垢者指揮官'],[8,6,'帶無垢者前往納斯']]],
  ['daario','targaryen','達里奧·納哈里斯','Daario Naharis',[3,8],[[3,8,'次子團傭兵隊長，轉投丹妮莉絲'],[6,10,'奉命留守彌林']]],
- ['barristan','targaryen','巴利斯坦·賽爾彌','Barristan Selmy',[1,4],[[1,4,'御林鐵衛隊長'],[1,8,'被喬佛里革職'],[3,1,'投效丹妮莉絲'],[5,4,'在彌林巷戰中被鷹身女妖之子殺死']],[5,4]],
+ ['barristan',[[1, 4, 'court'], [1, 8, 'unaligned'], [3, 1, 'targaryen']],'巴利斯坦·賽爾彌','Barristan Selmy',[1,4],[[1,4,'御林鐵衛隊長'],[1,8,'被喬佛里革職'],[3,1,'投效丹妮莉絲'],[5,4,'在彌林巷戰中被鷹身女妖之子殺死']],[5,4]],
  ['doreah','targaryen','多莉亞','Doreah',[1,2],[[1,2,'丹妮莉絲的侍女，出身里斯的歡愉之屋'],[1,6,'奉丹妮莉絲之命邀韋賽里斯用餐，反遭毆打'],[2,4,'隨丹妮莉絲抵達魁爾斯'],[2,10,'背叛丹妮莉絲，被鎖進空金庫等死']],[2,10]],
- ['irri','targaryen','伊麗','Irri',[1,2],[[1,2,'多斯拉克侍女，教丹妮莉絲語言與習俗'],[1,3,'發現丹妮莉絲懷孕'],[1,10,'在火葬堆前向丹妮莉絲宣誓效忠'],[2,6,'在魁爾斯被殺，丹妮莉絲發現她的遺體']],[2,6]],
+ ['irri','dothraki','伊麗','Irri',[1,2],[[1,2,'多斯拉克侍女，教丹妮莉絲語言與習俗'],[1,3,'發現丹妮莉絲懷孕'],[1,10,'在火葬堆前向丹妮莉絲宣誓效忠'],[2,6,'在魁爾斯被殺，丹妮莉絲發現她的遺體']],[2,6]],
  // ---- Arryn ----
  ['jonarryn','arryn','瓊恩·艾林','Jon Arryn',[1,1],[[1,1,'前任國王之手，突然過世'],[4,5,'被萊莎受小指頭唆使毒殺']],[1,1]],
  ['lysa','arryn','萊莎·艾林','Lysa Arryn',[1,5],[[1,5,'瓊恩·艾林的遺孀，艾林谷的攝政'],[4,5,'被小指頭推下月門']],[4,5]],
@@ -547,7 +564,7 @@ var RAW_CHARS=[
  ['edmure','tully','艾德慕·徒利','Edmure Tully',[3,3],[[3,3,'奔流城繼承人'],[3,9,'在紅色婚禮被俘'],[8,6,'河間地領主']]],
  ['blackfish','tully','布林登·徒利','Brynden "Blackfish" Tully',[3,3],[[3,3,'人稱「黑魚」的老將'],[6,8,'奔流城失守時戰死']],[6,8]],
  // ---- Greyjoy ----
- ['theon','greyjoy','席恩·葛雷喬伊','Theon Greyjoy',[1,1],[[1,1,'艾德的養子，在臨冬城長大'],[2,2,'返回鐵群島'],[2,6,'背叛羅柏，奪下臨冬城'],[3,2,'被俘虜，遭神秘人折磨'],[4,2,'被拉姆斯改名為「臭佬」'],[5,10,'協助珊莎逃出臨冬城'],[6,7,'回到雅拉身邊'],[8,3,'為保護布蘭戰死']],[8,3]],
+ ['theon',[[1, 1, 'greyjoy'], [8, 1, 'stark']],'席恩·葛雷喬伊','Theon Greyjoy',[1,1],[[1,1,'艾德的養子，在臨冬城長大'],[2,2,'返回鐵群島'],[2,6,'背叛羅柏，奪下臨冬城'],[3,2,'被俘虜，遭神秘人折磨'],[4,2,'被拉姆斯改名為「臭佬」'],[5,10,'協助珊莎逃出臨冬城'],[6,7,'回到雅拉身邊'],[8,3,'為保護布蘭戰死']],[8,3]],
  ['balon','greyjoy','巴隆·葛雷喬伊','Balon Greyjoy',[2,2],[[2,2,'鐵群島之王'],[6,2,'被攸倫推下吊橋']],[6,2]],
  ['yara','greyjoy','雅拉·葛雷喬伊','Yara Greyjoy',[2,2],[[2,2,'巴隆之女，鐵民艦隊指揮'],[7,2,'被攸倫俘虜'],[8,4,'奪回鐵群島']]],
  ['euron','greyjoy','攸倫·葛雷喬伊','Euron Greyjoy',[6,2],[[6,2,'巴隆之弟，弒兄後當上鐵群島之王'],[7,3,'與瑟曦結盟'],[8,5,'與詹姆決鬥後身亡']],[8,5]],
@@ -567,7 +584,7 @@ var RAW_CHARS=[
  ['walder','frey','瓦德·佛雷','Walder Frey',[1,9],[[1,9,'孿河城主，掌握過河要道'],[3,9,'主辦紅色婚禮'],[6,10,'被艾莉亞割喉']],[6,10]],
  // ---- Night's Watch ----
  ['jeor','nw','傑奧·莫爾蒙','Jeor Mormont',[1,3],[[1,3,'守夜人總司令'],[3,4,'在卡斯特堡壘的叛變中被殺']],[3,4]],
- ['sam','nw','山姆威爾·塔利','Samwell Tarly',[1,4],[[1,4,'新兵，瓊恩的摯友'],[3,8,'用龍晶殺死異鬼'],[6,1,'前往舊鎮學習成為學士'],[8,6,'布蘭國王的大學士']]],
+ ['sam',[[1, 4, 'nw'], [6, 1, 'citadel'], [8, 1, 'stark'], [8, 6, 'court']],'山姆威爾·塔利','Samwell Tarly',[1,4],[[1,4,'新兵，瓊恩的摯友'],[3,8,'用龍晶殺死異鬼'],[6,1,'前往舊鎮學習成為學士'],[8,6,'布蘭國王的大學士']]],
  ['aemon','nw','伊蒙學士','Maester Aemon',[1,5],[[1,5,'黑城堡的盲眼老學士'],[1,9,'自承出身坦格利安家族'],[5,7,'壽終正寢']],[5,7]],
  ['thorne','nw','艾里沙·索恩','Alliser Thorne',[1,3],[[1,3,'黑城堡的嚴厲教頭'],[5,10,'帶頭刺殺瓊恩'],[6,3,'被瓊恩處以絞刑']],[6,3]],
  ['benjen','nw','班揚·史塔克','Benjen Stark',[1,1],[[1,1,'艾德之弟，守夜人首席遊騎兵'],[1,7,'出巡長城外後下落不明'],[6,6,'以半死之身現身救了布蘭'],[7,6,'犧牲自己救下瓊恩']],[7,6]],
@@ -577,39 +594,39 @@ var RAW_CHARS=[
  ['ygritte','free','耶哥蕊特','Ygritte',[2,6],[[2,6,'被瓊恩俘虜的自由民女戰士'],[4,9,'在黑城堡之役中箭身亡']],[4,9]],
  ['craster','free','卡斯特','Craster',[2,2],[[2,2,'長城外娶了自己女兒的野人'],[3,4,'被叛變的守夜人殺死']],[3,4]],
  ['gilly','free','吉莉','Gilly',[2,2],[[2,2,'卡斯特的女兒兼妻子'],[3,8,'抱著兒子跟山姆逃往長城'],[8,6,'與山姆一起生活']]],
- // ---- Court / unaligned ----
- ['varys','court','瓦里斯','Varys',[1,3],[[1,3,'御前會議的情報總管，人稱「八爪蜘蛛」'],[4,10,'協助提利昂逃離君臨'],[6,10,'投效丹妮莉絲'],[8,5,'密謀擁立瓊恩，被丹妮莉絲燒死']],[8,5]],
- ['littlefinger','court','培提爾·貝里席','Petyr "Littlefinger" Baelish',[1,3],[[1,3,'人稱「小指頭」，御前會議財政大臣'],[1,7,'出賣艾德'],[4,5,'娶了萊莎，又把她推下月門'],[7,7,'罪行被揭穿，被艾莉亞處決']],[7,7]],
+ // ---- Red Keep court / unaligned / brotherhood ----
+ ['varys',[[1, 3, 'court'], [5, 1, 'targaryen']],'瓦里斯','Varys',[1,3],[[1,3,'御前會議的情報總管，人稱「八爪蜘蛛」'],[4,10,'協助提利昂逃離君臨'],[6,10,'投效丹妮莉絲'],[8,5,'密謀擁立瓊恩，被丹妮莉絲燒死']],[8,5]],
+ ['littlefinger',[[1, 3, 'court'], [4, 5, 'arryn']],'培提爾·貝里席','Petyr "Littlefinger" Baelish',[1,3],[[1,3,'人稱「小指頭」，御前會議財政大臣'],[1,7,'出賣艾德'],[4,5,'娶了萊莎，又把她推下月門'],[7,7,'罪行被揭穿，被艾莉亞處決']],[7,7]],
  ['pycelle','court','派席爾','Grand Maester Pycelle',[1,3],[[1,3,'君臨的大學士'],[6,10,'被科本的「小小鳥」刺殺']],[6,10]],
- ['hound','court','桑鐸·克里岡','Sandor "the Hound" Clegane',[1,1],[[1,1,'人稱「獵狗」，喬佛里的護衛'],[2,9,'黑水河之役臨陣離去'],[3,8,'擄走艾莉亞'],[4,10,'決鬥重傷，被艾莉亞丟下'],[6,7,'重新出現，在河間地生活'],[8,5,'與魔山同歸於盡']],[8,5]],
- ['mountain','court','格雷果·克里岡','Gregor "the Mountain" Clegane',[1,4],[[1,4,'人稱「魔山」，獵狗的哥哥'],[1,8,'奉泰溫之命掠奪河間地'],[4,8,'決鬥中殺死奧柏倫，自己也中毒'],[5,10,'被科本改造後成為瑟曦的御林鐵衛'],[8,5,'與獵狗同歸於盡']],[8,5]],
- ['bronn','court','波隆','Bronn',[1,4],[[1,4,'傭兵'],[1,6,'在鷹巢城替提利昂決鬥'],[2,1,'都城守備隊隊長'],[5,2,'陪詹姆潛入多恩'],[8,6,'高庭公爵、財政大臣']]],
- ['shae','court','雪伊','Shae',[1,8],[[1,8,'提利昂的情人'],[4,6,'在審判中作證指控提利昂'],[4,10,'被提利昂勒死']],[4,10]],
- ['ros','court','羅絲','Ros',[1,1],[[1,1,'臨冬城外小鎮的妓女，招待提利昂'],[1,6,'離開北境，前往君臨謀生'],[1,7,'在小指頭的妓院工作'],[2,1,'在妓院帶新人，目睹金袍子殺嬰'],[2,8,'被瑟曦誤認為提利昂的情人而囚禁'],[2,10,'被瓦里斯招募為眼線'],[3,1,'協助小指頭打理事務，警告雪伊提防他'],[3,6,'被小指頭交給喬佛里，遭弩箭射殺']],[3,6]],
- ['marei','court','瑪麗','Marei',[2,1],[[2,1,'小指頭妓院的新人，接受羅絲指導'],[3,3,'與同伴一起招待波德瑞克，事後拒收報酬'],[4,1,'被奧利法介紹給奧柏倫與艾拉莉亞'],[5,4,'妓院遭信仰武裝襲擊，被拖出門外'],[6,10,'在派席爾房中過夜後離去'],[8,1,'在君臨招待波隆，談起龍焰戰事']]],
- ['olyvar','court','奧利法','Olyvar',[3,5],[[3,5,'小指頭雇用的男妓，假扮洛拉斯的侍從套取消息'],[4,1,'接手管理小指頭的妓院'],[5,3,'妓院遭麻雀教團襲擊'],[5,6,'在宗教聽證會作證指控洛拉斯與瑪格麗']]],
- ['brienne','court','布蕾妮','Brienne of Tarth',[2,3],[[2,3,'塔斯島的女騎士，加入藍禮的護衛'],[2,5,'宣誓效忠凱特琳'],[4,4,'受詹姆之託尋找珊莎'],[6,2,'宣誓效忠珊莎'],[8,2,'被詹姆冊封為騎士'],[8,6,'御林鐵衛隊長']]],
- ['podrick','court','波德瑞克·派恩','Podrick Payne',[2,3],[[2,3,'提利昂的侍從'],[4,4,'跟隨布蕾妮出發'],[8,6,'御林鐵衛']]],
+ ['hound',[[1, 1, 'court'], [2, 9, 'unaligned'], [7, 1, 'brotherhood']],'桑鐸·克里岡','Sandor "the Hound" Clegane',[1,1],[[1,1,'人稱「獵狗」，喬佛里的護衛'],[2,9,'黑水河之役臨陣離去'],[3,8,'擄走艾莉亞'],[4,10,'決鬥重傷，被艾莉亞丟下'],[6,7,'重新出現，在河間地生活'],[8,5,'與魔山同歸於盡']],[8,5]],
+ ['mountain',[[1, 4, 'lannister'], [5, 10, 'court']],'格雷果·克里岡','Gregor "the Mountain" Clegane',[1,4],[[1,4,'人稱「魔山」，獵狗的哥哥'],[1,8,'奉泰溫之命掠奪河間地'],[4,8,'決鬥中殺死奧柏倫，自己也中毒'],[5,10,'被科本改造後成為瑟曦的御林鐵衛'],[8,5,'與獵狗同歸於盡']],[8,5]],
+ ['bronn',[[1, 4, 'unaligned'], [2, 1, 'court']],'波隆','Bronn',[1,4],[[1,4,'傭兵'],[1,6,'在鷹巢城替提利昂決鬥'],[2,1,'都城守備隊隊長'],[5,2,'陪詹姆潛入多恩'],[8,6,'高庭公爵、財政大臣']]],
+ ['shae','unaligned','雪伊','Shae',[1,8],[[1,8,'提利昂的情人'],[4,6,'在審判中作證指控提利昂'],[4,10,'被提利昂勒死']],[4,10]],
+ ['ros','unaligned','羅絲','Ros',[1,1],[[1,1,'臨冬城外小鎮的妓女，招待提利昂'],[1,6,'離開北境，前往君臨謀生'],[1,7,'在小指頭的妓院工作'],[2,1,'在妓院帶新人，目睹金袍子殺嬰'],[2,8,'被瑟曦誤認為提利昂的情人而囚禁'],[2,10,'被瓦里斯招募為眼線'],[3,1,'協助小指頭打理事務，警告雪伊提防他'],[3,6,'被小指頭交給喬佛里，遭弩箭射殺']],[3,6]],
+ ['marei','unaligned','瑪麗','Marei',[2,1],[[2,1,'小指頭妓院的新人，接受羅絲指導'],[3,3,'與同伴一起招待波德瑞克，事後拒收報酬'],[4,1,'被奧利法介紹給奧柏倫與艾拉莉亞'],[5,4,'妓院遭信仰武裝襲擊，被拖出門外'],[6,10,'在派席爾房中過夜後離去'],[8,1,'在君臨招待波隆，談起龍焰戰事']]],
+ ['olyvar','unaligned','奧利法','Olyvar',[3,5],[[3,5,'小指頭雇用的男妓，假扮洛拉斯的侍從套取消息'],[4,1,'接手管理小指頭的妓院'],[5,3,'妓院遭麻雀教團襲擊'],[5,6,'在宗教聽證會作證指控洛拉斯與瑪格麗']]],
+ ['brienne',[[2, 3, 'unaligned'], [8, 6, 'court']],'布蕾妮','Brienne of Tarth',[2,3],[[2,3,'塔斯島的女騎士，加入藍禮的護衛'],[2,5,'宣誓效忠凱特琳'],[4,4,'受詹姆之託尋找珊莎'],[6,2,'宣誓效忠珊莎'],[8,2,'被詹姆冊封為騎士'],[8,6,'御林鐵衛隊長']]],
+ ['podrick',[[2, 3, 'court'], [4, 4, 'unaligned'], [8, 6, 'court']],'波德瑞克·派恩','Podrick Payne',[2,3],[[2,3,'提利昂的侍從'],[4,4,'跟隨布蕾妮出發'],[8,6,'御林鐵衛']]],
  ['syrio','court','西利歐·佛瑞爾','Syrio Forel',[1,3],[[1,3,'布拉佛斯的水舞劍士，艾莉亞的劍術老師'],[1,8,'為掩護艾莉亞斷後，下落不明']]],
- ['qyburn','court','科本','Qyburn',[3,5],[[3,5,'被除名的學士，在赫倫堡行醫'],[4,10,'替瑟曦效力，救治魔山'],[6,10,'瑟曦的女王之手'],[8,5,'被魔山摔死']],[8,5]],
- ['beric','court','貝里·唐德利恩','Beric Dondarrion',[3,5],[[3,5,'無旗兄弟會首領，多次死而復生'],[8,3,'為保護艾莉亞戰死']],[8,3]],
- ['thoros','court','索羅斯','Thoros of Myr',[3,5],[[3,5,'紅袍僧，無旗兄弟會成員'],[7,6,'在長城外遭冰屍攻擊後身亡']],[7,6]],
- // ---- Other powers ----
- ['jaqen','other','賈昆·赫加爾','Jaqen H\'ghar',[2,2],[[2,2,'被押送北上的神秘囚犯'],[2,5,'答應替艾莉亞殺三個人'],[5,2,'布拉佛斯無面者，艾莉亞的導師']]],
- ['sparrow','other','大麻雀','The High Sparrow',[5,3],[[5,3,'麻雀教團領袖'],[5,4,'被任命為總主教'],[6,10,'在大聖堂爆炸中身亡']],[6,10]],
- ['raven','other','三眼烏鴉','The Three-Eyed Raven',[4,10],[[4,10,'住在樹根洞穴中的先知'],[6,5,'在洞穴中被夜王殺死']],[6,5]],
- ['nightking','other','夜王','The Night King',[4,4],[[4,4,'異鬼的首領'],[7,6,'殺死並復活了一條龍'],[8,3,'在臨冬城被艾莉亞刺殺']],[8,3]],
+ ['qyburn',[[3, 5, 'unaligned'], [4, 10, 'court']],'科本','Qyburn',[3,5],[[3,5,'被除名的學士，在赫倫堡行醫'],[4,10,'替瑟曦效力，救治魔山'],[6,10,'瑟曦的女王之手'],[8,5,'被魔山摔死']],[8,5]],
+ ['beric','brotherhood','貝里·唐德利恩','Beric Dondarrion',[3,5],[[3,5,'無旗兄弟會首領，多次死而復生'],[8,3,'為保護艾莉亞戰死']],[8,3]],
+ ['thoros','brotherhood','索羅斯','Thoros of Myr',[3,5],[[3,5,'紅袍僧，無旗兄弟會成員'],[7,6,'在長城外遭冰屍攻擊後身亡']],[7,6]],
+ // ---- Faith / faceless / old gods / white walkers ----
+ ['jaqen',[[2, 2, 'unaligned'], [2, 10, 'faceless']],'賈昆·赫加爾','Jaqen H\'ghar',[2,2],[[2,2,'被押送北上的神秘囚犯'],[2,5,'答應替艾莉亞殺三個人'],[5,2,'布拉佛斯無面者，艾莉亞的導師']]],
+ ['sparrow','faith','大麻雀','The High Sparrow',[5,3],[[5,3,'麻雀教團領袖'],[5,4,'被任命為總主教'],[6,10,'在大聖堂爆炸中身亡']],[6,10]],
+ ['raven','oldgods','三眼烏鴉','The Three-Eyed Raven',[4,10],[[4,10,'住在樹根洞穴中的先知'],[6,5,'在洞穴中被夜王殺死']],[6,5]],
+ ['nightking','whitewalkers','夜王','The Night King',[4,4],[[4,4,'異鬼的首領'],[7,6,'殺死並復活了一條龍'],[8,3,'在臨冬城被艾莉亞刺殺']],[8,3]],
  // ---- 2026-12-16 補齊：常駐配角 ----
- ["lancel", "lannister", "藍賽爾·蘭尼斯特", "Lancel Lannister", [1, 4], [[1, 4, "勞勃國王的侍從，常被國王戲弄"], [1, 10, "與堂姊瑟曦有私情"], [2, 4, "受封騎士，替瑟曦傳令"], [2, 9, "黑水河之戰中箭受傷"], [5, 1, "傷癒後投身麻雀教派"], [5, 4, "加入重組的信仰武裝"], [6, 10, "死於貝勒大聖堂的野火爆炸"]], [6, 10]],
+ ["lancel", [[1, 4, 'lannister'], [5, 4, 'faith']], "藍賽爾·蘭尼斯特", "Lancel Lannister", [1, 4], [[1, 4, "勞勃國王的侍從，常被國王戲弄"], [1, 10, "與堂姊瑟曦有私情"], [2, 4, "受封騎士，替瑟曦傳令"], [2, 9, "黑水河之戰中箭受傷"], [5, 1, "傷癒後投身麻雀教派"], [5, 4, "加入重組的信仰武裝"], [6, 10, "死於貝勒大聖堂的野火爆炸"]], [6, 10]],
  ["kevan", "lannister", "凱馮·蘭尼斯特", "Kevan Lannister", [1, 8], [[1, 8, "泰溫之弟，蘭尼斯特軍副將"], [5, 1, "回君臨出席泰溫葬禮"], [5, 2, "拒絕瑟曦任命，返回凱岩城"], [6, 3, "擔任托曼的國王之手"], [6, 10, "死於貝勒大聖堂的野火爆炸"]], [6, 10]],
  ["mace", "tyrell", "梅斯·提利爾", "Mace Tyrell", [4, 2], [[4, 2, "高庭領主，瑪格麗與洛拉斯之父"], [4, 3, "入御前會議任海軍大臣"], [5, 4, "被瑟曦派往布拉佛斯談債務"], [6, 6, "率提利爾軍至貝勒大聖堂救兒女"], [6, 10, "死於貝勒大聖堂的野火爆炸"]], [6, 10]],
  ["janos", [[1, 4, "court"], [2, 2, "nw"]], "傑諾斯·史林特", "Janos Slynt", [1, 4], [[1, 4, "君臨都城守備隊司令"], [1, 7, "倒戈逮捕艾德，獲封赫倫堡"], [2, 2, "被提利昂流放長城加入守夜人"], [5, 3, "抗命不從，被瓊恩斬首"]], [5, 3]],
  ["meryn", "court", "馬林·特蘭", "Meryn Trant", [1, 8], [[1, 8, "御林鐵衛，奉命捉拿艾莉亞"], [1, 10, "奉喬佛里之命毆打珊莎"], [5, 4, "護送梅斯赴布拉佛斯"], [5, 10, "在布拉佛斯被艾莉亞殺死"]], [5, 10]],
  ["ilyn", "court", "伊林·派恩", "Ilyn Payne", [1, 2], [[1, 2, "國王的劊子手，沉默寡言"], [1, 9, "奉喬佛里之命斬首艾德"], [2, 9, "黑水河之戰守在瑟曦身邊待命"]], null],
  ["dontos", "court", "唐托斯·霍拉德", "Dontos Hollard", [2, 1], [[2, 1, "醉酒騎士，被喬佛里貶為弄臣"], [4, 1, "贈珊莎項鍊，約她逃離君臨"], [4, 2, "紫色婚禮後帶珊莎出逃"], [4, 3, "被小指頭滅口"]], [4, 3]],
- ["unella", "other", "烏奈拉修女", "Septa Unella", [5, 7], [[5, 7, "麻雀教派修女，監視被囚的王后"], [5, 8, "在牢中逼瑟曦懺悔"], [5, 10, "瑟曦贖罪遊街時搖鈴喊恥辱"], [6, 10, "被瑟曦囚禁折磨，下落不明"]], null],
- ["tycho", "court", "泰可·奈斯托里斯", "Tycho Nestoris", [4, 6], [[4, 6, "布拉佛斯鐵金庫代表"], [5, 9, "與梅斯談王室債務"], [7, 3, "赴君臨向瑟曦催討債務"], [7, 4, "收下瑟曦償還的巨款"]], null],
- ["ebrose", "court", "埃布羅斯學士", "Archmaester Ebrose", [7, 1], [[7, 1, "舊鎮學城的樞機學士"], [7, 3, "確認喬拉的灰鱗病已痊癒"], [7, 5, "學城會議上對異鬼傳聞存疑"]], null],
+ ["unella", 'faith', "烏奈拉修女", "Septa Unella", [5, 7], [[5, 7, "麻雀教派修女，監視被囚的王后"], [5, 8, "在牢中逼瑟曦懺悔"], [5, 10, "瑟曦贖罪遊街時搖鈴喊恥辱"], [6, 10, "被瑟曦囚禁折磨，下落不明"]], null],
+ ["tycho", 'unaligned', "泰可·奈斯托里斯", "Tycho Nestoris", [4, 6], [[4, 6, "布拉佛斯鐵金庫代表"], [5, 9, "與梅斯談王室債務"], [7, 3, "赴君臨向瑟曦催討債務"], [7, 4, "收下瑟曦償還的巨款"]], null],
+ ["ebrose", 'citadel', "埃布羅斯學士", "Archmaester Ebrose", [7, 1], [[7, 1, "舊鎮學城的樞機學士"], [7, 3, "確認喬拉的灰鱗病已痊癒"], [7, 5, "學城會議上對異鬼傳聞存疑"]], null],
  ["edd", "nw", "艾德·托勒特", "Eddison Tollett", [2, 1], [[2, 1, "守夜人事務官，隨遠征隊北上"], [3, 1, "拳峰遇襲後生還，退回長城"], [4, 5, "隨瓊恩突襲卡斯特堡壘"], [4, 9, "黑城堡之戰中守城"], [5, 8, "隨瓊恩赴艱難堡營救自由民"], [6, 3, "瓊恩離開後代理守夜人總司令"], [7, 5, "駐守東海望，迎接瓊恩一行"], [8, 3, "臨冬城之戰為救山姆而戰死"]], [8, 3]],
  ["olly", "nw", "奧利", "Olly", [4, 3], [[4, 3, "贈地農家男孩，父母遭自由民殺害"], [4, 9, "黑城堡之戰射殺耶哥蕊特"], [5, 3, "被瓊恩任命為事務官"], [5, 10, "參與刺殺瓊恩，刺下最後一刀"], [6, 3, "被復活的瓊恩下令絞死"]], [6, 3]],
  ["yoren", "nw", "尤倫", "Yoren", [1, 3], [[1, 3, "守夜人募兵官，往返君臨招募新兵"], [1, 9, "在君臨掩護艾莉亞逃離刑場"], [1, 10, "帶新兵與艾莉亞北上長城"], [2, 3, "北上途中遭蘭尼斯特士兵殺害"]], [2, 3]],
@@ -626,7 +643,7 @@ var RAW_CHARS=[
  ["styr", "free", "斯迪爾", "Styr", [4, 1], [[4, 1, "瑟恩人首領，瑟恩的馬格拿"], [4, 3, "襲擊贈地村莊，放奧利報信"], [4, 8, "率隊血洗鼴鼠村"], [4, 9, "黑城堡之戰被瓊恩擊殺"]], [4, 9]],
  ["wunwun", "free", "旺旺", "Wun Weg Wun Dar Wun", [5, 8], [[5, 8, "艱難堡的巨人，隨自由民南撤"], [6, 2, "在黑城堡助瓊恩一方破門"], [6, 9, "撞開臨冬城門後被拉姆斯射殺"]], [6, 9]],
  ["karsi", "free", "卡西", "Karsi", [5, 8], [[5, 8, "自由民女首領，參與艱難堡談判"], [5, 8, "率族人登船撤離艱難堡"], [5, 8, "被屍鬼孩童圍攻殺害"]], [5, 8]],
- ["leaf", "other", "葉子", "Leaf", [4, 10], [[4, 10, "森林之子，出手救下布蘭一行"], [6, 2, "在三眼烏鴉洞穴中守護布蘭"], [6, 5, "道出森林之子創造異鬼的真相"], [6, 5, "自爆斷後，掩護布蘭逃亡而死"]], [6, 5]],
+ ["leaf", 'oldgods', "葉子", "Leaf", [4, 10], [[4, 10, "森林之子，出手救下布蘭一行"], [6, 2, "在三眼烏鴉洞穴中守護布蘭"], [6, 5, "道出森林之子創造異鬼的真相"], [6, 5, "自爆斷後，掩護布蘭逃亡而死"]], [6, 5]],
  ["harald", "stark", "哈拉德·卡史塔克", "Harald Karstark", [6, 2], [[6, 2, "卡霍城主，瑞卡德之子，投靠波頓"], [6, 3, "見證小瓊恩將瑞肯獻給拉姆斯"], [6, 9, "私生子之戰站在波頓一方戰死"]], [6, 9]],
  ["alys", "stark", "艾麗絲·卡史塔克", "Alys Karstark", [7, 1], [[7, 1, "卡霍女城主，向瓊恩宣誓效忠"], [8, 1, "率卡史塔克軍抵達臨冬城"], [8, 3, "在神木林護衛布蘭時戰死"]], [8, 3]],
  ["smalljon", "stark", "小瓊恩·安柏", "Jon \"Smalljon\" Umber", [6, 3], [[6, 3, "最後壁爐城主，將瑞肯交給拉姆斯"], [6, 9, "私生子之戰被托蒙德殺死"]], [6, 9]],
@@ -634,28 +651,28 @@ var RAW_CHARS=[
  ["robett", "stark", "羅貝特·葛洛佛", "Robett Glover", [6, 7], [[6, 7, "深林堡主，拒絕出兵助史塔克"], [6, 10, "在臨冬城擁立瓊恩為北境之王"], [7, 1, "出席北境諸侯會議"], [8, 1, "拒絕赴臨冬城，退守深林堡"]], null],
  ["wolkan", "stark", "沃坎學士", "Maester Wolkan", [6, 1], [[6, 1, "學士，先後侍奉波頓與史塔克家"], [6, 2, "被迫發渡鴉謊稱盧斯遭毒殺"], [6, 10, "史塔克家奪回臨冬城後留任"], [8, 3, "臨冬城之戰時躲入地窖避難"]], null],
  ["yohn", "arryn", "約恩·羅伊斯", "Yohn Royce", [4, 8], [[4, 8, "谷地領主，人稱「青銅約恩」"], [5, 1, "受託督導羅賓·艾林練劍"], [6, 9, "率谷地騎士馳援臨冬城"], [7, 7, "見證小指頭在臨冬城受審"], [8, 6, "出席君臨議會，推舉布蘭為王"]], null],
- ["mirri", "targaryen", "彌麗·馬茲·篤爾", "Mirri Maz Duur", [1, 8], [[1, 8, "拉扎林女祭司、治療者"], [1, 9, "施展血魔法儀式"], [1, 10, "被丹妮莉絲綁上火葬堆燒死"]], [1, 10]],
- ["illyrio", "targaryen", "伊利里歐·摩帕提斯", "Illyrio Mopatis", [1, 1], [[1, 1, "潘托斯富商，坦格利安兄妹的金主"], [1, 5, "與瓦里斯在君臨密會"]], null],
- ["xaro", "targaryen", "扎羅·贊旺·達梭斯", "Xaro Xhoan Daxos", [2, 4], [[2, 4, "魁爾斯十三巨子之一"], [2, 6, "向丹妮莉絲求婚"], [2, 10, "背叛敗露，被鎖進空金庫"]], [2, 10]],
- ["kraznys", "targaryen", "克拉茲尼·莫·納克羅茲", "Kraznys mo Nakloz", [3, 1], [[3, 1, "阿斯塔波奴隸商人"], [3, 4, "被卓耿的龍焰燒死"]], [3, 4]],
- ["hizdahr", "targaryen", "希茲達爾·佐·洛拉克", "Hizdahr zo Loraq", [4, 6], [[4, 6, "彌林貴族，向女王請願"], [5, 5, "與丹妮莉絲訂下婚約"], [5, 9, "婚禮後在競技場被刺殺"]], [5, 9]],
- ["waif", "other", "流浪兒", "The Waif", [5, 3], [[5, 3, "黑白之院的無面者學徒"], [6, 5, "奉命監視艾莉亞"], [6, 8, "在黑白之院被艾莉亞殺死"]], [6, 8]],
- ["lady-crane", "other", "克蘭恩夫人", "Lady Crane", [6, 5], [[6, 5, "布拉佛斯劇團女演員"], [6, 7, "收留並醫治艾莉亞"], [6, 8, "被流浪兒殺害"]], [6, 8]],
- ["rakharo", "targaryen", "拉卡洛", "Rakharo", [1, 3], [[1, 3, "卓戈的血盟衛"], [1, 10, "宣誓效忠丹妮莉絲"], [2, 2, "探路未歸，頭顱被送回"]], [2, 2]],
+ ["mirri", 'unaligned', "彌麗·馬茲·篤爾", "Mirri Maz Duur", [1, 8], [[1, 8, "拉扎林女祭司、治療者"], [1, 9, "施展血魔法儀式"], [1, 10, "被丹妮莉絲綁上火葬堆燒死"]], [1, 10]],
+ ["illyrio", 'essos', "伊利里歐·摩帕提斯", "Illyrio Mopatis", [1, 1], [[1, 1, "潘托斯富商，坦格利安兄妹的金主"], [1, 5, "與瓦里斯在君臨密會"]], null],
+ ["xaro", 'essos', "扎羅·贊旺·達梭斯", "Xaro Xhoan Daxos", [2, 4], [[2, 4, "魁爾斯十三巨子之一"], [2, 6, "向丹妮莉絲求婚"], [2, 10, "背叛敗露，被鎖進空金庫"]], [2, 10]],
+ ["kraznys", 'essos', "克拉茲尼·莫·納克羅茲", "Kraznys mo Nakloz", [3, 1], [[3, 1, "阿斯塔波奴隸商人"], [3, 4, "被卓耿的龍焰燒死"]], [3, 4]],
+ ["hizdahr", 'essos', "希茲達爾·佐·洛拉克", "Hizdahr zo Loraq", [4, 6], [[4, 6, "彌林貴族，向女王請願"], [5, 5, "與丹妮莉絲訂下婚約"], [5, 9, "婚禮後在競技場被刺殺"]], [5, 9]],
+ ["waif", 'faceless', "流浪兒", "The Waif", [5, 3], [[5, 3, "黑白之院的無面者學徒"], [6, 5, "奉命監視艾莉亞"], [6, 8, "在黑白之院被艾莉亞殺死"]], [6, 8]],
+ ["lady-crane", 'unaligned', "克蘭恩夫人", "Lady Crane", [6, 5], [[6, 5, "布拉佛斯劇團女演員"], [6, 7, "收留並醫治艾莉亞"], [6, 8, "被流浪兒殺害"]], [6, 8]],
+ ["rakharo", 'dothraki', "拉卡洛", "Rakharo", [1, 3], [[1, 3, "卓戈的血盟衛"], [1, 10, "宣誓效忠丹妮莉絲"], [2, 2, "探路未歸，頭顱被送回"]], [2, 2]],
  ["obara", "martell", "奧柏拉·沙德", "Obara Sand", [5, 4], [[5, 4, "奧柏倫長女，沙蛇之首"], [6, 1, "參與多恩政變"], [7, 2, "在海戰中被攸倫殺死"]], [7, 2]],
  ["nymeria-sand", "martell", "娜梅莉亞·沙德", "Nymeria Sand", [5, 4], [[5, 4, "奧柏倫次女，沙蛇之一"], [6, 1, "參與多恩政變"], [7, 2, "在海戰中被攸倫殺死"]], [7, 2]],
  ["tyene", "martell", "泰茵·沙德", "Tyene Sand", [5, 4], [[5, 4, "奧柏倫與艾拉莉亞之女"], [6, 1, "刺殺阿利歐·何塔"], [7, 3, "被瑟曦下毒，囚死地牢"]], [7, 3]],
  ["areo", "martell", "阿利歐·何塔", "Areo Hotah", [5, 2], [[5, 2, "道朗親王的侍衛隊長"], [6, 1, "被泰茵·沙德刺殺"]], [6, 1]],
- ["randyll", "tyrell", "藍道·塔利", "Randyll Tarly", [6, 6], [[6, 6, "角陵領主，山姆與狄肯之父"], [7, 2, "受瑟曦召見，被詹姆勸誘倒向蘭尼斯特"], [7, 3, "隨詹姆攻陷高庭"], [7, 5, "拒絕向丹妮莉絲屈膝，與狄肯一同被龍焰處死"]], [7, 5]],
- ["dickon", "tyrell", "狄肯·塔利", "Dickon Tarly", [6, 6], [[6, 6, "藍道的次子、受寵的繼承人"], [7, 3, "隨父攻陷高庭"], [7, 4, "在玫瑰大道戰場救下詹姆"], [7, 5, "拒絕屈膝，與父親一同被處死"]], [7, 5]],
+ ["randyll", [[6, 6, 'tyrell'], [7, 2, 'lannister']], "藍道·塔利", "Randyll Tarly", [6, 6], [[6, 6, "角陵領主，山姆與狄肯之父"], [7, 2, "受瑟曦召見，被詹姆勸誘倒向蘭尼斯特"], [7, 3, "隨詹姆攻陷高庭"], [7, 5, "拒絕向丹妮莉絲屈膝，與狄肯一同被龍焰處死"]], [7, 5]],
+ ["dickon", [[6, 6, 'tyrell'], [7, 2, 'lannister']], "狄肯·塔利", "Dickon Tarly", [6, 6], [[6, 6, "藍道的次子、受寵的繼承人"], [7, 3, "隨父攻陷高庭"], [7, 4, "在玫瑰大道戰場救下詹姆"], [7, 5, "拒絕屈膝，與父親一同被處死"]], [7, 5]],
  ["walda", "bolton", "瓦妲·波頓", "Walda Bolton", [4, 2], [[4, 2, "盧斯之妻，瓦德·佛雷的孫女"], [5, 5, "懷上盧斯的兒子"], [6, 2, "產子後被拉姆斯餵給獵犬"]], [6, 2]],
  ["roslin", [[3, 9, "frey"], [3, 9, "tully"]], "蘿絲琳·徒利", "Roslin Tully", [3, 9], [[3, 9, "瓦德之女，與艾德慕成婚"], [3, 9, "鬧洞房時被帶離大廳，躲過紅色婚禮屠殺"], [6, 8, "已為艾德慕生下一子"]], null],
  ["black-walder", "frey", "黑瓦德·河文", "Walder Rivers (Black Walder)", [3, 6], [[3, 6, "瓦德的私生子，奉命赴奔流城談判"], [3, 9, "在紅色婚禮割喉殺害凱特琳"], [6, 6, "奉父命圍攻奔流城"], [6, 10, "被艾莉亞殺害，做成派餅"]], [6, 10]],
  ["lothar", "frey", "洛薩·佛雷", "Lothar Frey", [3, 6], [[3, 6, "瓦德之子，奉命赴奔流城談判"], [3, 9, "在紅色婚禮刺殺泰莉莎"], [6, 6, "奉父命圍攻奔流城"], [6, 10, "被艾莉亞殺害，做成派餅"]], [6, 10]],
  ["myranda", "bolton", "米蘭達", "Myranda", [4, 2], [[4, 2, "拉姆斯的情婦兼獵伴"], [5, 6, "在臨冬城恐嚇珊莎"], [5, 10, "持弩威脅珊莎，被席恩推下城牆摔死"]], [5, 10]],
  ["aeron", "greyjoy", "伊倫·葛雷喬伊", "Aeron Greyjoy", [6, 2], [[6, 2, "淹神祭司，巴隆與攸倫之弟，主持巴隆葬禮"], [6, 5, "主持選王會，為攸倫施行淹溺加冕"]], null],
- ["salladhor", "baratheon", "薩拉多·桑恩", "Salladhor Saan", [2, 2], [[2, 2, "里斯海盜船長，戴佛斯的舊識，受雇於史坦尼斯"], [3, 1, "救起黑水河戰後漂流的戴佛斯"], [4, 6, "在布拉佛斯與戴佛斯重逢"]], null],
- ["hotpie", "court", "熱派", "Hot Pie", [1, 10], [[1, 10, "君臨麵包學徒，隨守夜人新兵隊伍北上"], [2, 5, "在赫倫堡廚房謀得差事"], [3, 3, "留在十字路口旅店當廚師"], [4, 7, "向布蕾妮透露艾莉亞還活著"], [7, 2, "告訴艾莉亞瓊恩已稱北境之王"]], null]
+ ["salladhor", 'unaligned', "薩拉多·桑恩", "Salladhor Saan", [2, 2], [[2, 2, "里斯海盜船長，戴佛斯的舊識，受雇於史坦尼斯"], [3, 1, "救起黑水河戰後漂流的戴佛斯"], [4, 6, "在布拉佛斯與戴佛斯重逢"]], null],
+ ["hotpie", 'unaligned', "熱派", "Hot Pie", [1, 10], [[1, 10, "君臨麵包學徒，隨守夜人新兵隊伍北上"], [2, 5, "在赫倫堡廚房謀得差事"], [3, 3, "留在十字路口旅店當廚師"], [4, 7, "向布蕾妮透露艾莉亞還活著"], [7, 2, "告訴艾莉亞瓊恩已稱北境之王"]], null]
 ];
 /* R(a, b, type, from[s,e], label, until[s,e]?)  type: blood 血緣 / marriage 婚姻婚約 / sworn 誓忠、養子、師徒 / love 戀情 / other 其他 */
 var RAW_RELS=[
@@ -1133,11 +1150,11 @@ var NAME_NOTES=[
  {id:'the-twins',kind:'place',en:'the Twins',from:[1,1],text:'Twins（雙胞胎）：河的兩岸各有一座相同的城堡，以橋相連',on:{house:['frey']}},
  // ---- 組織與頭銜 ----
  {id:'nights-watch',kind:'group',en:"Night's Watch",from:[1,1],text:"Night（夜）＋Watch（守望、守夜）",on:{house:['nw'],term:['nights-watch']}},
- {id:'white-walkers',kind:'group',en:'White Walkers',from:[1,1],text:'字面是「白色的行者」；中文「異鬼」是意譯',on:{term:['white-walkers']}},
- {id:'kingsguard',kind:'group',en:'Kingsguard',from:[1,3],text:"King's（國王的）＋guard（護衛）",on:{term:['kingsguard']}},
+ {id:'white-walkers',kind:'group',en:'White Walkers',from:[1,1],text:'字面是「白色的行者」；中文「異鬼」是意譯',on:{house:['whitewalkers'],term:['white-walkers']}},
+ {id:'kingsguard',kind:'group',en:'Kingsguard',from:[1,3],text:"King's（國王的）＋guard（護衛）",on:{house:['court'],term:['kingsguard']}},
  {id:'hand-of-the-king',kind:'group',en:'Hand of the King',from:[1,1],text:'字面是「國王的手」：替國王辦事的人，職位徽章就是一隻手',on:{term:['hand-of-the-king']}},
  {id:'unsullied',kind:'group',en:'Unsullied',from:[3,1],text:'Unsullied（未受玷汙的、潔淨無瑕的）',on:{term:['unsullied']}},
- {id:'faceless-men',kind:'group',en:'Faceless Men',from:[5,3],text:'Faceless（沒有臉的）＋Men（人）',on:{term:['faceless-men']}},
+ {id:'faceless-men',kind:'group',en:'Faceless Men',from:[5,3],text:'Faceless（沒有臉的）＋Men（人）',on:{house:['faceless'],term:['faceless-men']}},
  {id:'house-words',kind:'group',en:'House words',from:[1,1],text:'words 在這裡指家族的「格言」，例如 Winter Is Coming（冬天就要來了）',on:{term:['house-words']}},
  // ---- 家訓（各家族出現時顯示） ----
  {id:'words-stark',kind:'words',en:'Winter Is Coming',from:[1,1],text:'凜冬將至（冬天就要來了）',on:{house:['stark']}},
@@ -1372,12 +1389,12 @@ var BIO={
  [2,7,"在羅柏軍營守護凱特琳，封臣要殺詹姆時她站在夫人一邊，忠誠逐漸贏得信任，其與盟友之間的信任也受到考驗。",["char:catelyn","char:jaime"]],
  [2,8,"奉凱特琳之命押送詹姆前往君臨交換珊莎與艾莉亞，兩人乘船南下，沿途互相譏諷，未來的局勢將迫使其做出更艱難的抉擇。",["char:jaime","char:catelyn","char:sansa","term:kings-landing"]],
  [2,10,"押送詹姆途中殺死三名認出他的史塔克士兵，展現劍術，繼續護送他前往君臨，這番經歷在其心中留下難以抹去的痕跡。",["char:jaime","char:catelyn","term:kings-landing"]],
- [3,2,"押送詹姆穿越河間地，在橋上與他激鬥，雖占上風卻被波頓士兵俘虜，護送任務就此中斷。",["char:jaime","char:catelyn","house:court"]],
- [3,3,"險遭押送士兵凌辱，被詹姆以贖金之說救下，卻眼睜睜看他被砍斷持劍的右手，震驚不已。",["char:jaime","house:bolton","house:court"]],
- [3,4,"陪斷手的詹姆被押往赫倫堡，見他求死，斥責他不過失去一隻手便自暴自棄，激他振作。",["char:jaime","house:court","house:lannister","term:harrenhal"]],
- [3,5,"在赫倫堡浴池聽詹姆講述弒君真相，第一次理解他背負的污名，在他昏倒時急忙呼救。",["char:jaime","term:wildfire","house:court","term:harrenhal"]],
+ [3,2,"押送詹姆穿越河間地，在橋上與他激鬥，雖占上風卻被波頓士兵俘虜，護送任務就此中斷。",["char:jaime","char:catelyn","house:unaligned"]],
+ [3,3,"險遭押送士兵凌辱，被詹姆以贖金之說救下，卻眼睜睜看他被砍斷持劍的右手，震驚不已。",["char:jaime","house:bolton","house:unaligned"]],
+ [3,4,"陪斷手的詹姆被押往赫倫堡，見他求死，斥責他不過失去一隻手便自暴自棄，激他振作。",["char:jaime","house:unaligned","house:lannister","term:harrenhal"]],
+ [3,5,"在赫倫堡浴池聽詹姆講述弒君真相，第一次理解他背負的污名，在他昏倒時急忙呼救。",["char:jaime","term:wildfire","house:unaligned","term:harrenhal"]],
  [3,6,"在赫倫堡得知自己不能隨詹姆離開，將被交給洛克處置，仍堅持要完成凱特琳的託付。",["char:jaime","char:roose","char:catelyn","term:harrenhal","char:locke"]],
- [3,7,"被洛克扔進熊坑只給一把木劍，奮力抵擋巨熊，幸得詹姆折返相救，兩人被拉出坑外。",["char:jaime","house:court","house:bolton","char:locke"]],
+ [3,7,"被洛克扔進熊坑只給一把木劍，奮力抵擋巨熊，幸得詹姆折返相救，兩人被拉出坑外。",["char:jaime","house:unaligned","house:bolton","char:locke"]],
  [3,10,"護送詹姆抵達君臨完成凱特琳的託付，提醒他要履行送史塔克女兒回家的承諾。",["char:jaime","char:catelyn","term:kings-landing"]],
  [4,1,"在君臨向瑪格麗稟報藍禮遇刺經過，又催促詹姆履行送史塔克女兒回家的承諾。",["char:margaery","char:jaime","char:sansa","term:kings-landing"]],
  [4,2,"出席婚宴向喬佛里與瑪格麗致意，被瑟曦看穿對詹姆的感情，目睹國王中毒身亡。",["char:cersei","char:jaime","term:kings-landing"]],
@@ -1873,23 +1890,23 @@ var BIO={
  [2,6,"暴動中殺出重圍救下珊莎，把她扛回紅堡，對喬佛里的暴政與民怨冷眼旁觀，這一步踏出之後，已沒有回頭的餘地。",["char:sansa","char:joffrey","term:red-keep"]],
  [2,8,"在君臨守護喬佛里，圍城將至，他對火焰的恐懼與對王子的厭惡逐漸累積，眾人的命運在這一刻悄悄交織在一起。",["char:joffrey","char:sansa","term:kings-landing"]],
  [2,9,"黑水河之戰中因恐火臨陣脫逃，夜訪珊莎提出帶她北逃被拒，獨自離開君臨，其命運就此與這場紛爭綁得更緊。",["char:sansa","char:joffrey","term:wildfire","term:kings-landing"]],
- [3,2,"作為無旗兄弟會的俘虜被帶進旅店，一眼認出艾莉亞並出聲揭穿，讓她再也無法隱藏身分。",["char:arya","term:brotherhood","house:court"]],
- [3,3,"被無旗兄弟會押著同行，途中與艾莉亞拌嘴，堅持自己當年只是奉命行事，不肯認罪。",["char:arya","term:brotherhood","house:court"]],
+ [3,2,"作為無旗兄弟會的俘虜被帶進旅店，一眼認出艾莉亞並出聲揭穿，讓她再也無法隱藏身分。",["char:arya","term:brotherhood","house:unaligned"]],
+ [3,3,"被無旗兄弟會押著同行，途中與艾莉亞拌嘴，堅持自己當年只是奉命行事，不肯認罪。",["char:arya","term:brotherhood","house:unaligned"]],
  [3,4,"在無旗兄弟會洞穴中被指控殺害米凱等罪行，拒不認罪，被判以比武審判決定生死。",["char:arya","term:trial-by-combat","term:brotherhood"]],
  [3,5,"在比武審判中殺死貝里贏得自由，卻目睹索羅斯以光之王之力讓貝里死而復生，震驚離去。",["char:beric","char:thoros","term:trial-by-combat"]],
- [3,7,"在林中擒獲逃亡的艾莉亞，嘲笑她總是逃不掉，決定帶她去向羅柏索取贖金。",["char:arya","char:robb","house:court"]],
- [3,8,"押著艾莉亞前往孿河城，告訴她要拿她向羅柏換贖金，途中談起自己燒傷的由來。",["char:arya","char:robb","house:court","term:the-twins"]],
- [3,9,"帶艾莉亞抵達孿河城，見城中屠殺已起，打昏想衝進去的她，扛著她逃離現場。",["char:arya","term:red-wedding","house:court","term:the-twins"]],
+ [3,7,"在林中擒獲逃亡的艾莉亞，嘲笑她總是逃不掉，決定帶她去向羅柏索取贖金。",["char:arya","char:robb","house:unaligned"]],
+ [3,8,"押著艾莉亞前往孿河城，告訴她要拿她向羅柏換贖金，途中談起自己燒傷的由來。",["char:arya","char:robb","house:unaligned","term:the-twins"]],
+ [3,9,"帶艾莉亞抵達孿河城，見城中屠殺已起，打昏想衝進去的她，扛著她逃離現場。",["char:arya","term:red-wedding","house:unaligned","term:the-twins"]],
  [3,10,"陪艾莉亞在河間地流浪，殺掉嘲笑紅色婚禮的佛雷士兵，繼續帶著她尋找安身之處。",["char:arya","house:frey","term:red-wedding"]],
  [4,1,"帶艾莉亞往鷹巢城索贖金，在旅店與魔山士兵大打出手，搶了雞腿與馬匹揚長而去。",["char:arya","char:mountain","term:the-vale","term:eyrie"]],
- [4,3,"帶艾莉亞在河間地借宿農家，臨走搶走農夫的銀子，教她弱肉強食才是生存之道。",["char:arya","house:court","term:westeros"]],
- [4,5,"嘲笑艾莉亞的水舞劍術與西利歐的死，教她鎧甲與大劍才是保命之道，傷口隱隱作痛。",["char:arya","char:syrio","house:court"]],
- [4,7,"在河間地擊退賞金獵人，頸傷感染卻怕火拒絕烙傷，向艾莉亞吐露童年被燒傷的往事。",["char:arya","char:mountain","house:court"]],
+ [4,3,"帶艾莉亞在河間地借宿農家，臨走搶走農夫的銀子，教她弱肉強食才是生存之道。",["char:arya","house:unaligned","term:westeros"]],
+ [4,5,"嘲笑艾莉亞的水舞劍術與西利歐的死，教她鎧甲與大劍才是保命之道，傷口隱隱作痛。",["char:arya","char:syrio","house:unaligned"]],
+ [4,7,"在河間地擊退賞金獵人，頸傷感染卻怕火拒絕烙傷，向艾莉亞吐露童年被燒傷的往事。",["char:arya","char:mountain","house:unaligned"]],
  [4,8,"帶艾莉亞抵達艾林谷卻得知萊莎已死，贖金泡湯，傷口惡化仍得繼續帶著她流浪。",["char:arya","char:lysa","term:the-vale"]],
- [4,10,"與布蕾妮決鬥重傷墜崖，求艾莉亞給他痛快卻被拒絕，獨自留在荒野等死。",["char:arya","char:brienne","house:court"]],
+ [4,10,"與布蕾妮決鬥重傷墜崖，求艾莉亞給他痛快卻被拒絕，獨自留在荒野等死。",["char:arya","char:brienne","house:unaligned"]],
  [6,7,"在河間地被修士救活後過著平靜生活，幫村民建聖堂；無旗兄弟會叛徒屠殺村民後，他拿起斧頭踏上復仇之路。",["term:brotherhood","term:old-gods-and-seven"]],
  [6,8,"在河間地追殺屠村的無旗兄弟會叛徒，遇見貝里與索羅斯處決剩餘叛徒；他被邀請加入兄弟會北上抗敵。",["char:beric","char:thoros","term:brotherhood"]],
- [7,1,"隨無旗兄弟會在河間地避雪，回到曾被他搶劫的農舍，見農夫父女已餓死；他在火焰中看見長城與死者大軍。",["house:court","term:brotherhood","term:the-wall","term:army-of-the-dead"]],
+ [7,1,"隨無旗兄弟會在河間地避雪，回到曾被他搶劫的農舍，見農夫父女已餓死；他在火焰中看見長城與死者大軍。",["house:brotherhood","term:brotherhood","term:the-wall","term:army-of-the-dead"]],
  [7,5,"與貝里、索羅斯被囚在東海望的牢房裡，瓊恩到來後獲釋，加入北上抓屍鬼的小隊，北方的寒意也愈發逼人。",["char:beric","char:thoros","char:jon","term:eastwatch"]],
  [7,6,"隨隊北上，在冰湖上以戰錘苦戰，救下托蒙德，並把活捉的屍鬼扛上龍背撤離，這場與死者的戰爭沒有退路。",["char:tormund","term:wights","term:dragons"]],
  [7,7,"把活捉的屍鬼扛進龍穴放出，嚇得瑟曦一行人後退，又與哥哥魔山正面對峙，停戰的承諾顯得格外脆弱。",["char:mountain","char:cersei","term:wights","term:dragons"]],
@@ -2554,7 +2571,7 @@ var BIO={
  [6,10,"在紅堡被科本的小小鳥們圍殺，死於自己輕視的對手之手；君臨學士的時代隨大聖堂爆炸一同結束。",["char:qyburn","term:maesters","term:kings-landing","term:red-keep"]]
  ],
 "qyburn":[
- [3,5,"在赫倫堡替詹姆清理斷手傷口，這名被學城除名的前學士手法大膽，引起詹姆注意。",["char:jaime","term:maesters","house:court","term:harrenhal"]],
+ [3,5,"在赫倫堡替詹姆清理斷手傷口，這名被學城除名的前學士手法大膽，引起詹姆注意。",["char:jaime","term:maesters","house:unaligned","term:harrenhal"]],
  [3,7,"隨詹姆離開赫倫堡前往君臨，路上照料他的斷手傷勢，尋求在都城謀得一席之地。",["char:jaime","term:maesters","term:kings-landing","term:harrenhal"]],
  [3,10,"隨詹姆抵達君臨，以治療斷手的功勞尋求進宮效命，逐漸接近蘭尼斯特家的權力核心。",["char:jaime","term:maesters","term:kings-landing"]],
  [4,10,"受瑟曦之命救治中毒的魔山，警告療法會改變他，開始以禁忌醫術進行改造。",["char:cersei","char:mountain","term:maesters"]],
@@ -2851,7 +2868,7 @@ var BIO={
  [3,8,"以侍女身分目睹提利昂與珊莎成婚，心碎之餘仍留在珊莎身邊，兩人關係更形複雜。",["char:tyrion","char:sansa","term:kings-landing"]],
  [3,10,"被瓦里斯私下勸說離開君臨並送上鑽石，她拒絕收下，堅持留在提利昂與珊莎身邊。",["char:varys","char:tyrion","term:kings-landing"]],
  [4,1,"在君臨與提利昂爭吵，抱怨他婚後疏遠自己，又被侍女撞見，兩人關係岌岌可危。",["char:tyrion","char:sansa","term:kings-landing"]],
- [4,2,"被提利昂以言語羞辱趕走，哭著乘船離開君臨前往潘托斯，以為他真的變了心。",["char:tyrion","term:kings-landing","house:court","term:pentos"]],
+ [4,2,"被提利昂以言語羞辱趕走，哭著乘船離開君臨前往潘托斯，以為他真的變了心。",["char:tyrion","term:kings-landing","house:unaligned","term:pentos"]],
  [4,6,"在審判中作偽證指控提利昂與珊莎合謀殺喬佛里，聲稱自己只是被迫的妓女。",["char:tyrion","char:sansa","term:kings-landing"]],
  [4,10,"被發現躺在泰溫床上，與提利昂扭打時被他勒死，成為這場父子悲劇的犧牲者。",["char:tyrion","char:tywin","term:kings-landing"]]
  ],
@@ -3992,6 +4009,15 @@ var SIGILS={
  nw:function(){var d='';for(var r=0;r<5;r++)for(var c=-1;c<5;c++){var x=24+c*40+(r%2?20:0),y=60+r*22;var x0=Math.max(24,x),x1=Math.min(176,x+36);if(x1-x0>8)d+='M'+x0+' '+y+'H'+x1+'V'+(y+18)+'H'+x0+'Z';}return SIG_F(d);},
  free:function(){return SIG_F('M8 176L68 72L128 176Z M76 176L132 88L192 176Z M54 96L68 72L82 96L74 92L68 100L62 92Z');},
  court:function(){var s='';for(var i=0;i<11;i++){var a=(-75+15*i)*Math.PI/180;s+='M100 150L'+(100+92*Math.sin(a)).toFixed(1)+' '+(150-92*Math.cos(a)).toFixed(1);}return SIG_S(s,5)+SIG_F('M60 140H140V164H60Z M68 164H80V192H68Z M120 164H132V192H120Z');},
+ unaligned:function(){return SIG_F(starPts(4,88,18,100,100))+SIG_S(circ(100,100,64).replace(/Z$/,''),5)+SIG_F(circ(100,100,10));},
+ brotherhood:function(){return SIG_F('M100 12Q128 58 150 92Q172 130 146 164Q124 192 100 192Q76 192 54 164Q28 130 50 92Q72 58 100 12Z M100 96Q118 122 124 142Q124 166 100 172Q76 166 76 142Q82 122 100 96Z');},
+ faith:function(){return SIG_F(starPts(7,90,34,100,100))+SIG_F(circ(100,100,14));},
+ faceless:function(){return SIG_F('M100 16Q156 16 168 76Q176 140 132 176Q112 192 100 192L100 16Z')+SIG_S('M100 16Q44 16 32 76Q24 140 68 176Q88 192 100 192',7)+SIG_F(circ(66,84,8)+' '+circ(134,84,8));},
+ citadel:function(){return SIG_S('M52 148Q30 100 62 62Q92 26 132 44M148 52Q170 100 138 138Q108 174 68 156',13)+SIG_F(circ(100,100,16));},
+ dothraki:function(){return SIG_F('M30 168Q120 160 168 44Q176 24 164 18Q150 12 140 34Q104 116 24 140Q12 144 16 158Q20 170 30 168Z M24 140L52 182L72 168L44 128Z');},
+ essos:function(){return SIG_F('M100 24L176 176H24Z M100 72L140 176H60Z')+SIG_S('M40 176H160',6);},
+ oldgods:function(){return SIG_S('M100 188V96M100 120Q64 104 44 62M100 108Q136 92 156 50M100 96Q92 60 70 34M100 96Q110 58 134 30',10)+SIG_F(circ(44,54,16)+' '+circ(158,42,16)+' '+circ(68,28,14)+' '+circ(138,24,14)+' '+circ(100,44,18));},
+ whitewalkers:function(){return SIG_S('M100 14V186M26 58L174 142M174 58L26 142M100 14L76 44M100 14L124 44M100 186L76 156M100 186L124 156M26 58L62 62M26 58L34 92M174 142L138 138M174 142L166 108M174 58L138 62M174 58L166 92M26 142L62 138M26 142L34 108',8);},
  other:function(){return SIG_F(starPts(8,86,20,100,100)+' '+circ(100,100,10))+SIG_S(circ(100,100,62).replace(/Z$/,''),3);}
 };
 function sigilSVG(h,cls){if(SIGIL_IMG[h.id])return '<span class="sigil real '+(cls||'')+'" role="img" aria-label="'+esc(h.zh)+'家徽：'+esc(h.sig)+'"><img src="'+SIGIL_IMG[h.id]+'" alt="" decoding="async" draggable="false"></span>';
