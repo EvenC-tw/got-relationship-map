@@ -9,7 +9,8 @@ const names=html.includes('/*NAMES_START*/')?html.slice(html.indexOf('/*NAMES_ST
 const avs=html.includes('/*AVATARS_START*/')?html.slice(html.indexOf('/*AVATARS_START*/'),html.indexOf('/*AVATARS_END*/')):'var AV_LOOKS={},AV_PAL={};';
 const pts=html.includes('/*PORTRAITS_START*/')?html.slice(html.indexOf('/*PORTRAITS_START*/'),html.indexOf('/*PORTRAITS_END*/')):'var PORTRAITS={},PORTRAIT_CREDITS=[];';
 const bio=html.includes('/*BIO_START*/')?html.slice(html.indexOf('/*BIO_START*/'),html.indexOf('/*BIO_END*/')):'var BIO={};';
-const ctx={window:{}};vm.createContext(ctx);vm.runInContext(data+'\n'+terms+'\n'+names+'\n'+avs+'\n'+pts+'\n'+bio+'\n'+core,ctx);
+const fac=html.includes('/*FACTIONS_START*/')?html.slice(html.indexOf('/*FACTIONS_START*/'),html.indexOf('/*FACTIONS_END*/')):'var FACTION_PROFILES={};';
+const ctx={window:{}};vm.createContext(ctx);vm.runInContext(data+'\n'+terms+'\n'+names+'\n'+avs+'\n'+pts+'\n'+bio+'\n'+fac+'\n'+core,ctx);
 const G=ctx.window.GOT,ix=a=>a[0]*100+a[1],ep=a=>`S${a[0]}E${a[1]}`;
 let errors=[],warn=[];
 const ids=new Set();G.CHARS.forEach(c=>{if(ids.has(c.id))errors.push('dup id '+c.id);ids.add(c.id);});
@@ -104,6 +105,23 @@ Object.keys(BIO).forEach(cid=>{const ch=G.CHARS.find(c=>c.id===cid);if(!ch){erro
    else if(kind==='term'){const tm=(G.TERMS||[]).find(x=>x.id===id);if(!tm)errors.push('bio bad ref '+r+' in '+cid);else if(ix(tm.introduced)>ix([b[0],b[1]]))errors.push('bio ref to unintroduced term '+r+' in '+cid+' S'+b[0]+'E'+b[1]);}
    else if(kind==='house'){if(!hids.has(id))errors.push('bio bad ref '+r+' in '+cid);}
    else errors.push('bio bad ref kind '+r+' in '+cid);});});});
+// faction profiles: every faction, first segment at first visibility, increasing, refs introduced, no full-name leaks
+const FP=G.FACTION_PROFILES||{};let fpEntries=0;const fpPerHouse={};
+G.HOUSES.forEach(h=>{const L=FP[h.id];if(!L||L.length<3){errors.push('faction profile missing/short '+h.id);return;}
+ fpPerHouse[h.id]=L.length;
+ if(!houseFirst[h.id]||ix([L[0][0],L[0][1]])!==ix(houseFirst[h.id]))errors.push(`faction profile ${h.id} first segment ${ep([L[0][0],L[0][1]])} != first visible ${houseFirst[h.id]?ep(houseFirst[h.id]):'?'}`);
+ let prev=0;L.forEach(b=>{fpEntries++;
+  if(b[1]<1||b[1]>G.EPS[b[0]])errors.push('faction profile bad episode '+h.id+' '+b[0]+'.'+b[1]);
+  if(ix([b[0],b[1]])<=prev)errors.push('faction profile not strictly increasing '+h.id);prev=ix([b[0],b[1]]);
+  if(!b[2]||b[2].length<40)errors.push('faction profile text too short '+h.id+' S'+b[0]+'E'+b[1]);
+  (b[3]||[]).forEach(r=>{const kind=r.split(':')[0],id=r.split(':').slice(1).join(':');
+   if(kind==='char'){const tc=G.CHARS.find(c=>c.id===id);if(!tc)errors.push('faction profile bad ref '+r+' in '+h.id);else if(ix(tc.introduced)>ix([b[0],b[1]]))errors.push('faction profile ref to unintroduced char '+r+' in '+h.id+' S'+b[0]+'E'+b[1]);}
+   else if(kind==='term'){const tm=(G.TERMS||[]).find(x=>x.id===id);if(!tm)errors.push('faction profile bad ref '+r+' in '+h.id);else if(ix(tm.introduced)>ix([b[0],b[1]]))errors.push('faction profile ref to unintroduced term '+r+' in '+h.id+' S'+b[0]+'E'+b[1]);}
+   else if(kind==='house'){if(!hids.has(id))errors.push('faction profile bad ref '+r+' in '+h.id);}
+   else errors.push('faction profile bad ref kind '+r+' in '+h.id);});
+  G.CHARS.forEach(ch=>{if(b[2].includes(ch.zh)&&ix(ch.introduced)>ix([b[0],b[1]]))errors.push(`faction profile ${h.id} S${b[0]}E${b[1]} names unintroduced ${ch.zh}`);});
+ });});
+Object.keys(FP).forEach(id=>{if(!hids.has(id))errors.push('faction profile unknown faction '+id);});
 // keyword -> earliest episode it may appear in ANY visible text
 const KW=[['伊耿',[7,7]],['秘密成婚',[7,7]],['婚生',[7,7]],['生父',[1,7]],['生母',[6,10]],['萊安娜·史塔克',[6,10],'jon'],['舅甥',[6,10]],['表兄',[6,10]],
  ['詹姆所生',[1,7]],['詹姆與瑟曦所生',[1,7]],['名義上',[1,7]],['瓦里斯回報',[1,8]],['暗中通報',[1,8]],['毒殺瓊恩',[4,5]],['唆使',[4,5]],['毒死喬佛里',[7,3]],
@@ -117,6 +135,7 @@ for(let s=1;s<=8;s++)for(let e=1;e<=G.EPS[s];e++){
   if(o.dead&&ix(o.c.death)>c)errors.push(ep(cur)+' death too early '+o.id);});
  st.rels.forEach(r=>{if(ix(r.from)>c)errors.push(ep(cur)+' rel too early');texts.push({who:r.a+'|'+r.b,t:r.label});});
  st.list.forEach(o=>{G.bioAt(o.id,cur).forEach(b=>{if(ix(b.from)>c)errors.push(ep(cur)+' bio too early '+o.id);texts.push({who:o.id,t:b.text});});});
+ st.houses.forEach(h=>{const segs=G.factionProfileAt(h.id,cur);if(!segs.length)errors.push(ep(cur)+' faction profile empty '+h.id);segs.forEach(b=>{if(ix(b.from)>c)errors.push(ep(cur)+' faction profile too early '+h.id);texts.push({who:'house:'+h.id,t:b.text});});});
  const vt=G.termsAt(cur);let termTexts=0;
  vt.forEach(t=>{const src=G.TERMS.find(x=>x.id===t.id);if(ix(src.introduced)>c)errors.push(ep(cur)+' term too early '+t.id);
   const exp=src.segments.filter(x=>ix(x.from)<=c).pop();if(!exp||exp.text!==t.text)errors.push(ep(cur)+' term wrong segment '+t.id);
@@ -164,6 +183,6 @@ if(mustAbsent13.length)errors.push('S1E3 should not show '+mustAbsent13);
 const deadAt=(id,e)=>G.stateAt(e).vis[id]&&G.stateAt(e).vis[id].dead;
 const deathChecks=[['ned',[1,8],false],['ned',[1,9],true],['robert',[1,6],false],['robert',[1,7],true],['viserys',[1,6],true],['robb',[3,8],false],['robb',[3,9],true],['joffrey',[4,2],true],['tywin',[4,9],false],['tywin',[4,10],true],['oberyn',[4,8],true],['jon',[5,10],true],['jon',[6,1],true],['jon',[6,2],false],['hodor',[6,5],true],['tommen',[6,10],true],['littlefinger',[7,6],false],['littlefinger',[7,7],true],['cersei',[8,4],false],['cersei',[8,5],true],['jaime',[8,5],true],['dany',[8,5],false],['dany',[8,6],true]];
 deathChecks.forEach(([id,e,exp])=>{if(!!deadAt(id,e)!==exp)errors.push(`death check ${id} at ${ep(e)} expected ${exp}`);});
-console.log(JSON.stringify({terms:G.TERMS.length,termsVisible:{S1E3:G.termsAt([1,3]).length,S4E9:G.termsAt([4,9]).length,S8E6:G.termsAt([8,6]).length},termWarnings:[...termWarn],avatarLookChecks:lookChecks,creditChecks,photoChars,photoLooks,avatarLookChanges:lookChanges,lookMinRules:LOOK_MIN.length,nameNotes:NN.length,noteTextsChecked,noteFirstShown,noteWarnings:warn,S1E1notes:{jon:G.notesAt([1,1],'char','jon').map(n=>n.id),dany:G.notesAt([1,1],'char','dany').map(n=>n.id)},S1E3notes:{jon:G.notesAt([1,3],'char','jon').map(n=>n.id),dany:G.notesAt([1,3],'char','dany').map(n=>n.id),jaime:G.notesAt([1,3],'char','jaime').map(n=>n.id)},termTextsChecked,bioEntries,bioPerSeason,characters:G.CHARS.length,relationships:G.RELS.length,houses:G.HOUSES.length,episodesChecked:checkedEps.length,visibleTextsChecked:visibleTextCount,
+console.log(JSON.stringify({terms:G.TERMS.length,termsVisible:{S1E3:G.termsAt([1,3]).length,S4E9:G.termsAt([4,9]).length,S8E6:G.termsAt([8,6]).length},termWarnings:[...termWarn],avatarLookChecks:lookChecks,creditChecks,photoChars,photoLooks,avatarLookChanges:lookChanges,lookMinRules:LOOK_MIN.length,nameNotes:NN.length,noteTextsChecked,noteFirstShown,noteWarnings:warn,S1E1notes:{jon:G.notesAt([1,1],'char','jon').map(n=>n.id),dany:G.notesAt([1,1],'char','dany').map(n=>n.id)},S1E3notes:{jon:G.notesAt([1,3],'char','jon').map(n=>n.id),dany:G.notesAt([1,3],'char','dany').map(n=>n.id),jaime:G.notesAt([1,3],'char','jaime').map(n=>n.id)},termTextsChecked,bioEntries,bioPerSeason,factionProfileEntries:fpEntries,factionProfilePerHouse:fpPerHouse,characters:G.CHARS.length,relationships:G.RELS.length,houses:G.HOUSES.length,episodesChecked:checkedEps.length,visibleTextsChecked:visibleTextCount,
  S1E3:{jonRole,jorahRole,rhaegarRole:rhaeRole,joffreyParents:joffRels,visibleChars:s13.list.length,rels:s13.rels.length},deathChecks:deathChecks.length,errors},null,1));
 process.exit(errors.length?1:0);

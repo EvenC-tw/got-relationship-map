@@ -439,6 +439,17 @@ footer{color:var(--hink)}
  #ego{border-left:3px double var(--haccent)}
  #ego:empty::before{color:var(--hink2);border-color:var(--haccent);background:var(--hsoft)}
 }
+.fprof{margin:0 4px 10px;padding:10px 12px;border:1px solid var(--hline);border-left:3px solid var(--haccent);border-radius:0 12px 12px 0;background:linear-gradient(180deg,var(--hcardhi),var(--hcard));color:var(--hink)}
+.fprof h3{margin:0 0 6px;font-size:15px;letter-spacing:.14em;color:var(--hink)}
+.fp-now{font-size:14.5px;line-height:1.62}
+.fp-now .bep,.fp-hist .bep{display:inline-block;background:var(--hseal);color:var(--hsealtx);border-radius:999px;padding:0 8px;margin-right:8px;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;white-space:nowrap;vertical-align:1px}
+.fprof details{margin-top:8px}
+.fprof summary{cursor:pointer;white-space:nowrap;color:var(--hacctx);font-weight:600;font-size:14px}
+.fp-hist{margin:8px 0 0;padding-left:20px;position:relative;list-style:none}
+.fp-hist::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--hline)}
+.fp-hist li{content-visibility:auto;contain-intrinsic-size:auto 56px;position:relative;margin:0 0 8px;padding:8px 10px;border:1px solid var(--hline);border-left:3px solid var(--haccent);border-radius:0 12px 12px 0;background:var(--hsoft);font-size:14.5px;line-height:1.6}
+.fp-hist li::before{content:"";position:absolute;left:-18px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--hcardhi);border:2px solid var(--haccent)}
+.fp-hist .bep{background:var(--hink);color:var(--hbg)}
 @media (prefers-reduced-motion:reduce){#map *,footer *,#ego *,#glossary *,#termdetail *,body[data-house]{transition:none}}
 </style>
 </head>
@@ -487,6 +498,7 @@ footer{color:var(--hink)}
 /*@@AVATARS@@*/
 /*@@PORTRAITS@@*/
 /*@@BIO@@*/
+/*@@FACTIONS@@*/
 /*@@SIGILS@@*/
 if(typeof SIGIL_IMG==="undefined")var SIGIL_IMG={};
 if(typeof PORTRAITS==="undefined"){var PORTRAITS={},PORTRAIT_CREDITS=[];}
@@ -495,6 +507,7 @@ if(typeof NAME_NOTES==='undefined')var NAME_NOTES=[];
 if(typeof TERMS==="undefined")var TERMS=[];
 if(typeof TERM_CATS==="undefined")var TERM_CATS=[];
 if(typeof BIO==="undefined")var BIO={};
+if(typeof FACTION_PROFILES==="undefined")var FACTION_PROFILES={};
 </script>
 <script>
 (function(){
@@ -751,7 +764,13 @@ function linkifyBio(text,refs,ownerId){
  marks.forEach(function(m){out+=esc(text.slice(pos,m.s))+'<button type="button" class="biolink" data-ref="'+esc(m.ref)+'">'+esc(text.slice(m.s,m.e))+'</button>';pos=m.e;});
  return out+esc(text.slice(pos));
 }
-window.GOT={BIO:BIO,bioAt:bioAt,termById:termById,PORTRAITS:PORTRAITS,PORTRAIT_CREDITS:PORTRAIT_CREDITS,portraitAt:portraitAt,avatarInfo:avatarInfo,creditsAt:creditsAt,AV_LOOKS:AV_LOOKS,lookAt:lookAt,avatarSVG:avatarSVG,avatarURI:avatarURI,NAME_NOTES:NAME_NOTES,notesAt:notesAt,HOUSES:HOUSES,CHARS:CHARS,RELS:RELS,EPS:EPS,TERMS:TERMS,TERM_CATS:TERM_CATS,stateAt:stateAt,termsAt:termsAt,ix:ix};
+function factionProfileAt(id,cur){var L=FACTION_PROFILES[id]||[],c=ix(cur);return L.filter(function(x){return ix([x[0],x[1]])<=c;}).map(function(x){return {from:[x[0],x[1]],text:x[2],refs:(x[3]||[]).filter(function(r){return r!=='house:'+id;})};});}
+function profileHTML(h){var segs=factionProfileAt(h.id,cur);if(!segs.length)return '';
+ var now=segs[segs.length-1],past=segs.slice(0,-1).reverse();
+ var html='<div class="fprof"><h3>勢力檔案（至'+epTxt(cur)+'）</h3><div class="fp-now"><span class="bep">S'+now.from[0]+'E'+now.from[1]+'</span>'+linkifyBio(now.text,now.refs,null)+'</div>';
+ if(past.length){html+='<details><summary>歷程（'+past.length+'）</summary><ul class="fp-hist">'+past.map(function(b){return '<li><span class="bep">S'+b.from[0]+'E'+b.from[1]+'</span>'+linkifyBio(b.text,b.refs,null)+'</li>';}).join('')+'</ul></details>';}
+ return html+'</div>';}
+window.GOT={BIO:BIO,FACTION_PROFILES:FACTION_PROFILES,factionProfileAt:factionProfileAt,bioAt:bioAt,termById:termById,PORTRAITS:PORTRAITS,PORTRAIT_CREDITS:PORTRAIT_CREDITS,portraitAt:portraitAt,avatarInfo:avatarInfo,creditsAt:creditsAt,AV_LOOKS:AV_LOOKS,lookAt:lookAt,avatarSVG:avatarSVG,avatarURI:avatarURI,NAME_NOTES:NAME_NOTES,notesAt:notesAt,HOUSES:HOUSES,CHARS:CHARS,RELS:RELS,EPS:EPS,TERMS:TERMS,TERM_CATS:TERM_CATS,stateAt:stateAt,termsAt:termsAt,ix:ix};
 var $=function(id){return document.getElementById(id);};
 var selS=$('selS'),selE=$('selE'),houseBar=$('housebar'),housesEl=$('houses'),egoEl=$('ego');
 var cur=[1,1],S=null,selected=null,focusTimer=null,curHouse=null,HKEY='gotmap.house.v1';
@@ -867,7 +886,7 @@ function renderHouse(){
  var html='';
  shownHouses().forEach(function(h){
   var members=S.list.filter(function(o){return o.house===h.id;});
-  html+='<section class="house" id="house-'+h.id+'" data-h="'+h.id+'"><div class="hhead">'+sigilSVG(h,'')+'<div><h2>'+esc(h.zh)+'<small>'+esc(h.en)+'</small></h2><div class="hsub">'+esc(h.sub)+'・家徽：'+esc(h.sig)+'・'+members.length+' 人</div>'+noteHTML(notesAt(cur,'house',h.id))+'</div></div><div class="col" data-h="'+h.id+'"><svg class="arcs"></svg>';
+  html+='<section class="house" id="house-'+h.id+'" data-h="'+h.id+'"><div class="hhead">'+sigilSVG(h,'')+'<div><h2>'+esc(h.zh)+'<small>'+esc(h.en)+'</small></h2><div class="hsub">'+esc(h.sub)+'・家徽：'+esc(h.sig)+'・'+members.length+' 人</div>'+noteHTML(notesAt(cur,'house',h.id))+'</div></div>'+profileHTML(h)+'<div class="col" data-h="'+h.id+'"><svg class="arcs"></svg>';
   members.forEach(function(o){
    var n=relsOf(o.id).length;
    html+='<button class="node'+(o.dead?' dead':'')+'" id="n-'+o.id+'" data-id="'+o.id+'">'+avHTML(o)+'<span class="nt"><span class="nm">'+esc(o.c.zh)+'</span><span class="en">'+esc(o.c.en)+'</span><span class="role">'+esc(o.role)+'</span></span><span class="cnt">關係 '+n+' ›</span></button>';
