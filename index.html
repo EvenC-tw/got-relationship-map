@@ -528,6 +528,16 @@ html.map-open,body.map-open{overscroll-behavior-x:none}
 .mapsvg{touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .housebar,.gl-chips{overscroll-behavior-x:contain;touch-action:pan-x pan-y}
 @media (min-width:1024px){.housebar{overscroll-behavior:contain;touch-action:pan-y}}
+
+/* ===== v13 seat markers: prominent castle pins + always-readable labels ===== */
+.map-marker{cursor:pointer}
+.map-marker .hit{fill:transparent;stroke:none}
+.map-marker .pin{stroke:#fff8e6;stroke-width:2.6;paint-order:stroke}
+.map-marker .glyph{fill:#fff8e6;stroke:#241708;stroke-width:.7;pointer-events:none}
+.map-marker.sel .pin{stroke:#ffffff;stroke-width:4}
+.map-mlabel{font-size:18.5px;font-weight:800;fill:#1d1206;stroke:#fff6dc;stroke-width:5.5;paint-order:stroke;pointer-events:none}
+.map-mlabel.major{font-size:20px}
+.map-marker.minor-label .map-mlabel{display:none}
 </style>
 </head>
 <body data-season="1">
@@ -3773,7 +3783,7 @@ var FACTION_PROFILES={
 /* 勢力地圖：手繪簡化 SVG 區域 + 逐集控制權。格式：
    MAP_REGIONS: {id,zh,en,label:[x,y],path,control:[[季,集,控制勢力id,爭奪勢力id|null,說明],...]}
    每段只寫觀眾到該集為止已知的事實；說明不出現未登場人物全名（check-spoilers 驗證）。
-   MAP_MARKERS: [中文名,x,y,最早顯示季,集]，依名詞登場集數開放。
+   MAP_MARKERS: [中文名,x,y,最早顯示季,集,所屬勢力id,標籤錨點,標籤dx,標籤dy,說明,優先級(1=主要據點)]，依名詞登場集數開放；說明只寫該集已知事實。
    地理形狀為原創簡化繪製，非官方地圖；厄索斯為距離壓縮的示意位置。 */
 var MAP_REGIONS=[
  {id:'beyond',zh:'塞外',en:'Beyond the Wall',label:[295,105],path:'M150 62 L210 40 L285 30 L350 48 L410 78 L446 120 L446 152 L150 152 L128 118 L112 88 Z',control:[
@@ -3866,12 +3876,29 @@ var MAP_REGIONS=[
   [2,10,'essos',null,'丹妮莉絲離開魁爾斯，十三巨子在政變中覆滅，城邦易主。']]}
 ];
 var MAP_MARKERS=[
- ['長城',300,146,1,1],['臨冬城',318,232,1,1],['黑城堡',352,160,1,3],['恐怖堡',408,205,2,4],
- ['派克',158,388,2,2],['奔流城',268,392,1,8],['孿河城',318,352,1,9],['赫倫堡',372,428,2,4],
- ['鷹巢城',512,352,1,5],['凱岩城',178,492,1,1],['君臨',478,492,1,1],['龍石島',540,472,2,1],
- ['高庭',262,600,2,3],['舊鎮',212,652,6,1],['風息堡',508,588,2,1],['陽戟城',508,706,4,1],
- ['布拉佛斯',700,108,1,3],['潘托斯',676,212,1,1],['維斯·多斯拉克',812,352,1,6],
- ['阿斯塔波',772,572,3,1],['淵凱',826,548,3,7],['彌林',884,512,4,3],['魁爾斯',902,692,2,4]
+ ['長城',300,146,1,1,'nw','end',-15,24,'守夜人駐守的冰牆，隔開七國與塞外。',1],
+ ['臨冬城',318,232,1,1,'stark','start',15,-13,'史塔克家的祖堡，北境的統治中心。',1],
+ ['黑城堡',352,160,1,3,'nw','start',15,-12,'守夜人的主要堡壘，位於長城腳下。',0],
+ ['恐怖堡',408,205,2,4,'bolton','start',15,-11,'波頓家的堡壘，位於北境東部。',0],
+ ['派克',158,388,2,2,'greyjoy','end',-15,-11,'葛雷喬伊家的堡壘，鐵群島的統治中心。',1],
+ ['奔流城',268,392,1,8,'tully','end',-15,6,'徒利家的堡壘，位於河間地三河交匯處。',1],
+ ['孿河城',318,352,1,9,'frey','start',15,-13,'佛雷家的據點，瓦德·佛雷在此扼守綠叉河渡口，是南北往來的要道。',1],
+ ['赫倫堡',372,428,2,4,'court','start',15,18,'河間地的大型廢堡，歷來是兵家必爭之地。',0],
+ ['鷹巢城',512,352,1,5,'arryn','start',15,19,'艾林家的山巔堡壘，谷地的統治中心。',1],
+ ['凱岩城',178,492,1,1,'lannister','end',-15,26,'蘭尼斯特家的堡壘，西境的統治中心。',1],
+ ['君臨',478,492,1,1,'court','start',15,24,'七國首都，鐵王座與紅堡所在。',1],
+ ['龍石島',540,472,2,1,'baratheon','end',-15,-14,'黑水灣中的島嶼堡壘，史坦尼斯的據點。',1],
+ ['高庭',262,600,2,3,'tyrell','end',-15,-12,'提利爾家的堡壘，河灣地的統治中心。',1],
+ ['舊鎮',212,652,6,1,'citadel','end',-15,6,'學城所在，學士在此受訓與藏書。',0],
+ ['風息堡',508,588,2,1,'baratheon','start',15,-12,'拜拉席恩家的祖堡，風暴地的統治中心。',0],
+ ['陽戟城',508,706,4,1,'martell','start',15,-12,'馬泰爾家的堡壘，多恩的統治中心。',1],
+ ['布拉佛斯',700,108,1,3,'essos','start',15,-11,'自由城邦之一，鐵金庫與黑白之院所在。',0],
+ ['潘托斯',676,212,1,1,'essos','end',-15,6,'狹海對岸的自由城邦，與維斯特洛貿易往來。',0],
+ ['維斯·多斯拉克',812,352,1,6,'dothraki','start',15,-11,'多斯拉克人的聖城，卡拉薩在此集結。',0],
+ ['阿斯塔波',772,572,3,1,'essos','end',-15,6,'奴隸灣城邦，以訓練無垢者聞名。',0],
+ ['淵凱',826,548,3,7,'essos','start',15,-11,'奴隸灣城邦之一。',0],
+ ['彌林',884,512,4,3,'essos','start',15,-11,'奴隸灣最大的城邦。',0],
+ ['魁爾斯',902,692,2,4,'essos','end',-15,-13,'東方貿易樞紐，由十三巨子統治。',0]
 ];
 /*MAP_END*/
 /*SIGILS_START*/
@@ -4460,7 +4487,7 @@ window.GOT.openTerm=function(id){goView('term',id);};window.GOT.openRef=openRef;
 window.GOT.navStack=function(){return navStack.slice();};window.GOT.linkifyBio=linkifyBio;
 
 // ---- faction territory map ----
-var mapOpen=false,mapSel=null,mapHi=null,mapDim=false,mapVB=[70,0,540,790];
+var mapOpen=false,mapSel=null,mapSeat=null,mapHi=null,mapDim=false,mapVB=[70,0,540,790];
 var MAP_VIEWS={west:[70,0,540,790],essos:[590,0,410,790],all:[0,0,1000,790]};
 function mapControlAt(r,cur){var c=ix(cur),seg=null;r.control.forEach(function(x){if(ix([x[0],x[1]])<=c)seg=x;});return seg;}
 var MAP_COLORS={stark:'#476b8a',lannister:'#b3122e',baratheon:'#e0a800',targaryen:'#211d24',arryn:'#3d8fd1',tully:'#1f4e9c',greyjoy:'#574a08',martell:'#e06a00',tyrell:'#2e7d32',bolton:'#d96a7e',frey:'#9aa7b8',nw:'#16324a',free:'#cfe3ea',court:'#5b3a8a',unaligned:'#8d8d8d',brotherhood:'#7a4a21',faith:'#e8dcc0',rhl:'#d63c14',faceless:'#5a5a60',citadel:'#2f6f6a',dothraki:'#b8860b',essos:'#9c4a2f',oldgods:'#4a7a3a',whitewalkers:'#35b6d9'};
@@ -4480,15 +4507,26 @@ function renderMap(){
   if(s[3])out+='<path class="map-region" data-region="'+r.id+'" d="'+r.path+'" fill="url(#hatch-'+s[3]+')"'+dim+'/>';
   return out;}).join('');
  var labels=MAP_REGIONS.map(function(r){if(!segs[r.id])return '';var ink=mapLabelInk(segs[r.id][2]);return '<text class="map-rlabel" fill="'+ink+'" stroke="'+(ink==='#ffffff'?'rgba(20,12,4,.85)':'rgba(255,250,235,.9)')+'" stroke-width="4.5" x="'+r.label[0]+'" y="'+r.label[1]+'">'+esc(r.zh)+'</text>';}).join('');
+ var showMinorLabels=mapVB[2]<=720;
  var markers=MAP_MARKERS.filter(function(m){return ix([m[3],m[4]])<=c;}).map(function(m){
-  return '<g><circle cx="'+m[1]+'" cy="'+m[2]+'" r="4.6" fill="#2e1f10" stroke="#f2e4c4" stroke-width="1.8"/><text class="map-mlabel" x="'+(m[1]+8)+'" y="'+(m[2]+5)+'">'+esc(m[0])+'</text></g>';}).join('');
+  var major=m[10]===1,sel=mapSeat===m[0];
+  var glyph='M'+(m[1]-6)+' '+(m[2]+6)+' L'+(m[1]-6)+' '+(m[2]-3)+' L'+(m[1]-3.4)+' '+(m[2]-3)+' L'+(m[1]-3.4)+' '+(m[2]-6.4)+' L'+(m[1]-1.2)+' '+(m[2]-6.4)+' L'+(m[1]-1.2)+' '+(m[2]-3)+' L'+(m[1]+1.2)+' '+(m[2]-3)+' L'+(m[1]+1.2)+' '+(m[2]-6.4)+' L'+(m[1]+3.4)+' '+(m[2]-6.4)+' L'+(m[1]+3.4)+' '+(m[2]-3)+' L'+(m[1]+6)+' '+(m[2]-3)+' L'+(m[1]+6)+' '+(m[2]+6)+' Z';
+  return '<g class="map-marker'+(sel?' sel':'')+((!major&&!showMinorLabels)?' minor-label':'')+'" data-marker="'+esc(m[0])+'" role="button" aria-label="'+esc(m[0])+'"><title>'+esc(m[0])+'</title>'
+   +'<circle class="hit" cx="'+m[1]+'" cy="'+m[2]+'" r="21"/>'
+   +'<circle class="pin" cx="'+m[1]+'" cy="'+m[2]+'" r="'+(sel?13.5:11.5)+'" fill="'+mapFill(m[5])+'"/>'
+   +'<path class="glyph" d="'+glyph+'"/>'
+   +'<text class="map-mlabel'+(major?' major':'')+'" text-anchor="'+m[6]+'" x="'+(m[1]+m[7])+'" y="'+(m[2]+m[8])+'">'+esc(m[0])+'</text></g>';}).join('');
  var legend=HOUSES.filter(function(h){return facs[h.id];}).map(function(h){
   return '<button type="button" class="map-chip" data-mapfac="'+h.id+'" aria-pressed="'+(mapHi===h.id)+'"><span class="sw" style="background:'+mapFill(h.id)+'"></span>'+esc(h.zh)+'</button>';}).join('');
  var info='';
+ var seat=MAP_MARKERS.filter(function(m){return m[0]===mapSeat&&ix([m[3],m[4]])<=c;})[0];
+ if(seat){var sh=HMAP[seat[5]];
+  info='<div class="map-info"><b>'+esc(seat[0])+'</b><br>所屬勢力：<b>'+esc(sh?sh.zh:'')+'</b><br>'+esc(seat[9])+'<br><button type="button" class="mapbtn" data-maphouse="'+seat[5]+'" style="margin-top:6px">看'+esc(sh?sh.zh:'')+'勢力頁 ›</button></div>';
+ }
  var r=MAP_REGIONS.filter(function(x){return x.id===mapSel;})[0];
- if(r&&segs[r.id]){var s=segs[r.id],h=HMAP[s[2]];
+ if(!seat&&r&&segs[r.id]){var s=segs[r.id],h=HMAP[s[2]];
   info='<div class="map-info"><b>'+esc(r.zh)+'</b> <span class="en">'+esc(r.en)+'</span><br>目前控制：<b>'+esc(h.zh)+'</b>'+(s[3]?'（與'+esc(HMAP[s[3]].zh)+'爭奪／佔領中，斜紋表示）':'')+'，自'+epTxt([s[0],s[1]])+'起。<br>'+esc(s[4])+'<br><button type="button" class="mapbtn" data-maphouse="'+h.id+'" style="margin-top:6px">看'+esc(h.zh)+'勢力頁 ›</button></div>';
- }else info='<div class="map-info">點地圖上的區域，看該地在目前進度由哪個勢力控制；斜紋表示爭奪或佔領中。切換上方季／集，版圖會跟著改變。</div>';
+ }else if(!seat)info='<div class="map-info">點地圖上的區域或城堡據點，看該地在目前進度由哪個勢力控制；斜紋表示爭奪或佔領中。切換上方季／集，版圖會跟著改變。</div>';
  housesEl.innerHTML='<section class="mapwrap"><div class="mapbar"><h2>勢力地圖（至'+epTxt(cur)+'）</h2>'
   +'<span class="seg" role="group" aria-label="地圖視角"><button type="button" class="mapbtn" data-mapview="west" aria-pressed="'+(mapVB.join()===MAP_VIEWS.west.join())+'">維斯特洛</button><button type="button" class="mapbtn" data-mapview="essos" aria-pressed="'+(mapVB.join()===MAP_VIEWS.essos.join())+'">厄索斯</button><button type="button" class="mapbtn" data-mapview="all" aria-pressed="'+(mapVB.join()===MAP_VIEWS.all.join())+'">全圖</button></span>'
   +'<button type="button" class="mapbtn" data-mapzoom="in" aria-label="放大">＋</button><button type="button" class="mapbtn" data-mapzoom="out" aria-label="縮小">－</button>'
@@ -4559,7 +4597,8 @@ window.GOT.openMap=function(){goView('map','map');};window.GOT.renderMap=renderM
 
 // ---- events ----
 housesEl.addEventListener('click',function(e){
- var rg=e.target.closest('[data-region]');if(rg){mapSel=rg.getAttribute('data-region');renderMap();return;}
+ var mk=e.target.closest('[data-marker]');if(mk){mapSeat=mk.getAttribute('data-marker');renderMap();return;}
+ var rg=e.target.closest('[data-region]');if(rg){mapSel=rg.getAttribute('data-region');mapSeat=null;renderMap();return;}
  var mf=e.target.closest('[data-mapfac]');if(mf){var f=mf.getAttribute('data-mapfac');mapHi=mapHi===f?null:f;renderMap();return;}
  var mh=e.target.closest('[data-maphouse]');if(mh){goView('house',mh.getAttribute('data-maphouse'));return;}
  var mv=e.target.closest('[data-mapview]');if(mv){mapVB=MAP_VIEWS[mv.getAttribute('data-mapview')].slice();renderMap();return;}

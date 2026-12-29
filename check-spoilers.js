@@ -138,7 +138,13 @@ MR.forEach(r=>{if(rids.has(r.id))errors.push('map dup region '+r.id);rids.add(r.
   G.CHARS.forEach(ch=>{if(x[4].includes(ch.zh)&&ix(ch.introduced)>ix([x[0],x[1]]))errors.push(`map ${r.id} S${x[0]}E${x[1]} names unintroduced ${ch.zh}`);});});
  if(ix([r.control[0][0],r.control[0][1]])!==ix([1,1]))errors.push('map region first control must start S1E1 '+r.id);});
 MM.forEach(m=>{if(!m[0]||m[4]<1||m[4]>G.EPS[m[3]])errors.push('map marker malformed '+m[0]);
+ if(!hids.has(m[5]))errors.push('map marker bad faction '+m[0]+' '+m[5]);
+ if(!['start','middle','end'].includes(m[6]))errors.push('map marker bad anchor '+m[0]);
+ if(!m[9]||m[9].length<8)errors.push('map marker note too short '+m[0]);
+ if(m[10]!==0&&m[10]!==1)errors.push('map marker bad priority '+m[0]);
+ G.CHARS.forEach(ch=>{if(m[9]&&m[9].includes(ch.zh)&&ix(ch.introduced)>ix([m[3],m[4]]))errors.push(`map marker ${m[0]} names unintroduced ${ch.zh}`);});
  const tm=(G.TERMS||[]).find(x=>x.zh===m[0]||x.zh.startsWith(m[0]));if(tm&&ix([m[3],m[4]])<ix(tm.introduced))errors.push('map marker '+m[0]+' before term introduced');});
+['孿河城','臨冬城','君臨','凱岩城','龍石島','高庭','陽戟城','鷹巢城','派克','奔流城'].forEach(n=>{const m=MM.find(x=>x[0]===n);if(!m||m[10]!==1)errors.push('map major seat missing/not major '+n);});
 // keyword -> earliest episode it may appear in ANY visible text
 const KW=[['伊耿',[7,7]],['秘密成婚',[7,7]],['婚生',[7,7]],['生父',[1,7]],['生母',[6,10]],['萊安娜·史塔克',[6,10],'jon'],['舅甥',[6,10]],['表兄',[6,10]],
  ['詹姆所生',[1,7]],['詹姆與瑟曦所生',[1,7]],['名義上',[1,7]],['瓦里斯回報',[1,8]],['暗中通報',[1,8]],['毒殺瓊恩',[4,5]],['唆使',[4,5]],['毒死喬佛里',[7,3]],
@@ -153,7 +159,7 @@ for(let s=1;s<=8;s++)for(let e=1;e<=G.EPS[s];e++){
  st.rels.forEach(r=>{if(ix(r.from)>c)errors.push(ep(cur)+' rel too early');texts.push({who:r.a+'|'+r.b,t:r.label});});
  st.list.forEach(o=>{G.bioAt(o.id,cur).forEach(b=>{if(ix(b.from)>c)errors.push(ep(cur)+' bio too early '+o.id);texts.push({who:o.id,t:b.text});});});
  MR.forEach(r=>{const seg=r.control.filter(x=>ix([x[0],x[1]])<=c).pop();if(!seg)errors.push(ep(cur)+' map region no control '+r.id);else texts.push({who:'map:'+r.id,t:r.zh+' '+seg[4]});});
- MM.forEach(m=>{if(ix([m[3],m[4]])<=c)texts.push({who:'map-marker',t:m[0]});});
+ MM.forEach(m=>{if(ix([m[3],m[4]])<=c)texts.push({who:'map-marker',t:m[0]+' '+(m[9]||'')});});
  st.houses.forEach(h=>{const segs=G.factionProfileAt(h.id,cur);if(!segs.length)errors.push(ep(cur)+' faction profile empty '+h.id);segs.forEach(b=>{if(ix(b.from)>c)errors.push(ep(cur)+' faction profile too early '+h.id);texts.push({who:'house:'+h.id,t:b.text});});});
  const vt=G.termsAt(cur);let termTexts=0;
  vt.forEach(t=>{const src=G.TERMS.find(x=>x.id===t.id);if(ix(src.introduced)>c)errors.push(ep(cur)+' term too early '+t.id);
