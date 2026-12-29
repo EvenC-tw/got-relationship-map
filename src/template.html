@@ -450,13 +450,35 @@ footer{color:var(--hink)}
 .fp-hist li{content-visibility:auto;contain-intrinsic-size:auto 56px;position:relative;margin:0 0 8px;padding:8px 10px;border:1px solid var(--hline);border-left:3px solid var(--haccent);border-radius:0 12px 12px 0;background:var(--hsoft);font-size:14.5px;line-height:1.6}
 .fp-hist li::before{content:"";position:absolute;left:-18px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--hcardhi);border:2px solid var(--haccent)}
 .fp-hist .bep{background:var(--hink);color:var(--hbg)}
+
+/* faction territory map */
+.mapwrap{margin:14px 10px 6px;padding:10px;border:1px solid var(--hline);border-radius:12px;background:linear-gradient(180deg,var(--hcardhi),var(--hcard));color:var(--hink)}
+.mapbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.mapbar h2{margin:0 auto 0 0;font-size:18px;letter-spacing:.06em;white-space:nowrap}
+.mapbtn{min-height:44px;padding:0 12px;border-radius:22px;border:1.5px solid var(--haccent);background:var(--hsoft);color:var(--hink);font-size:14px;cursor:pointer;white-space:nowrap;flex:none}
+.mapbtn[aria-pressed="true"]{background:var(--hseal);color:var(--hsealtx)}
+.mapsvg{width:100%;height:auto;display:block;border:1px solid var(--hline);border-radius:10px;touch-action:none;cursor:grab;background:#cfd8d2}
+.mapsvg:active{cursor:grabbing}
+.map-region{stroke:#4a3520;stroke-width:1.6;stroke-linejoin:round;cursor:pointer;transition:fill .3s,opacity .3s}
+.map-region.sel{stroke:#2e1f10;stroke-width:3.4}
+.map-rlabel{font-size:19px;font-weight:700;paint-order:stroke;stroke:#f2e4c4;stroke-width:4;pointer-events:none;text-anchor:middle}
+.map-mlabel{font-size:14.5px;fill:#2e1f10;paint-order:stroke;stroke:#f2e4c4;stroke-width:3.4;pointer-events:none}
+.map-sealabel{font-size:15px;fill:#33505e;paint-order:stroke;stroke:#e8e2cc;stroke-width:3;pointer-events:none;text-anchor:middle;letter-spacing:.3em}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.map-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:2px 12px 2px 6px;border-radius:22px;border:1.5px solid var(--hline);background:var(--hsoft);color:var(--hink);font-size:14px;cursor:pointer;white-space:nowrap}
+.map-chip[aria-pressed="true"]{border-color:var(--haccent);background:var(--hcur);font-weight:700}
+.map-chip .sw{width:18px;height:18px;border-radius:5px;border:1.5px solid #4a3520;flex:none}
+.map-info{margin-top:8px;padding:10px 12px;border:1px solid var(--hline);border-left:3px solid var(--haccent);border-radius:0 12px 12px 0;background:var(--hsoft);font-size:14.5px;line-height:1.62}
+.map-info b{font-size:16px}
+.map-note{font-size:13px;color:var(--hink2);margin-top:6px}
+@media (prefers-reduced-motion:reduce){.map-region{transition:none}}
 @media (prefers-reduced-motion:reduce){#map *,footer *,#ego *,#glossary *,#termdetail *,body[data-house]{transition:none}}
 </style>
 </head>
 <body data-season="1">
 <div id="hbg" aria-hidden="true"></div>
 <header id="hdr">
- <div class="titlebar"><h1>維斯特洛人物關係圖<small>Game of Thrones</small></h1><button class="legbtn" id="glosBtn" aria-expanded="false" aria-controls="glossary">名詞</button><button class="legbtn" id="legBtn" aria-expanded="false" aria-controls="legend">圖例</button></div>
+ <div class="titlebar"><h1>維斯特洛人物關係圖<small>Game of Thrones</small></h1><button class="legbtn" id="mapBtn" aria-expanded="false">地圖</button><button class="legbtn" id="glosBtn" aria-expanded="false" aria-controls="glossary">名詞</button><button class="legbtn" id="legBtn" aria-expanded="false" aria-controls="legend">圖例</button></div>
  <div class="ctrls">
   <div class="sel"><label for="selS">季</label><select id="selS" aria-label="季"><option value="1">第1季</option><option value="2">第2季</option><option value="3">第3季</option><option value="4">第4季</option><option value="5">第5季</option><option value="6">第6季</option><option value="7">第7季</option><option value="8">第8季</option></select></div>
   <div class="sel"><label for="selE">集</label><select id="selE" aria-label="集"><option value="1">第1集</option><option value="2">第2集</option><option value="3">第3集</option><option value="4">第4集</option><option value="5">第5集</option><option value="6">第6集</option><option value="7">第7集</option><option value="8">第8集</option><option value="9">第9集</option><option value="10">第10集</option></select></div>
@@ -499,6 +521,7 @@ footer{color:var(--hink)}
 /*@@PORTRAITS@@*/
 /*@@BIO@@*/
 /*@@FACTIONS@@*/
+/*@@MAP@@*/
 /*@@SIGILS@@*/
 if(typeof SIGIL_IMG==="undefined")var SIGIL_IMG={};
 if(typeof PORTRAITS==="undefined"){var PORTRAITS={},PORTRAIT_CREDITS=[];}
@@ -508,6 +531,7 @@ if(typeof TERMS==="undefined")var TERMS=[];
 if(typeof TERM_CATS==="undefined")var TERM_CATS=[];
 if(typeof BIO==="undefined")var BIO={};
 if(typeof FACTION_PROFILES==="undefined")var FACTION_PROFILES={};
+if(typeof MAP_REGIONS==="undefined"){var MAP_REGIONS=[],MAP_MARKERS=[];}
 </script>
 <script>
 (function(){
@@ -770,7 +794,7 @@ function profileHTML(h){var segs=factionProfileAt(h.id,cur);if(!segs.length)retu
  var html='<div class="fprof"><h3>勢力檔案（至'+epTxt(cur)+'）</h3><div class="fp-now"><span class="bep">S'+now.from[0]+'E'+now.from[1]+'</span>'+linkifyBio(now.text,now.refs,null)+'</div>';
  if(past.length){html+='<details><summary>歷程（'+past.length+'）</summary><ul class="fp-hist">'+past.map(function(b){return '<li><span class="bep">S'+b.from[0]+'E'+b.from[1]+'</span>'+linkifyBio(b.text,b.refs,null)+'</li>';}).join('')+'</ul></details>';}
  return html+'</div>';}
-window.GOT={BIO:BIO,FACTION_PROFILES:FACTION_PROFILES,factionProfileAt:factionProfileAt,bioAt:bioAt,termById:termById,PORTRAITS:PORTRAITS,PORTRAIT_CREDITS:PORTRAIT_CREDITS,portraitAt:portraitAt,avatarInfo:avatarInfo,creditsAt:creditsAt,AV_LOOKS:AV_LOOKS,lookAt:lookAt,avatarSVG:avatarSVG,avatarURI:avatarURI,NAME_NOTES:NAME_NOTES,notesAt:notesAt,HOUSES:HOUSES,CHARS:CHARS,RELS:RELS,EPS:EPS,TERMS:TERMS,TERM_CATS:TERM_CATS,stateAt:stateAt,termsAt:termsAt,ix:ix};
+window.GOT={BIO:BIO,FACTION_PROFILES:FACTION_PROFILES,MAP_REGIONS:MAP_REGIONS,MAP_MARKERS:MAP_MARKERS,factionProfileAt:factionProfileAt,bioAt:bioAt,termById:termById,PORTRAITS:PORTRAITS,PORTRAIT_CREDITS:PORTRAIT_CREDITS,portraitAt:portraitAt,avatarInfo:avatarInfo,creditsAt:creditsAt,AV_LOOKS:AV_LOOKS,lookAt:lookAt,avatarSVG:avatarSVG,avatarURI:avatarURI,NAME_NOTES:NAME_NOTES,notesAt:notesAt,HOUSES:HOUSES,CHARS:CHARS,RELS:RELS,EPS:EPS,TERMS:TERMS,TERM_CATS:TERM_CATS,stateAt:stateAt,termsAt:termsAt,ix:ix};
 var $=function(id){return document.getElementById(id);};
 var selS=$('selS'),selE=$('selE'),houseBar=$('housebar'),housesEl=$('houses'),egoEl=$('ego');
 var cur=[1,1],S=null,selected=null,focusTimer=null,curHouse=null,HKEY='gotmap.house.v1';
@@ -821,7 +845,7 @@ function apply(){
  S=stateAt(cur);
  if(!S.houses.some(function(h){return h.id===curHouse;}))curHouse=S.houses.length?S.houses[0].id:null;
  houseBar.innerHTML=S.houses.map(function(h){var n=S.list.filter(function(o){return o.house===h.id;}).length;return '<button class="hbtn" data-h="'+h.id+'" aria-pressed="'+(h.id===curHouse)+'">'+sigilSVG(h,'mini')+esc(h.zh)+'</button>';}).join('');
- renderHouse();
+ if(mapOpen){renderMap();setHash('map','map');}else renderHouse();
  if(!$('glossary').hidden)renderGlossary();
  if(selected){if(S.vis[selected])renderEgo(selected,false);else closeEgo();}
  try{updateStats();}catch(e){}
@@ -1003,12 +1027,13 @@ function updateStats(){
 // ---- entity links, term detail, hash routing, back stack ----
 var suppressHash=false;
 var navStack=[],curView=null;
-function hashFor(kind,id){return '#/s'+cur[0]+'e'+cur[1]+'/'+kind+'/'+id;}
+function hashFor(kind,id){return kind==='map'?'#/s'+cur[0]+'e'+cur[1]+'/map':'#/s'+cur[0]+'e'+cur[1]+'/'+kind+'/'+id;}
 function setHash(kind,id){var h=hashFor(kind,id);if(location.hash!==h){suppressHash=true;location.hash=h;setTimeout(function(){suppressHash=false;},0);}}
 function viewLabel(kind,id){
  if(kind==='char'&&CMAP[id])return CMAP[id].zh;
  if(kind==='term'){var t=termById(id);return t?t.zh:id;}
  if(kind==='house'&&HMAP[id])return HMAP[id].zh+'家';
+ if(kind==='map')return '勢力地圖';
  return id;}
 function backBtnHTML(){
  if(!navStack.length)return '';
@@ -1020,7 +1045,8 @@ function goView(kind,id){
  setHash(kind,id);
  if(kind==='char'){closeTerm();renderEgo(id);}
  else if(kind==='house'){closeTerm();focusHouse(id);}
- else if(kind==='term'){openTerm(id);}}
+ else if(kind==='term'){openTerm(id);}
+ else if(kind==='map'){setMap(true);}}
 function backPrev(){if(navStack.length)history.back();}
 document.addEventListener('click',function(e){if(e.target.closest('#backPrev')){e.stopPropagation();backPrev();}});
 function openRef(ref){var p=ref.split(':'),kind=p[0],id=p.slice(1).join(':');
@@ -1043,8 +1069,8 @@ function openTerm(id){var tm=termById(id);if(!tm||ix(tm.introduced)>ix(cur))retu
 function closeTerm(){$('termdetail').hidden=true;}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-ref]');if(b){e.stopPropagation();openRef(b.getAttribute('data-ref'));}});
 $('tdClose').addEventListener('click',closeTerm);
-function parseHash(){var m=/^#\/s(\d+)e(\d+)\/(char|term|house)\/([a-z0-9-]+)$/.exec(location.hash||'');if(!m)return null;
- var s=+m[1],e=+m[2];if(!EPS[s]||e<1||e>EPS[s])return null;return {cur:[s,e],kind:m[3],id:m[4]};}
+function parseHash(){var m=/^#\/s(\d+)e(\d+)\/(?:(char|term|house)\/([a-z0-9-]+)|(map))$/.exec(location.hash||'');if(!m)return null;
+ var s=+m[1],e=+m[2];if(!EPS[s]||e<1||e>EPS[s])return null;return {cur:[s,e],kind:m[5]?'map':m[3],id:m[5]?'map':m[4]};}
 function applyHash(){var h=parseHash();if(!h)return false;
  cur=h.cur;selS.value=cur[0];fillEps();apply();
  // reconcile back stack with browser back/forward
@@ -1057,17 +1083,85 @@ function applyHash(){var h=parseHash();if(!h)return false;
  if(h.kind==='char'&&S.vis[h.id]){closeTerm();renderEgo(h.id);}
  else if(h.kind==='term')openTerm(h.id);
  else if(h.kind==='house'){closeTerm();focusHouse(h.id);}
+ else if(h.kind==='map'){setMap(true);}
  return true;}
-window.addEventListener('hashchange',function(){if(suppressHash)return;if(!applyHash()){closeTerm();navStack=[];curView=null;if(selected)closeEgo();}});
+window.addEventListener('hashchange',function(){if(suppressHash)return;if(!applyHash()){closeTerm();navStack=[];curView=null;if(mapOpen)setMap(false);if(selected)closeEgo();}});
 window.GOT.openTerm=function(id){goView('term',id);};window.GOT.openRef=openRef;window.GOT.backPrev=backPrev;
 window.GOT.navStack=function(){return navStack.slice();};window.GOT.linkifyBio=linkifyBio;
+
+// ---- faction territory map ----
+var mapOpen=false,mapSel=null,mapHi=null,mapDim=false,mapVB=[70,0,540,790];
+var MAP_VIEWS={west:[70,0,540,790],essos:[590,0,410,790],all:[0,0,1000,790]};
+function mapControlAt(r,cur){var c=ix(cur),seg=null;r.control.forEach(function(x){if(ix([x[0],x[1]])<=c)seg=x;});return seg;}
+function mapFill(fid){var h=HMAP[fid];if(!h)return '#cccccc';return mixHex(h.c1,'#e8d9b0',0.32);}
+function mapLabelInk(fid){var c=hexRgb(mapFill(fid)),l=.3*c[0]+.59*c[1]+.11*c[2];return l<110?'#f6ead0':'#2e1f10';}
+function renderMap(){
+ applyHouseTheme(curHouse);
+ var c=ix(cur),segs={},facs={};
+ MAP_REGIONS.forEach(function(r){var s=mapControlAt(r,cur);segs[r.id]=s;if(s){facs[s[2]]=1;if(s[3])facs[s[3]]=1;}});
+ if(mapHi&&!facs[mapHi])mapHi=null;
+ var defs=Object.keys(facs).map(function(f){return '<pattern id="hatch-'+f+'" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="transparent"/><rect width="4" height="9" fill="'+mapFill(f)+'" opacity="0.85"/></pattern>';}).join('');
+ var paths=MAP_REGIONS.map(function(r){var s=segs[r.id];if(!s)return '';
+  var dim=(mapDim&&mapHi&&s[2]!==mapHi&&s[3]!==mapHi)?' opacity="0.35"':'';
+  var out='<path class="map-region'+(mapSel===r.id?' sel':'')+'" data-region="'+r.id+'" d="'+r.path+'" fill="'+mapFill(s[2])+'"'+dim+'><title>'+esc(r.zh)+'</title></path>';
+  if(s[3])out+='<path class="map-region" data-region="'+r.id+'" d="'+r.path+'" fill="url(#hatch-'+s[3]+')"'+dim+'/>';
+  return out;}).join('');
+ var labels=MAP_REGIONS.map(function(r){return segs[r.id]?'<text class="map-rlabel" fill="'+mapLabelInk(segs[r.id][2])+'" x="'+r.label[0]+'" y="'+r.label[1]+'">'+esc(r.zh)+'</text>':'';}).join('');
+ var markers=MAP_MARKERS.filter(function(m){return ix([m[3],m[4]])<=c;}).map(function(m){
+  return '<g><circle cx="'+m[1]+'" cy="'+m[2]+'" r="4.6" fill="#2e1f10" stroke="#f2e4c4" stroke-width="1.8"/><text class="map-mlabel" x="'+(m[1]+8)+'" y="'+(m[2]+5)+'">'+esc(m[0])+'</text></g>';}).join('');
+ var legend=HOUSES.filter(function(h){return facs[h.id];}).map(function(h){
+  return '<button type="button" class="map-chip" data-mapfac="'+h.id+'" aria-pressed="'+(mapHi===h.id)+'"><span class="sw" style="background:'+mapFill(h.id)+'"></span>'+esc(h.zh)+'</button>';}).join('');
+ var info='';
+ var r=MAP_REGIONS.filter(function(x){return x.id===mapSel;})[0];
+ if(r&&segs[r.id]){var s=segs[r.id],h=HMAP[s[2]];
+  info='<div class="map-info"><b>'+esc(r.zh)+'</b> <span class="en">'+esc(r.en)+'</span><br>目前控制：<b>'+esc(h.zh)+'</b>'+(s[3]?'（與'+esc(HMAP[s[3]].zh)+'爭奪／佔領中，斜紋表示）':'')+'，自'+epTxt([s[0],s[1]])+'起。<br>'+esc(s[4])+'<br><button type="button" class="mapbtn" data-maphouse="'+h.id+'" style="margin-top:6px">看'+esc(h.zh)+'勢力頁 ›</button></div>';
+ }else info='<div class="map-info">點地圖上的區域，看該地在目前進度由哪個勢力控制；斜紋表示爭奪或佔領中。切換上方季／集，版圖會跟著改變。</div>';
+ housesEl.innerHTML='<section class="mapwrap"><div class="mapbar"><h2>勢力地圖（至'+epTxt(cur)+'）</h2>'
+  +'<button type="button" class="mapbtn" data-mapview="west">維斯特洛</button><button type="button" class="mapbtn" data-mapview="essos">厄索斯</button><button type="button" class="mapbtn" data-mapview="all">全圖</button>'
+  +'<button type="button" class="mapbtn" data-mapzoom="in" aria-label="放大">＋</button><button type="button" class="mapbtn" data-mapzoom="out" aria-label="縮小">－</button>'
+  +'<button type="button" class="mapbtn" data-mapdim="1" aria-pressed="'+mapDim+'">只突顯所選勢力</button>'
+  +'<button type="button" class="mapbtn" data-mapclose="1">‹ 返回勢力</button></div>'
+  +'<svg class="mapsvg" id="mapSvg" viewBox="'+mapVB.join(' ')+'" role="img" aria-label="勢力地圖"><defs>'+defs
+  +'<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7ded2"/><stop offset="1" stop-color="#b9c8c4"/></linearGradient></defs>'
+  +'<rect x="0" y="0" width="1000" height="790" fill="url(#sea)"/>'
+  +'<line x1="600" y1="10" x2="600" y2="780" stroke="#33505e" stroke-width="1.6" stroke-dasharray="7 6" opacity="0.55"/>'
+  +'<text class="map-sealabel" x="600" y="30">狹海</text><text class="map-sealabel" x="330" y="782">維斯特洛</text><text class="map-sealabel" x="800" y="782">厄索斯（距離壓縮）</text>'
+  +paths
+  +'<line x1="146" y1="152" x2="450" y2="152" stroke="#f4f7f5" stroke-width="7" stroke-linecap="round"/><line x1="146" y1="152" x2="450" y2="152" stroke="#5d7d8c" stroke-width="1.6" stroke-dasharray="8 5"/>'
+  +labels+markers+'</svg>'
+  +'<div class="map-legend" aria-label="目前控制領地的勢力">'+legend+'</div>'+info
+  +'<div class="map-note">地圖為手繪簡化示意，形狀與距離不精確；控制權以區域為單位簡化，斜紋＝爭奪／佔領。拖曳可平移，＋／－縮放。</div></section>';
+ bindMapPan();
+}
+function bindMapPan(){var svg=$('mapSvg');if(!svg)return;var drag=null;
+ svg.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,vb:mapVB.slice(),moved:false};svg.setPointerCapture(e.pointerId);});
+ svg.addEventListener('pointermove',function(e){if(!drag)return;var r=svg.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width*drag.vb[2],dy=(e.clientY-drag.y)/r.height*drag.vb[3];
+  if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>6)drag.moved=true;
+  mapVB=[drag.vb[0]-dx,drag.vb[1]-dy,drag.vb[2],drag.vb[3]];svg.setAttribute('viewBox',mapVB.join(' '));});
+ svg.addEventListener('pointerup',function(){setTimeout(function(){drag=null;},0);});
+ svg.addEventListener('click',function(e){if(drag&&drag.moved){e.stopPropagation();e.preventDefault();}},true);
+}
+function setMap(on){mapOpen=on;$('mapBtn').setAttribute('aria-expanded',on);
+ if(on){closeTerm();if(selected&&!isDesk())closeEgo();renderMap();window.scrollTo(0,0);}else renderHouse();}
+window.GOT.openMap=function(){goView('map','map');};window.GOT.renderMap=renderMap;window.GOT.mapControlAt=mapControlAt;
+
 // ---- events ----
-housesEl.addEventListener('click',function(e){var n=e.target.closest('.node');if(!n)return;goView('char',n.getAttribute('data-id'));});
+housesEl.addEventListener('click',function(e){
+ var rg=e.target.closest('[data-region]');if(rg){mapSel=rg.getAttribute('data-region');renderMap();return;}
+ var mf=e.target.closest('[data-mapfac]');if(mf){var f=mf.getAttribute('data-mapfac');mapHi=mapHi===f?null:f;renderMap();return;}
+ var mh=e.target.closest('[data-maphouse]');if(mh){goView('house',mh.getAttribute('data-maphouse'));return;}
+ var mv=e.target.closest('[data-mapview]');if(mv){mapVB=MAP_VIEWS[mv.getAttribute('data-mapview')].slice();renderMap();return;}
+ var mz=e.target.closest('[data-mapzoom]');if(mz){var k=mz.getAttribute('data-mapzoom')==='in'?0.72:1.38,cx=mapVB[0]+mapVB[2]/2,cy=mapVB[1]+mapVB[3]/2,w=Math.min(1100,Math.max(180,mapVB[2]*k)),h=w*mapVB[3]/mapVB[2];mapVB=[cx-w/2,cy-h/2,w,h];renderMap();return;}
+ if(e.target.closest('[data-mapdim]')){mapDim=!mapDim;renderMap();return;}
+ if(e.target.closest('[data-mapclose]')){navStack=[];curView=null;setMap(false);return;}
+ var n=e.target.closest('.node');if(!n)return;goView('char',n.getAttribute('data-id'));});
+$('mapBtn').addEventListener('click',function(){if(mapOpen){navStack=[];curView=null;setMap(false);}else goView('map','map');});
 egoEl.addEventListener('click',function(e){if(e.target.closest('#egoBack')){navStack=[];curView=null;closeEgo();return;}var b=e.target.closest('[data-go]');if(b){goView('char',b.getAttribute('data-go'));}});
 function hdrH(){return $('hdr').getBoundingClientRect().height;}
 houseBar.addEventListener('click',function(e){var b=e.target.closest('.hbtn');if(b)focusHouse(b.getAttribute('data-h'));});
 function focusHouse(id){
  if(!S.houses.some(function(h){return h.id===id;}))return;
+ if(mapOpen){mapOpen=false;$('mapBtn').setAttribute('aria-expanded',false);}
  if(selected&&!isDesk())closeEgo();
  curHouse=id;try{localStorage.setItem(HKEY,id);}catch(e){}
  houseBar.querySelectorAll('.hbtn').forEach(function(b){var on=b.getAttribute('data-h')===id;b.setAttribute('aria-pressed',on);if(on&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'});});

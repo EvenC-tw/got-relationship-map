@@ -450,13 +450,35 @@ footer{color:var(--hink)}
 .fp-hist li{content-visibility:auto;contain-intrinsic-size:auto 56px;position:relative;margin:0 0 8px;padding:8px 10px;border:1px solid var(--hline);border-left:3px solid var(--haccent);border-radius:0 12px 12px 0;background:var(--hsoft);font-size:14.5px;line-height:1.6}
 .fp-hist li::before{content:"";position:absolute;left:-18px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--hcardhi);border:2px solid var(--haccent)}
 .fp-hist .bep{background:var(--hink);color:var(--hbg)}
+
+/* faction territory map */
+.mapwrap{margin:14px 10px 6px;padding:10px;border:1px solid var(--hline);border-radius:12px;background:linear-gradient(180deg,var(--hcardhi),var(--hcard));color:var(--hink)}
+.mapbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.mapbar h2{margin:0 auto 0 0;font-size:18px;letter-spacing:.06em;white-space:nowrap}
+.mapbtn{min-height:44px;padding:0 12px;border-radius:22px;border:1.5px solid var(--haccent);background:var(--hsoft);color:var(--hink);font-size:14px;cursor:pointer;white-space:nowrap;flex:none}
+.mapbtn[aria-pressed="true"]{background:var(--hseal);color:var(--hsealtx)}
+.mapsvg{width:100%;height:auto;display:block;border:1px solid var(--hline);border-radius:10px;touch-action:none;cursor:grab;background:#cfd8d2}
+.mapsvg:active{cursor:grabbing}
+.map-region{stroke:#4a3520;stroke-width:1.6;stroke-linejoin:round;cursor:pointer;transition:fill .3s,opacity .3s}
+.map-region.sel{stroke:#2e1f10;stroke-width:3.4}
+.map-rlabel{font-size:19px;font-weight:700;paint-order:stroke;stroke:#f2e4c4;stroke-width:4;pointer-events:none;text-anchor:middle}
+.map-mlabel{font-size:14.5px;fill:#2e1f10;paint-order:stroke;stroke:#f2e4c4;stroke-width:3.4;pointer-events:none}
+.map-sealabel{font-size:15px;fill:#33505e;paint-order:stroke;stroke:#e8e2cc;stroke-width:3;pointer-events:none;text-anchor:middle;letter-spacing:.3em}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.map-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:2px 12px 2px 6px;border-radius:22px;border:1.5px solid var(--hline);background:var(--hsoft);color:var(--hink);font-size:14px;cursor:pointer;white-space:nowrap}
+.map-chip[aria-pressed="true"]{border-color:var(--haccent);background:var(--hcur);font-weight:700}
+.map-chip .sw{width:18px;height:18px;border-radius:5px;border:1.5px solid #4a3520;flex:none}
+.map-info{margin-top:8px;padding:10px 12px;border:1px solid var(--hline);border-left:3px solid var(--haccent);border-radius:0 12px 12px 0;background:var(--hsoft);font-size:14.5px;line-height:1.62}
+.map-info b{font-size:16px}
+.map-note{font-size:13px;color:var(--hink2);margin-top:6px}
+@media (prefers-reduced-motion:reduce){.map-region{transition:none}}
 @media (prefers-reduced-motion:reduce){#map *,footer *,#ego *,#glossary *,#termdetail *,body[data-house]{transition:none}}
 </style>
 </head>
 <body data-season="1">
 <div id="hbg" aria-hidden="true"></div>
 <header id="hdr">
- <div class="titlebar"><h1>維斯特洛人物關係圖<small>Game of Thrones</small></h1><button class="legbtn" id="glosBtn" aria-expanded="false" aria-controls="glossary">名詞</button><button class="legbtn" id="legBtn" aria-expanded="false" aria-controls="legend">圖例</button></div>
+ <div class="titlebar"><h1>維斯特洛人物關係圖<small>Game of Thrones</small></h1><button class="legbtn" id="mapBtn" aria-expanded="false">地圖</button><button class="legbtn" id="glosBtn" aria-expanded="false" aria-controls="glossary">名詞</button><button class="legbtn" id="legBtn" aria-expanded="false" aria-controls="legend">圖例</button></div>
  <div class="ctrls">
   <div class="sel"><label for="selS">季</label><select id="selS" aria-label="季"><option value="1">第1季</option><option value="2">第2季</option><option value="3">第3季</option><option value="4">第4季</option><option value="5">第5季</option><option value="6">第6季</option><option value="7">第7季</option><option value="8">第8季</option></select></div>
   <div class="sel"><label for="selE">集</label><select id="selE" aria-label="集"><option value="1">第1集</option><option value="2">第2集</option><option value="3">第3集</option><option value="4">第4集</option><option value="5">第5集</option><option value="6">第6集</option><option value="7">第7集</option><option value="8">第8集</option><option value="9">第9集</option><option value="10">第10集</option></select></div>
@@ -3692,6 +3714,111 @@ var FACTION_PROFILES={
  whitewalkers:[[4, 4, "異鬼是長夜傳說中來自極北的寒冰生物，能將死者化為屍鬼驅使，普通武器難以傷其分毫。塞外祭壇上，夜王首次現身，將嬰兒轉化為同類，顯示他們有組織、有首領。守夜人與野人都畏懼這股力量，它不爭王座、不談判，只帶來死亡與嚴寒，是全人類共同的威脅。", ["term:white-walkers", "term:wights", "char:nightking", "term:long-night"]], [5, 8, "艱難屯一役，夜王率屍鬼大軍屠殺野人與守夜人，並當著瓊恩的面將死者全數復活。瓊恩以瓦雷利亞鋼劍殺死一名異鬼，證明此類武器有效；但夜王展現的兵力與威勢，讓長城以南再無僥倖。", ["term:hardhome", "char:nightking", "char:jon", "term:valyrian-steel"]], [7, 6, "瓊恩率小隊出塞捕捉屍鬼，夜王以冰矛射殺一條龍並將其復活。異鬼的威脅升級：他們不只擁有龐大死者大軍，還奪走了人類最強的武器，長城的防禦前景岌岌可危。", ["char:jon", "char:nightking", "term:wights"]], [7, 7, "夜王騎著復活的死龍噴吐藍焰，摧毀長城一角，屍鬼大軍浩蕩南下。守護維斯特洛數千年的屏障就此崩塌，異鬼正式踏入人類國度，長夜的決戰再也無法避免。", ["char:nightking", "term:the-wall", "term:wights", "term:long-night"]], [8, 3, "臨冬城大戰中，夜王幾乎攻陷城堡，卻被艾莉亞以瓦雷利亞鋼匕首刺殺，異鬼與屍鬼隨之全數崩解。布蘭作為誘餌引他現身，這場長夜之戰以首領之死告終，死者大軍的威脅就此終結。", ["char:nightking", "char:arya", "char:bran", "term:valyrian-steel"]]]
 };
 /*FACTIONS_END*/
+/*MAP_START*/
+/* 勢力地圖：手繪簡化 SVG 區域 + 逐集控制權。格式：
+   MAP_REGIONS: {id,zh,en,label:[x,y],path,control:[[季,集,控制勢力id,爭奪勢力id|null,說明],...]}
+   每段只寫觀眾到該集為止已知的事實；說明不出現未登場人物全名（check-spoilers 驗證）。
+   MAP_MARKERS: [中文名,x,y,最早顯示季,集]，依名詞登場集數開放。
+   地理形狀為原創簡化繪製，非官方地圖；厄索斯為距離壓縮的示意位置。 */
+var MAP_REGIONS=[
+ {id:'beyond',zh:'塞外',en:'Beyond the Wall',label:[295,105],path:'M150 62 L210 40 L285 30 L350 48 L410 78 L446 120 L446 152 L150 152 L128 118 L112 88 Z',control:[
+  [1,1,'free',null,'長城以北是自由民的土地，守夜人只在長城上巡守。'],
+  [5,8,'whitewalkers','free','艱難堡一役後，塞外大半落入亡者大軍之手，自由民南逃求生。'],
+  [7,7,'whitewalkers',null,'長城被攻破，亡者大軍南下，塞外再無活人勢力。'],
+  [8,3,'free',null,'臨冬城之戰後亡者大軍覆滅，塞外重歸自由民。']]},
+ {id:'north',zh:'北境',en:'The North',label:[295,245],path:'M150 152 L446 152 L462 205 L438 258 L452 300 L442 322 L362 346 L300 336 L252 332 L210 318 L176 302 L158 252 L140 205 Z',control:[
+  [1,1,'stark',null,'史塔克家世居臨冬城，守護北境。'],
+  [1,10,'stark',null,'羅柏被擁立為北境之王，北境與鐵王座決裂。'],
+  [2,6,'greyjoy','stark','席恩攻下臨冬城，鐵民佔據北境多處據點，北境軍主力仍在南方。'],
+  [2,10,'bolton','greyjoy','臨冬城被焚，鐵民退去，波頓家的軍隊進入北境。'],
+  [3,10,'bolton',null,'紅色婚禮後，波頓家受封北境守護，統治北境。'],
+  [6,9,'stark',null,'私生子之戰後史塔克家奪回臨冬城，瓊恩被擁立為北境之王。'],
+  [8,3,'stark','whitewalkers','亡者大軍攻打臨冬城，北境生死一線。'],
+  [8,4,'stark',null,'亡者大軍覆滅，北境守住了。'],
+  [8,6,'stark',null,'北境獨立，珊莎成為北境女王。']]},
+ {id:'iron',zh:'鐵群島',en:'Iron Islands',label:[150,455],path:'M118 372 q22-16 40 0 q-4 22-24 24 q-20-4-16-24 Z M168 398 q24-14 40 2 q-6 20-26 20 q-18-4-14-22 Z M126 424 q20-12 36 0 q-4 18-22 18 q-16-2-14-18 Z',control:[
+  [1,1,'greyjoy',null,'葛雷喬伊家統治鐵群島，信奉淹神。'],
+  [2,2,'greyjoy',null,'巴隆自立為王，起兵攻打北境。'],
+  [6,5,'greyjoy','targaryen','攸倫在選王會奪得海石之位，席恩與亞拉帶艦隊出走投靠丹妮莉絲，鐵群島分裂。'],
+  [7,7,'greyjoy','lannister','攸倫與瑟曦結盟，鐵艦隊為君臨效力。'],
+  [8,6,'greyjoy',null,'亞拉重掌鐵群島，效忠新王。']]},
+ {id:'river',zh:'河間地',en:'The Riverlands',label:[320,400],path:'M176 302 L210 318 L252 332 L300 336 L362 346 L442 322 L456 402 L430 438 L422 456 L302 462 L250 448 L216 432 L196 386 L186 340 Z',control:[
+  [1,1,'tully',null,'徒利家統治河間地，據點奔流城。'],
+  [1,8,'lannister','tully','蘭尼斯特軍入侵河間地，奔流城被圍，河間地成為主戰場。'],
+  [2,1,'stark','lannister','羅柏的北境軍與河間地諸侯結盟，蘭尼斯特軍退守赫倫堡一帶。'],
+  [3,9,'frey','lannister','紅色婚禮後佛雷家接管河間地，奔流城仍由黑魚堅守。'],
+  [6,8,'frey','lannister','奔流城投降，河間地完全落入佛雷與蘭尼斯特之手。'],
+  [6,10,'unaligned','stark','佛雷家主被殺，河間地陷入無主混亂。'],
+  [8,6,'tully',null,'艾德慕重掌奔流城，河間地回歸徒利家。']]},
+ {id:'vale',zh:'谷地',en:'The Vale',label:[505,330],path:'M442 322 L452 300 L438 258 L462 205 L500 222 L548 238 L540 285 L568 342 L545 398 L522 432 L486 414 L456 402 Z',control:[
+  [1,1,'arryn',null,'艾林家統治谷地，鷹巢城易守難攻，谷地在戰爭中保持中立。'],
+  [4,5,'arryn','court','萊莎死後，小指頭以攝政身分掌控谷地。'],
+  [6,9,'arryn','stark','谷地騎士南下助瓊恩奪回臨冬城，谷地與北境結盟。'],
+  [8,6,'arryn',null,'羅賓·艾林統治谷地，效忠新王。']]},
+ {id:'west',zh:'西境',en:'The Westerlands',label:[215,505],path:'M186 340 L196 386 L216 432 L250 448 L302 462 L312 546 L268 562 L232 576 L178 560 L142 542 L132 492 L126 452 L150 398 Z',control:[
+  [1,1,'lannister',null,'蘭尼斯特家統治西境，凱岩城金礦是其財富來源。'],
+  [2,4,'lannister','stark','羅柏率軍奇襲西境，蘭尼斯特家後方受威脅。'],
+  [3,10,'lannister',null,'北境軍覆滅，西境恢復蘭尼斯特家的完全控制。'],
+  [7,3,'targaryen','lannister','無垢者攻下凱岩城，但蘭尼斯特主力已轉往河灣地。'],
+  [7,4,'lannister',null,'丹妮莉絲的軍隊撤離，凱岩城回到蘭尼斯特家手中。'],
+  [8,6,'lannister',null,'西境仍歸蘭尼斯特家，提利昂出任首相。']]},
+ {id:'crown',zh:'王領',en:'The Crownlands',label:[445,495],path:'M302 462 L422 456 L430 438 L456 402 L486 414 L522 432 L546 502 L512 528 L482 546 L382 542 L312 546 Z',control:[
+  [1,1,'baratheon',null,'勞勃國王坐鎮君臨，拜拉席恩王朝統治七國。'],
+  [1,7,'lannister','baratheon','勞勃死後喬佛里繼位，實權落入蘭尼斯特家，史坦尼斯與藍禮各自稱王。'],
+  [2,9,'lannister',null,'黑水河之役擊退史坦尼斯，君臨守住了。'],
+  [5,7,'faith','lannister','麻雀教團逮捕王后與王妃，信仰武裝在君臨坐大。'],
+  [6,10,'lannister',null,'貝勒大聖堂被炸毀，瑟曦登上鐵王座，君臨重歸蘭尼斯特家掌控。'],
+  [7,1,'lannister','targaryen','丹妮莉絲登陸龍石島，王領出現兩個政權對峙。'],
+  [8,5,'targaryen',null,'君臨被攻陷焚燒，瑟曦政權覆滅。'],
+  [8,6,'court',null,'布蘭被推舉為六國之王，君臨開始重建。']]},
+ {id:'reach',zh:'河灣地',en:'The Reach',label:[275,615],path:'M142 542 L178 560 L232 576 L268 562 L312 546 L382 542 L402 622 L368 664 L342 686 L262 690 L212 682 L172 648 L152 622 L138 578 Z',control:[
+  [1,1,'tyrell',null,'提利爾家統治河灣地，高庭富庶，是七國糧倉。'],
+  [2,1,'baratheon','tyrell','提利爾家與藍禮結盟，河灣地支持藍禮稱王。'],
+  [2,5,'tyrell','lannister','藍禮死後提利爾家轉與蘭尼斯特家結盟。'],
+  [6,10,'targaryen','lannister','奧蓮娜夫人與丹妮莉絲結盟，河灣地倒向龍女王。'],
+  [7,3,'lannister',null,'詹姆率軍攻下高庭，提利爾家覆滅，河灣地落入蘭尼斯特家。'],
+  [8,6,'court',null,'波隆受封高庭公爵，河灣地歸新王統治。']]},
+ {id:'storm',zh:'風暴地',en:'The Stormlands',label:[475,595],path:'M382 542 L482 546 L512 528 L546 502 L562 592 L532 632 L502 656 L452 640 L402 622 Z',control:[
+  [1,1,'baratheon',null,'拜拉席恩家祖地風息堡，藍禮代管風暴地。'],
+  [2,1,'baratheon',null,'藍禮自立為王，風暴地與河灣地聯軍北上。'],
+  [2,5,'baratheon','lannister','藍禮死後風暴地諸侯多轉投史坦尼斯。'],
+  [5,10,'lannister',null,'史坦尼斯兵敗身死，風暴地無主，由君臨代管。'],
+  [7,1,'targaryen','lannister','丹妮莉絲佔據龍石島，風暴地沿岸成為前線。'],
+  [8,4,'baratheon',null,'詹德利被正名為拜拉席恩，封風息堡公爵。'],
+  [8,6,'baratheon',null,'詹德利統治風暴地，效忠新王。']]},
+ {id:'dorne',zh:'多恩',en:'Dorne',label:[400,715],path:'M212 682 L262 690 L342 686 L368 664 L402 622 L452 640 L502 656 L562 702 L548 728 L522 752 L420 758 L302 758 L246 736 L226 722 Z',control:[
+  [1,1,'martell',null,'馬泰爾家統治多恩，沙漠與毒蛇是其屏障，多恩在戰爭中置身事外。'],
+  [6,1,'martell',null,'道朗親王被殺，沙蛇與艾拉莉亞奪權，多恩轉向復仇。'],
+  [7,1,'targaryen','lannister','多恩與丹妮莉絲結盟，出兵攻打君臨。'],
+  [7,3,'unaligned','lannister','艾拉莉亞被俘，多恩群龍無首，退出戰局。'],
+  [8,6,'martell',null,'新任多恩親王出席推舉新王的會議，多恩回歸馬泰爾家。']]},
+ {id:'essosfree',zh:'自由城邦',en:'Free Cities',label:[745,180],path:'M640 92 L700 66 L742 58 L800 70 L848 84 L858 128 L872 168 L838 212 L806 238 L688 246 L652 214 L628 176 L626 128 Z',control:[
+  [1,1,'essos',null,'潘托斯、布拉佛斯等自由城邦各自為政，鐵金庫的影響力遍及已知世界。'],
+  [5,2,'essos','faceless','布拉佛斯的黑白之院是無面者的據點。']]},
+ {id:'dothrakisea',zh:'多斯拉克海',en:'Dothraki Sea',label:[790,360],path:'M688 246 L806 238 L856 266 L900 300 L906 368 L916 430 L868 468 L820 492 L748 474 L700 452 L668 396 L652 348 Z',control:[
+  [1,1,'dothraki',null,'多斯拉克卡拉薩在草原上游牧劫掠，維斯·多斯拉克是其聖城。'],
+  [1,10,'dothraki',null,'卓戈死後卡拉薩分裂，丹妮莉絲只剩少數追隨者。'],
+  [6,6,'targaryen','dothraki','丹妮莉絲在維斯·多斯拉克收服所有卡拉薩，成為草原的卡麗熙。'],
+  [7,1,'dothraki',null,'多斯拉克大軍隨丹妮莉絲渡海西征，草原暫時空虛。']]},
+ {id:'slavers',zh:'奴隸灣',en:"Slaver's Bay",label:[835,590],path:'M700 452 L748 474 L820 492 L868 468 L916 430 L940 486 L952 540 L920 606 L884 660 L812 656 L748 652 L706 606 L676 556 Z',control:[
+  [1,1,'essos',null,'阿斯塔波、淵凱、彌林以奴隸貿易立城，奴隸主統治奴隸灣。'],
+  [3,4,'targaryen','essos','丹妮莉絲解放阿斯塔波，奴隸灣開始變天。'],
+  [4,4,'targaryen','essos','彌林被攻下，丹妮莉絲在此稱王，奴隸主暗中反抗。'],
+  [6,9,'targaryen',null,'彌林之戰擊退奴隸主聯軍，奴隸灣暫告安定。'],
+  [6,10,'targaryen','essos','丹妮莉絲西征，達里奧留守彌林，奴隸灣改名龍之灣。']]},
+ {id:'qarth',zh:'魁爾斯',en:'Qarth',label:[905,720],path:'M748 652 L812 656 L884 660 L920 606 L952 540 L980 640 L956 712 L930 748 L856 752 L800 752 Z',control:[
+  [1,1,'essos',null,'魁爾斯是東方貿易樞紐，由十三巨子統治。'],
+  [2,10,'essos',null,'丹妮莉絲離開魁爾斯，十三巨子在政變中覆滅，城邦易主。']]}
+];
+var MAP_MARKERS=[
+ ['長城',300,146,1,1],['臨冬城',318,232,1,1],['黑城堡',352,160,1,3],['恐怖堡',408,205,2,4],
+ ['派克',158,388,2,2],['奔流城',268,392,1,8],['孿河城',318,352,1,9],['赫倫堡',372,428,2,4],
+ ['鷹巢城',512,352,1,5],['凱岩城',178,492,1,1],['君臨',478,492,1,1],['龍石島',540,472,2,1],
+ ['高庭',262,600,2,3],['舊鎮',212,652,6,1],['風息堡',508,588,2,1],['陽戟城',508,706,4,1],
+ ['布拉佛斯',700,108,1,3],['潘托斯',676,212,1,1],['維斯·多斯拉克',812,352,1,6],
+ ['阿斯塔波',772,572,3,1],['淵凱',826,548,3,7],['彌林',884,512,4,3],['魁爾斯',902,692,2,4]
+];
+/*MAP_END*/
 /*SIGILS_START*/
 // 家族家徽圖檔：劇中家徽盾（256px WebP，base64 內嵌）。來源 Game of Thrones Wiki (Fandom) 各家族頁 infobox 的 House_<Name>.svg，
 // 檔案頁 https://gameofthrones.fandom.com/wiki/File:House_<Name>.svg ；圖像版權屬 HBO 等原權利人，僅作粉絲非營利用途。
@@ -3717,6 +3844,7 @@ if(typeof TERMS==="undefined")var TERMS=[];
 if(typeof TERM_CATS==="undefined")var TERM_CATS=[];
 if(typeof BIO==="undefined")var BIO={};
 if(typeof FACTION_PROFILES==="undefined")var FACTION_PROFILES={};
+if(typeof MAP_REGIONS==="undefined"){var MAP_REGIONS=[],MAP_MARKERS=[];}
 </script>
 <script>
 (function(){
@@ -3979,7 +4107,7 @@ function profileHTML(h){var segs=factionProfileAt(h.id,cur);if(!segs.length)retu
  var html='<div class="fprof"><h3>勢力檔案（至'+epTxt(cur)+'）</h3><div class="fp-now"><span class="bep">S'+now.from[0]+'E'+now.from[1]+'</span>'+linkifyBio(now.text,now.refs,null)+'</div>';
  if(past.length){html+='<details><summary>歷程（'+past.length+'）</summary><ul class="fp-hist">'+past.map(function(b){return '<li><span class="bep">S'+b.from[0]+'E'+b.from[1]+'</span>'+linkifyBio(b.text,b.refs,null)+'</li>';}).join('')+'</ul></details>';}
  return html+'</div>';}
-window.GOT={BIO:BIO,FACTION_PROFILES:FACTION_PROFILES,factionProfileAt:factionProfileAt,bioAt:bioAt,termById:termById,PORTRAITS:PORTRAITS,PORTRAIT_CREDITS:PORTRAIT_CREDITS,portraitAt:portraitAt,avatarInfo:avatarInfo,creditsAt:creditsAt,AV_LOOKS:AV_LOOKS,lookAt:lookAt,avatarSVG:avatarSVG,avatarURI:avatarURI,NAME_NOTES:NAME_NOTES,notesAt:notesAt,HOUSES:HOUSES,CHARS:CHARS,RELS:RELS,EPS:EPS,TERMS:TERMS,TERM_CATS:TERM_CATS,stateAt:stateAt,termsAt:termsAt,ix:ix};
+window.GOT={BIO:BIO,FACTION_PROFILES:FACTION_PROFILES,MAP_REGIONS:MAP_REGIONS,MAP_MARKERS:MAP_MARKERS,factionProfileAt:factionProfileAt,bioAt:bioAt,termById:termById,PORTRAITS:PORTRAITS,PORTRAIT_CREDITS:PORTRAIT_CREDITS,portraitAt:portraitAt,avatarInfo:avatarInfo,creditsAt:creditsAt,AV_LOOKS:AV_LOOKS,lookAt:lookAt,avatarSVG:avatarSVG,avatarURI:avatarURI,NAME_NOTES:NAME_NOTES,notesAt:notesAt,HOUSES:HOUSES,CHARS:CHARS,RELS:RELS,EPS:EPS,TERMS:TERMS,TERM_CATS:TERM_CATS,stateAt:stateAt,termsAt:termsAt,ix:ix};
 var $=function(id){return document.getElementById(id);};
 var selS=$('selS'),selE=$('selE'),houseBar=$('housebar'),housesEl=$('houses'),egoEl=$('ego');
 var cur=[1,1],S=null,selected=null,focusTimer=null,curHouse=null,HKEY='gotmap.house.v1';
@@ -4030,7 +4158,7 @@ function apply(){
  S=stateAt(cur);
  if(!S.houses.some(function(h){return h.id===curHouse;}))curHouse=S.houses.length?S.houses[0].id:null;
  houseBar.innerHTML=S.houses.map(function(h){var n=S.list.filter(function(o){return o.house===h.id;}).length;return '<button class="hbtn" data-h="'+h.id+'" aria-pressed="'+(h.id===curHouse)+'">'+sigilSVG(h,'mini')+esc(h.zh)+'</button>';}).join('');
- renderHouse();
+ if(mapOpen){renderMap();setHash('map','map');}else renderHouse();
  if(!$('glossary').hidden)renderGlossary();
  if(selected){if(S.vis[selected])renderEgo(selected,false);else closeEgo();}
  try{updateStats();}catch(e){}
@@ -4212,12 +4340,13 @@ function updateStats(){
 // ---- entity links, term detail, hash routing, back stack ----
 var suppressHash=false;
 var navStack=[],curView=null;
-function hashFor(kind,id){return '#/s'+cur[0]+'e'+cur[1]+'/'+kind+'/'+id;}
+function hashFor(kind,id){return kind==='map'?'#/s'+cur[0]+'e'+cur[1]+'/map':'#/s'+cur[0]+'e'+cur[1]+'/'+kind+'/'+id;}
 function setHash(kind,id){var h=hashFor(kind,id);if(location.hash!==h){suppressHash=true;location.hash=h;setTimeout(function(){suppressHash=false;},0);}}
 function viewLabel(kind,id){
  if(kind==='char'&&CMAP[id])return CMAP[id].zh;
  if(kind==='term'){var t=termById(id);return t?t.zh:id;}
  if(kind==='house'&&HMAP[id])return HMAP[id].zh+'家';
+ if(kind==='map')return '勢力地圖';
  return id;}
 function backBtnHTML(){
  if(!navStack.length)return '';
@@ -4229,7 +4358,8 @@ function goView(kind,id){
  setHash(kind,id);
  if(kind==='char'){closeTerm();renderEgo(id);}
  else if(kind==='house'){closeTerm();focusHouse(id);}
- else if(kind==='term'){openTerm(id);}}
+ else if(kind==='term'){openTerm(id);}
+ else if(kind==='map'){setMap(true);}}
 function backPrev(){if(navStack.length)history.back();}
 document.addEventListener('click',function(e){if(e.target.closest('#backPrev')){e.stopPropagation();backPrev();}});
 function openRef(ref){var p=ref.split(':'),kind=p[0],id=p.slice(1).join(':');
@@ -4252,8 +4382,8 @@ function openTerm(id){var tm=termById(id);if(!tm||ix(tm.introduced)>ix(cur))retu
 function closeTerm(){$('termdetail').hidden=true;}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-ref]');if(b){e.stopPropagation();openRef(b.getAttribute('data-ref'));}});
 $('tdClose').addEventListener('click',closeTerm);
-function parseHash(){var m=/^#\/s(\d+)e(\d+)\/(char|term|house)\/([a-z0-9-]+)$/.exec(location.hash||'');if(!m)return null;
- var s=+m[1],e=+m[2];if(!EPS[s]||e<1||e>EPS[s])return null;return {cur:[s,e],kind:m[3],id:m[4]};}
+function parseHash(){var m=/^#\/s(\d+)e(\d+)\/(?:(char|term|house)\/([a-z0-9-]+)|(map))$/.exec(location.hash||'');if(!m)return null;
+ var s=+m[1],e=+m[2];if(!EPS[s]||e<1||e>EPS[s])return null;return {cur:[s,e],kind:m[5]?'map':m[3],id:m[5]?'map':m[4]};}
 function applyHash(){var h=parseHash();if(!h)return false;
  cur=h.cur;selS.value=cur[0];fillEps();apply();
  // reconcile back stack with browser back/forward
@@ -4266,17 +4396,85 @@ function applyHash(){var h=parseHash();if(!h)return false;
  if(h.kind==='char'&&S.vis[h.id]){closeTerm();renderEgo(h.id);}
  else if(h.kind==='term')openTerm(h.id);
  else if(h.kind==='house'){closeTerm();focusHouse(h.id);}
+ else if(h.kind==='map'){setMap(true);}
  return true;}
-window.addEventListener('hashchange',function(){if(suppressHash)return;if(!applyHash()){closeTerm();navStack=[];curView=null;if(selected)closeEgo();}});
+window.addEventListener('hashchange',function(){if(suppressHash)return;if(!applyHash()){closeTerm();navStack=[];curView=null;if(mapOpen)setMap(false);if(selected)closeEgo();}});
 window.GOT.openTerm=function(id){goView('term',id);};window.GOT.openRef=openRef;window.GOT.backPrev=backPrev;
 window.GOT.navStack=function(){return navStack.slice();};window.GOT.linkifyBio=linkifyBio;
+
+// ---- faction territory map ----
+var mapOpen=false,mapSel=null,mapHi=null,mapDim=false,mapVB=[70,0,540,790];
+var MAP_VIEWS={west:[70,0,540,790],essos:[590,0,410,790],all:[0,0,1000,790]};
+function mapControlAt(r,cur){var c=ix(cur),seg=null;r.control.forEach(function(x){if(ix([x[0],x[1]])<=c)seg=x;});return seg;}
+function mapFill(fid){var h=HMAP[fid];if(!h)return '#cccccc';return mixHex(h.c1,'#e8d9b0',0.32);}
+function mapLabelInk(fid){var c=hexRgb(mapFill(fid)),l=.3*c[0]+.59*c[1]+.11*c[2];return l<110?'#f6ead0':'#2e1f10';}
+function renderMap(){
+ applyHouseTheme(curHouse);
+ var c=ix(cur),segs={},facs={};
+ MAP_REGIONS.forEach(function(r){var s=mapControlAt(r,cur);segs[r.id]=s;if(s){facs[s[2]]=1;if(s[3])facs[s[3]]=1;}});
+ if(mapHi&&!facs[mapHi])mapHi=null;
+ var defs=Object.keys(facs).map(function(f){return '<pattern id="hatch-'+f+'" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="transparent"/><rect width="4" height="9" fill="'+mapFill(f)+'" opacity="0.85"/></pattern>';}).join('');
+ var paths=MAP_REGIONS.map(function(r){var s=segs[r.id];if(!s)return '';
+  var dim=(mapDim&&mapHi&&s[2]!==mapHi&&s[3]!==mapHi)?' opacity="0.35"':'';
+  var out='<path class="map-region'+(mapSel===r.id?' sel':'')+'" data-region="'+r.id+'" d="'+r.path+'" fill="'+mapFill(s[2])+'"'+dim+'><title>'+esc(r.zh)+'</title></path>';
+  if(s[3])out+='<path class="map-region" data-region="'+r.id+'" d="'+r.path+'" fill="url(#hatch-'+s[3]+')"'+dim+'/>';
+  return out;}).join('');
+ var labels=MAP_REGIONS.map(function(r){return segs[r.id]?'<text class="map-rlabel" fill="'+mapLabelInk(segs[r.id][2])+'" x="'+r.label[0]+'" y="'+r.label[1]+'">'+esc(r.zh)+'</text>':'';}).join('');
+ var markers=MAP_MARKERS.filter(function(m){return ix([m[3],m[4]])<=c;}).map(function(m){
+  return '<g><circle cx="'+m[1]+'" cy="'+m[2]+'" r="4.6" fill="#2e1f10" stroke="#f2e4c4" stroke-width="1.8"/><text class="map-mlabel" x="'+(m[1]+8)+'" y="'+(m[2]+5)+'">'+esc(m[0])+'</text></g>';}).join('');
+ var legend=HOUSES.filter(function(h){return facs[h.id];}).map(function(h){
+  return '<button type="button" class="map-chip" data-mapfac="'+h.id+'" aria-pressed="'+(mapHi===h.id)+'"><span class="sw" style="background:'+mapFill(h.id)+'"></span>'+esc(h.zh)+'</button>';}).join('');
+ var info='';
+ var r=MAP_REGIONS.filter(function(x){return x.id===mapSel;})[0];
+ if(r&&segs[r.id]){var s=segs[r.id],h=HMAP[s[2]];
+  info='<div class="map-info"><b>'+esc(r.zh)+'</b> <span class="en">'+esc(r.en)+'</span><br>目前控制：<b>'+esc(h.zh)+'</b>'+(s[3]?'（與'+esc(HMAP[s[3]].zh)+'爭奪／佔領中，斜紋表示）':'')+'，自'+epTxt([s[0],s[1]])+'起。<br>'+esc(s[4])+'<br><button type="button" class="mapbtn" data-maphouse="'+h.id+'" style="margin-top:6px">看'+esc(h.zh)+'勢力頁 ›</button></div>';
+ }else info='<div class="map-info">點地圖上的區域，看該地在目前進度由哪個勢力控制；斜紋表示爭奪或佔領中。切換上方季／集，版圖會跟著改變。</div>';
+ housesEl.innerHTML='<section class="mapwrap"><div class="mapbar"><h2>勢力地圖（至'+epTxt(cur)+'）</h2>'
+  +'<button type="button" class="mapbtn" data-mapview="west">維斯特洛</button><button type="button" class="mapbtn" data-mapview="essos">厄索斯</button><button type="button" class="mapbtn" data-mapview="all">全圖</button>'
+  +'<button type="button" class="mapbtn" data-mapzoom="in" aria-label="放大">＋</button><button type="button" class="mapbtn" data-mapzoom="out" aria-label="縮小">－</button>'
+  +'<button type="button" class="mapbtn" data-mapdim="1" aria-pressed="'+mapDim+'">只突顯所選勢力</button>'
+  +'<button type="button" class="mapbtn" data-mapclose="1">‹ 返回勢力</button></div>'
+  +'<svg class="mapsvg" id="mapSvg" viewBox="'+mapVB.join(' ')+'" role="img" aria-label="勢力地圖"><defs>'+defs
+  +'<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7ded2"/><stop offset="1" stop-color="#b9c8c4"/></linearGradient></defs>'
+  +'<rect x="0" y="0" width="1000" height="790" fill="url(#sea)"/>'
+  +'<line x1="600" y1="10" x2="600" y2="780" stroke="#33505e" stroke-width="1.6" stroke-dasharray="7 6" opacity="0.55"/>'
+  +'<text class="map-sealabel" x="600" y="30">狹海</text><text class="map-sealabel" x="330" y="782">維斯特洛</text><text class="map-sealabel" x="800" y="782">厄索斯（距離壓縮）</text>'
+  +paths
+  +'<line x1="146" y1="152" x2="450" y2="152" stroke="#f4f7f5" stroke-width="7" stroke-linecap="round"/><line x1="146" y1="152" x2="450" y2="152" stroke="#5d7d8c" stroke-width="1.6" stroke-dasharray="8 5"/>'
+  +labels+markers+'</svg>'
+  +'<div class="map-legend" aria-label="目前控制領地的勢力">'+legend+'</div>'+info
+  +'<div class="map-note">地圖為手繪簡化示意，形狀與距離不精確；控制權以區域為單位簡化，斜紋＝爭奪／佔領。拖曳可平移，＋／－縮放。</div></section>';
+ bindMapPan();
+}
+function bindMapPan(){var svg=$('mapSvg');if(!svg)return;var drag=null;
+ svg.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,vb:mapVB.slice(),moved:false};svg.setPointerCapture(e.pointerId);});
+ svg.addEventListener('pointermove',function(e){if(!drag)return;var r=svg.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width*drag.vb[2],dy=(e.clientY-drag.y)/r.height*drag.vb[3];
+  if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>6)drag.moved=true;
+  mapVB=[drag.vb[0]-dx,drag.vb[1]-dy,drag.vb[2],drag.vb[3]];svg.setAttribute('viewBox',mapVB.join(' '));});
+ svg.addEventListener('pointerup',function(){setTimeout(function(){drag=null;},0);});
+ svg.addEventListener('click',function(e){if(drag&&drag.moved){e.stopPropagation();e.preventDefault();}},true);
+}
+function setMap(on){mapOpen=on;$('mapBtn').setAttribute('aria-expanded',on);
+ if(on){closeTerm();if(selected&&!isDesk())closeEgo();renderMap();window.scrollTo(0,0);}else renderHouse();}
+window.GOT.openMap=function(){goView('map','map');};window.GOT.renderMap=renderMap;window.GOT.mapControlAt=mapControlAt;
+
 // ---- events ----
-housesEl.addEventListener('click',function(e){var n=e.target.closest('.node');if(!n)return;goView('char',n.getAttribute('data-id'));});
+housesEl.addEventListener('click',function(e){
+ var rg=e.target.closest('[data-region]');if(rg){mapSel=rg.getAttribute('data-region');renderMap();return;}
+ var mf=e.target.closest('[data-mapfac]');if(mf){var f=mf.getAttribute('data-mapfac');mapHi=mapHi===f?null:f;renderMap();return;}
+ var mh=e.target.closest('[data-maphouse]');if(mh){goView('house',mh.getAttribute('data-maphouse'));return;}
+ var mv=e.target.closest('[data-mapview]');if(mv){mapVB=MAP_VIEWS[mv.getAttribute('data-mapview')].slice();renderMap();return;}
+ var mz=e.target.closest('[data-mapzoom]');if(mz){var k=mz.getAttribute('data-mapzoom')==='in'?0.72:1.38,cx=mapVB[0]+mapVB[2]/2,cy=mapVB[1]+mapVB[3]/2,w=Math.min(1100,Math.max(180,mapVB[2]*k)),h=w*mapVB[3]/mapVB[2];mapVB=[cx-w/2,cy-h/2,w,h];renderMap();return;}
+ if(e.target.closest('[data-mapdim]')){mapDim=!mapDim;renderMap();return;}
+ if(e.target.closest('[data-mapclose]')){navStack=[];curView=null;setMap(false);return;}
+ var n=e.target.closest('.node');if(!n)return;goView('char',n.getAttribute('data-id'));});
+$('mapBtn').addEventListener('click',function(){if(mapOpen){navStack=[];curView=null;setMap(false);}else goView('map','map');});
 egoEl.addEventListener('click',function(e){if(e.target.closest('#egoBack')){navStack=[];curView=null;closeEgo();return;}var b=e.target.closest('[data-go]');if(b){goView('char',b.getAttribute('data-go'));}});
 function hdrH(){return $('hdr').getBoundingClientRect().height;}
 houseBar.addEventListener('click',function(e){var b=e.target.closest('.hbtn');if(b)focusHouse(b.getAttribute('data-h'));});
 function focusHouse(id){
  if(!S.houses.some(function(h){return h.id===id;}))return;
+ if(mapOpen){mapOpen=false;$('mapBtn').setAttribute('aria-expanded',false);}
  if(selected&&!isDesk())closeEgo();
  curHouse=id;try{localStorage.setItem(HKEY,id);}catch(e){}
  houseBar.querySelectorAll('.hbtn').forEach(function(b){var on=b.getAttribute('data-h')===id;b.setAttribute('aria-pressed',on);if(on&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'});});
