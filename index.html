@@ -522,6 +522,12 @@ header{padding-top:env(safe-area-inset-top)}
  .hgroup:first-child{padding-top:2px}
  .titlebar,.ctrls{max-width:980px}
 }
+/* ===== v12 gesture isolation: map drag/pinch must not trigger browser back/forward swipe or scroll chaining ===== */
+html.map-open,body.map-open{overscroll-behavior-x:none}
+.mapwrap{overscroll-behavior:contain;margin-left:max(18px,env(safe-area-inset-left));margin-right:max(18px,env(safe-area-inset-right))}
+.mapsvg{touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.housebar,.gl-chips{overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+@media (min-width:1024px){.housebar{overscroll-behavior:contain;touch-action:pan-y}}
 </style>
 </head>
 <body data-season="1">
@@ -4497,19 +4503,57 @@ function renderMap(){
   +'<line x1="146" y1="152" x2="450" y2="152" stroke="#f4f7f5" stroke-width="7" stroke-linecap="round"/><line x1="146" y1="152" x2="450" y2="152" stroke="#5d7d8c" stroke-width="1.6" stroke-dasharray="8 5"/>'
   +labels+markers+'</svg>'
   +'<div class="map-legend" aria-label="目前控制領地的勢力">'+legend+'</div>'+info
-  +'<div class="map-note">地圖為手繪簡化示意，形狀與距離不精確；控制權以區域為單位簡化，斜紋＝爭奪／佔領。拖曳可平移，＋／－縮放。</div></section>';
+  +'<div class="map-note">地圖為手繪簡化示意，形狀與距離不精確；控制權以區域為單位簡化，斜紋＝爭奪／佔領。拖曳可平移，雙指或＋／－縮放。</div></section>';
  bindMapPan();
 }
-function bindMapPan(){var svg=$('mapSvg');if(!svg)return;var drag=null;
- svg.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,vb:mapVB.slice(),moved:false};svg.setPointerCapture(e.pointerId);});
- svg.addEventListener('pointermove',function(e){if(!drag)return;var r=svg.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width*drag.vb[2],dy=(e.clientY-drag.y)/r.height*drag.vb[3];
-  if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>6)drag.moved=true;
-  mapVB=[drag.vb[0]-dx,drag.vb[1]-dy,drag.vb[2],drag.vb[3]];svg.setAttribute('viewBox',mapVB.join(' '));});
- svg.addEventListener('pointerup',function(){setTimeout(function(){drag=null;},0);});
- svg.addEventListener('click',function(e){if(drag&&drag.moved){e.stopPropagation();e.preventDefault();}},true);
+function bindMapPan(){var svg=$('mapSvg');if(!svg)return;
+ var pts={},drag=null,pinch=null,movedAt=0;
+ function ptList(){return Object.keys(pts).map(function(k){return pts[k];});}
+ function dist(a,b){var dx=a.x-b.x,dy=a.y-b.y;return Math.sqrt(dx*dx+dy*dy);}
+ svg.addEventListener('pointerdown',function(e){
+  pts[e.pointerId]={x:e.clientX,y:e.clientY};
+  try{svg.setPointerCapture(e.pointerId);}catch(err){}
+  var list=ptList();
+  if(list.length===2){pinch={d:dist(list[0],list[1]),cx:(list[0].x+list[1].x)/2,cy:(list[0].y+list[1].y)/2,vb:mapVB.slice()};drag=null;movedAt=Date.now();}
+  else if(list.length===1){drag={x:e.clientX,y:e.clientY,vb:mapVB.slice(),moved:false};}
+ });
+ svg.addEventListener('pointermove',function(e){
+  if(!pts[e.pointerId])return;
+  pts[e.pointerId]={x:e.clientX,y:e.clientY};
+  var list=ptList(),r=svg.getBoundingClientRect();
+  if(pinch&&list.length>=2){
+   e.preventDefault();movedAt=Date.now();
+   var d=dist(list[0],list[1]),cx=(list[0].x+list[1].x)/2,cy=(list[0].y+list[1].y)/2;
+   var w=Math.min(1100,Math.max(180,pinch.vb[2]*(pinch.d/Math.max(d,1)))),h=w*pinch.vb[3]/pinch.vb[2];
+   var fx=(pinch.cx-r.left)/r.width,fy=(pinch.cy-r.top)/r.height;
+   var mx=pinch.vb[0]+fx*pinch.vb[2],my=pinch.vb[1]+fy*pinch.vb[3];
+   mapVB=[mx-((cx-r.left)/r.width)*w,my-((cy-r.top)/r.height)*h,w,h];
+   svg.setAttribute('viewBox',mapVB.join(' '));return;
+  }
+  if(!drag)return;
+  var dx=(e.clientX-drag.x)/r.width*drag.vb[2],dy=(e.clientY-drag.y)/r.height*drag.vb[3];
+  if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>6){drag.moved=true;movedAt=Date.now();}
+  if(drag.moved)e.preventDefault();
+  mapVB=[drag.vb[0]-dx,drag.vb[1]-dy,drag.vb[2],drag.vb[3]];svg.setAttribute('viewBox',mapVB.join(' '));
+ });
+ function endPt(e){
+  delete pts[e.pointerId];
+  var list=ptList();
+  if(list.length<2)pinch=null;
+  if(list.length===1){drag={x:list[0].x,y:list[0].y,vb:mapVB.slice(),moved:true};movedAt=Date.now();}
+  else if(list.length===0)drag=null;
+ }
+ svg.addEventListener('pointerup',endPt);
+ svg.addEventListener('pointercancel',endPt);
+ /* iOS Safari / in-app browsers: non-passive touchmove preventDefault stops the
+    page scroll + edge back/forward swipe from hijacking a map drag or pinch.
+    Tap (no move) is untouched, so region click still fires. */
+ svg.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
+ svg.addEventListener('gesturestart',function(e){e.preventDefault();},{passive:false});
+ svg.addEventListener('click',function(e){if(Date.now()-movedAt<350){e.stopPropagation();e.preventDefault();}},true);
 }
 function syncSeg(){var hb=$('homeBtn'),mb=$('mapBtn');if(hb)hb.setAttribute('aria-pressed',!mapOpen);if(mb){mb.setAttribute('aria-expanded',mapOpen);mb.setAttribute('aria-pressed',mapOpen);}}
-function setMap(on){mapOpen=on;syncSeg();
+function setMap(on){mapOpen=on;document.documentElement.classList.toggle('map-open',on);document.body.classList.toggle('map-open',on);syncSeg();
  if(on){closeTerm();if(selected&&!isDesk())closeEgo();renderMap();window.scrollTo(0,0);}else renderHouse();}
 window.GOT.openMap=function(){goView('map','map');};window.GOT.renderMap=renderMap;window.GOT.mapControlAt=mapControlAt;
 
@@ -4530,7 +4574,7 @@ function hdrH(){return $('hdr').getBoundingClientRect().height;}
 houseBar.addEventListener('click',function(e){var b=e.target.closest('.hbtn');if(b)focusHouse(b.getAttribute('data-h'));});
 function focusHouse(id){
  if(!S.houses.some(function(h){return h.id===id;}))return;
- if(mapOpen){mapOpen=false;syncSeg();}
+ if(mapOpen){mapOpen=false;document.documentElement.classList.remove('map-open');document.body.classList.remove('map-open');syncSeg();}
  if(selected&&!isDesk())closeEgo();
  curHouse=id;try{localStorage.setItem(HKEY,id);}catch(e){}
  houseBar.querySelectorAll('.hbtn').forEach(function(b){var on=b.getAttribute('data-h')===id;b.setAttribute('aria-pressed',on);if(on&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'});});
