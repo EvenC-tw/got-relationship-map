@@ -46,7 +46,7 @@ var MAP_REGIONS=[
   [7,3,'targaryen','lannister','無垢者攻下凱岩城，但蘭尼斯特主力已轉往河灣地。'],
   [7,4,'lannister',null,'丹妮莉絲的軍隊撤離，凱岩城回到蘭尼斯特家手中。'],
   [8,6,'lannister',null,'西境仍歸蘭尼斯特家，提利昂出任首相。']]},
- {id:'crown',zh:'王領',en:'The Crownlands',label:[430,502],path:'M302 462 L422 456 L430 438 L456 402 L486 414 L522 432 L546 502 L512 528 L482 546 L382 542 L312 546 Z',control:[
+ {id:'crown',zh:'王領',en:'The Crownlands',label:[388,500],path:'M302 462 L422 456 L430 438 L456 402 L486 414 L522 432 L546 502 L512 528 L482 546 L382 542 L312 546 Z',control:[
   [1,1,'baratheon',null,'勞勃國王坐鎮君臨，拜拉席恩王朝統治七國。'],
   [1,7,'lannister','baratheon','勞勃死後喬佛里繼位，實權落入蘭尼斯特家，史坦尼斯與藍禮各自稱王。'],
   [2,9,'lannister',null,'黑水河之役擊退史坦尼斯，君臨守住了。'],

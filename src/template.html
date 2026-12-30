@@ -472,7 +472,6 @@ footer{color:var(--hink)}
 .map-chip .sw{width:18px;height:18px;border-radius:5px;border:1.5px solid #4a3520;flex:none}
 .map-info{margin-top:8px;padding:10px 12px;border:1px solid var(--hline);border-left:3px solid var(--haccent);border-radius:0 12px 12px 0;background:var(--hsoft);font-size:14.5px;line-height:1.62}
 .map-info b{font-size:16px}
-.map-note{font-size:13px;color:var(--hink2);margin-top:6px}
 @media (prefers-reduced-motion:reduce){.map-region{transition:none}}
 @media (prefers-reduced-motion:reduce){#map *,footer *,#ego *,#glossary *,#termdetail *,body[data-house]{transition:none}}
 
@@ -567,6 +566,42 @@ html.map-open,body.map-open{overscroll-behavior-x:none}
 .map-badge{cursor:pointer}
 .map-badge .ring{fill:none;stroke:#fff8e6;stroke-width:2.6}
 .map-contested-note{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:2px 12px 2px 6px;border-radius:22px;border:1.5px dashed var(--hline);color:var(--hink);font-size:14px;white-space:nowrap}
+/* ===== v16 map UI cleanup: black-on-white-outline labels, one toolbar row =====
+   All map labels are black text with a white outline (paint-order:stroke, so
+   the white edge sits outside the glyph and never fills its counters).
+   scaleMapLabels() sets stroke-width to ~0.2x the counter-scaled font-size,
+   i.e. a ~1.7 CSS px visible white edge on 17px region names. Layout:
+   title row, one toolbar row (view switcher + highlight toggle), map,
+   info panel, single-row horizontally scrolling legend. No +/- buttons
+   (pinch / wheel / double-tap zoom), no separate note line. */
+.mapwrap{padding:10px 10px 12px;border-radius:14px}
+.mapbar{flex-wrap:nowrap;gap:8px;margin-bottom:8px}
+.mapbar h2{font-size:16px;margin:0}
+.map-ep{margin-left:auto;font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--hseal);color:var(--hsealtx);white-space:nowrap}
+.map-tools{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}
+.map-tools .seg{flex:1;display:flex;gap:2px;padding:3px;border:1.5px solid var(--haccent);border-radius:999px;background:var(--hsoft)}
+.map-tools .seg .mapbtn{flex:1;border:none;background:transparent;min-height:40px;padding:0 6px}
+.map-tools .seg .mapbtn[aria-pressed="true"]{background:var(--hseal);color:var(--hsealtx)}
+.map-dim{flex:none;min-height:46px;padding:0 14px}
+.mapsvg{border-radius:12px}
+.map-rlabel{fill:#000;stroke:#fff;font-weight:800;letter-spacing:.04em}
+.map-mlabel{fill:#000;stroke:#fff;font-weight:700}
+.map-mlabel.major{font-weight:800}
+.map-mlabel.capital{font-weight:800}
+.map-sealabel{fill:#000;stroke:#fff;opacity:.55;font-weight:700}
+.map-info{margin-top:8px;padding:12px 12px 10px;border:1px solid var(--hline);border-radius:14px;background:var(--hsoft);font-size:14.5px;line-height:1.6;position:relative}
+.map-info::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:2px;background:var(--hline)}
+.mi-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.mi-title{font-size:17px;white-space:nowrap}
+.mi-sub{font-size:13.5px;color:var(--hink2);white-space:nowrap}
+.mi-link{margin-left:auto;min-height:38px;padding:0 12px;font-size:13.5px}
+.map-hint{text-align:center;color:var(--hink2);font-size:13.5px;padding:14px 12px 10px}
+.map-legend{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.map-legend::-webkit-scrollbar{display:none}
+.map-chip{min-height:38px;padding:2px 11px 2px 6px;font-size:13.5px;flex:none}
+.map-chip .sw{width:15px;height:15px;border-radius:4px}
+.map-contested-note{min-height:38px;padding:2px 11px 2px 6px;font-size:13.5px;flex:none}
+.map-contested-note .sw.split{width:15px!important;height:15px!important}
 </style>
 </head>
 <body data-season="1">
@@ -1206,7 +1241,7 @@ window.GOT.openTerm=function(id){goView('term',id);};window.GOT.openRef=openRef;
 window.GOT.navStack=function(){return navStack.slice();};window.GOT.linkifyBio=linkifyBio;
 
 // ---- faction territory map ----
-var mapOpen=false,mapSel=null,mapSeat=null,mapHi=null,mapDim=false,mapVB=[70,0,540,790];
+var mapOpen=false,mapSel=null,mapSeat=null,mapHi=null,mapDim=false,mapVB=[70,0,540,790],mapHomeVB=[70,0,540,790],mapLastTap={t:0,x:0,y:0};
 var MAP_VIEWS={west:[70,0,540,790],essos:[590,0,410,790],all:[0,0,1000,790]};
 function mapControlAt(r,cur){var c=ix(cur),seg=null;r.control.forEach(function(x){if(ix([x[0],x[1]])<=c)seg=x;});return seg;}
 /* Pan/zoom bounds: map content is the 1000x790 rect. The viewBox is clamped
@@ -1220,9 +1255,8 @@ function clampMapVB(vb){var aspect=vb[2]/vb[3];
  return [x,y,w,h];}
 var MAP_COLORS={stark:'#476b8a',lannister:'#b3122e',baratheon:'#e0a800',targaryen:'#211d24',arryn:'#3d8fd1',tully:'#1f4e9c',greyjoy:'#574a08',martell:'#e06a00',tyrell:'#2e7d32',bolton:'#d96a7e',frey:'#9aa7b8',nw:'#16324a',free:'#cfe3ea',court:'#5b3a8a',unaligned:'#8d8d8d',brotherhood:'#7a4a21',faith:'#e8dcc0',rhl:'#d63c14',faceless:'#5a5a60',citadel:'#2f6f6a',dothraki:'#b8860b',essos:'#9c4a2f',oldgods:'#4a7a3a',whitewalkers:'#35b6d9'};
 function mapFill(fid){return MAP_COLORS[fid]||'#8d8d8d';}
-function lumOf(hex){var c=hexRgb(hex).map(function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return .2126*c[0]+.7152*c[1]+.0722*c[2];}
-function contrastOf(a,b){var x=lumOf(a),y=lumOf(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
-function mapLabelInk(fid){var f=mapFill(fid);return contrastOf(f,'#ffffff')>=contrastOf(f,'#1a1208')?'#ffffff':'#1a1208';}
+/* Labels are uniformly black text with a white outline (CSS .map-rlabel /
+   .map-mlabel); no per-fill ink selection. */
 function renderMap(){
  applyHouseTheme(curHouse);
  var c=ix(cur),segs={},facs={};
@@ -1234,9 +1268,9 @@ function renderMap(){
   var out='<path class="map-region'+(mapSel===r.id?' sel':'')+'" data-region="'+r.id+'" d="'+r.path+'" fill="'+mapFill(s[2])+'"'+dim+'><title>'+esc(r.zh)+'</title></path>';
 
   return out;}).join('');
- var labels=MAP_REGIONS.map(function(r){if(!segs[r.id])return '';var ink=mapLabelInk(segs[r.id][2]);return '<text class="map-rlabel" data-rid="'+r.id+'" fill="'+ink+'" stroke="'+(ink==='#ffffff'?'rgba(20,12,4,.55)':'rgba(255,250,235,.75)')+'" x="'+r.label[0]+'" y="'+r.label[1]+'">'+esc(r.zh)+'</text>';}).join('');
+ var labels=MAP_REGIONS.map(function(r){if(!segs[r.id])return '';return '<text class="map-rlabel" data-rid="'+r.id+'" x="'+r.label[0]+'" y="'+r.label[1]+'">'+esc(r.zh)+'</text>';}).join('');
 
- var BADGE_OFF={beyond:[78,-4],north:[-84,20],iron:[64,34],river:[-96,-36],vale:[66,-40],west:[40,-50],crown:[-92,32],reach:[88,28],storm:[-52,-20],dorne:[88,-26],essosfree:[90,22],dothrakisea:[90,26],slavers:[90,-30],qarth:[-74,-32]};
+ var BADGE_OFF={beyond:[78,-4],north:[-84,20],iron:[64,34],river:[-96,-36],vale:[66,-40],west:[40,-50],crown:[-72,-30],reach:[88,28],storm:[-52,-20],dorne:[88,-26],essosfree:[90,22],dothrakisea:[90,26],slavers:[90,-30],qarth:[-74,-32]};
  var badges=MAP_REGIONS.map(function(r){var s=segs[r.id];if(!s||!s[3])return '';
   var dim=(mapDim&&mapHi&&s[2]!==mapHi&&s[3]!==mapHi)?' opacity="0.22"':'';
   var o=BADGE_OFF[r.id]||[60,-30],bx=r.label[0]+o[0],by=r.label[1]+o[1],rad=14;
@@ -1252,32 +1286,29 @@ function renderMap(){
    +'<circle class="hit" cx="'+m[1]+'" cy="'+m[2]+'" r="21"/>'
    +'<circle class="pin" cx="'+m[1]+'" cy="'+m[2]+'" r="'+(sel?13.5:11.5)+'" fill="'+mapFill(m[5])+'"/>'
    +'<path class="glyph" d="'+glyph+'"/>'
-   +'<text class="map-mlabel'+(major?' major':'')+'" data-major="'+(major?1:0)+'" text-anchor="'+m[6]+'" x="'+(m[1]+m[7])+'" y="'+(m[2]+m[8])+'">'+esc(m[0])+'</text></g>';}).join('');
+   +'<text class="map-mlabel'+(major?' major':'')+(m[0]==='君臨'?' capital':'')+'" data-major="'+(major?1:0)+'" data-name="'+esc(m[0])+'" text-anchor="'+m[6]+'" x="'+(m[1]+m[7])+'" y="'+(m[2]+m[8])+'">'+esc(m[0])+'</text></g>';}).join('');
  var legend=HOUSES.filter(function(h){return facs[h.id];}).map(function(h){
   return '<button type="button" class="map-chip" data-mapfac="'+h.id+'" aria-pressed="'+(mapHi===h.id)+'"><span class="sw" style="background:'+mapFill(h.id)+'"></span>'+esc(h.zh)+'</button>';}).join('');
  var info='';
  var seat=MAP_MARKERS.filter(function(m){return m[0]===mapSeat&&ix([m[3],m[4]])<=c;})[0];
  if(seat){var sh=HMAP[seat[5]];
-  info='<div class="map-info"><b>'+esc(seat[0])+'</b><br>所屬勢力：<b>'+esc(sh?sh.zh:'')+'</b><br>'+esc(seat[9])+'<br><button type="button" class="mapbtn" data-maphouse="'+seat[5]+'" style="margin-top:6px">看'+esc(sh?sh.zh:'')+'勢力頁 ›</button></div>';
+  info='<div class="map-info"><div class="mi-head"><b class="mi-title">'+esc(seat[0])+'</b><span class="mi-sub">所屬勢力：'+esc(sh?sh.zh:'')+'</span><button type="button" class="mapbtn mi-link" data-maphouse="'+seat[5]+'">勢力頁 ›</button></div><div>'+esc(seat[9])+(seat[0]==='君臨'?'王領是環繞君臨的王室直轄地區，君臨是其中的首都。':'')+'</div></div>';
  }
  var r=MAP_REGIONS.filter(function(x){return x.id===mapSel;})[0];
  if(!seat&&r&&segs[r.id]){var s=segs[r.id],h=HMAP[s[2]];
-  info='<div class="map-info"><b>'+esc(r.zh)+'</b> <span class="en">'+esc(r.en)+'</span><br>目前控制：<b>'+esc(h.zh)+'</b>'+(s[3]?'（與'+esc(HMAP[s[3]].zh)+'爭奪／佔領中，雙色徽章表示）':'')+'，自'+epTxt([s[0],s[1]])+'起。<br>'+esc(s[4])+'<br><button type="button" class="mapbtn" data-maphouse="'+h.id+'" style="margin-top:6px">看'+esc(h.zh)+'勢力頁 ›</button></div>';
- }else if(!seat)info='<div class="map-info">點地圖上的區域或城堡據點，看該地在目前進度由哪個勢力控制；雙色徽章表示爭奪或佔領中（左半控制方、右半爭奪方）。切換上方季／集，版圖會跟著改變。</div>';
- housesEl.innerHTML='<section class="mapwrap"><div class="mapbar"><h2>勢力地圖（至'+epTxt(cur)+'）</h2>'
-  +'<span class="seg" role="group" aria-label="地圖視角"><button type="button" class="mapbtn" data-mapview="west" aria-pressed="'+(mapVB.join()===MAP_VIEWS.west.join())+'">維斯特洛</button><button type="button" class="mapbtn" data-mapview="essos" aria-pressed="'+(mapVB.join()===MAP_VIEWS.essos.join())+'">厄索斯</button><button type="button" class="mapbtn" data-mapview="all" aria-pressed="'+(mapVB.join()===MAP_VIEWS.all.join())+'">全圖</button></span>'
-  +'<button type="button" class="mapbtn" data-mapzoom="in" aria-label="放大">＋</button><button type="button" class="mapbtn" data-mapzoom="out" aria-label="縮小">－</button>'
-  +'<button type="button" class="mapbtn" data-mapdim="1" aria-pressed="'+mapDim+'">只突顯所選勢力</button>'
-  +'<button type="button" class="mapbtn" data-mapclose="1">‹ 返回勢力</button></div>'
+  info='<div class="map-info"><div class="mi-head"><b class="mi-title">'+esc(r.zh)+'</b><span class="mi-sub">'+esc(h.zh)+'控制'+(s[3]?'・與'+esc(HMAP[s[3]].zh)+'爭奪中':'')+'・自'+epTxt([s[0],s[1]])+'</span><button type="button" class="mapbtn mi-link" data-maphouse="'+h.id+'">勢力頁 ›</button></div><div>'+esc(s[4])+(r.id==='crown'?'王領是環繞首都君臨的王室直轄地區。':'')+'</div></div>';
+ }else if(!seat)info='<div class="map-info map-hint">點區域或據點看控制勢力・雙指縮放、連點放大</div>';
+ housesEl.innerHTML='<section class="mapwrap"><div class="mapbar"><h2>勢力地圖</h2><span class="map-ep">至'+epTxt(cur)+'</span></div>'
+  +'<div class="map-tools"><span class="seg" role="group" aria-label="地圖視角"><button type="button" class="mapbtn" data-mapview="west" aria-pressed="'+(mapHomeVB.join()===MAP_VIEWS.west.join())+'">維斯特洛</button><button type="button" class="mapbtn" data-mapview="essos" aria-pressed="'+(mapHomeVB.join()===MAP_VIEWS.essos.join())+'">厄索斯</button><button type="button" class="mapbtn" data-mapview="all" aria-pressed="'+(mapHomeVB.join()===MAP_VIEWS.all.join())+'">全圖</button></span>'
+  +'<button type="button" class="mapbtn map-dim" data-mapdim="1" aria-pressed="'+mapDim+'" aria-label="只突顯所選勢力" title="只突顯所選勢力">突顯</button></div>'
   +'<svg class="mapsvg" id="mapSvg" viewBox="'+mapVB.join(' ')+'" role="img" aria-label="勢力地圖"><defs>'+defs
   +'<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6cc"/><stop offset="1" stop-color="#ddd8bc"/></linearGradient></defs>'
   +'<rect x="0" y="0" width="1000" height="790" fill="url(#sea)"/>'
   +'<text class="map-sealabel" x="600" y="30">狹海</text><text class="map-sealabel" x="330" y="782">維斯特洛</text><text class="map-sealabel" x="800" y="782">厄索斯（距離壓縮）</text>'
   +paths
   +'<line x1="146" y1="152" x2="450" y2="152" stroke="#f4f7f5" stroke-width="5" stroke-linecap="round" opacity="0.9"/>'
-  +labels+badges+markers+'</svg>'
-  +'<div class="map-legend" aria-label="目前控制領地的勢力">'+legend+(MAP_REGIONS.some(function(r){return segs[r.id]&&segs[r.id][3];})?'<span class="map-contested-note"><span class="sw split" style="width:20px;height:20px;flex:none"></span>爭奪／佔領中</span>':'')+'</div>'+info
-  +'<div class="map-note">地圖為手繪簡化示意，形狀與距離不精確；控制權以區域為單位簡化，雙色徽章＝爭奪／佔領（左半控制方、右半爭奪方）。拖曳可平移，雙指或＋／－縮放。</div></section>';
+  +labels+badges+markers+'</svg>'+info
+  +'<div class="map-legend" aria-label="目前控制領地的勢力">'+legend+(MAP_REGIONS.some(function(r){return segs[r.id]&&segs[r.id][3];})?'<span class="map-contested-note" title="雙色徽章：左半控制方、右半爭奪方"><span class="sw split" style="flex:none"></span>爭奪中</span>':'')+'</div></section>';
  bindMapPan();scaleMapLabels();
 }
 /* Counter-scale map labels to a constant on-screen size. Target CSS px is
@@ -1292,13 +1323,17 @@ function scaleMapLabels(){var svg=$('mapSvg');if(!svg)return;var w=svg.clientWid
  var rPx=(vbw<=600?17:vbw<=820?15:13)*big;
  var sPx=(vbw<=600?12.5:vbw<=820?11.5:10.5)*big;
  var rU=rPx/scale,sU=sPx/scale,mU=sU*0.92;
+ /* Black text, white outline: stroke-width ~0.2x font-size. paint-order
+    puts the stroke under the fill, so the visible white edge is half the
+    stroke (~1.7 CSS px on a 17px region name) and glyph counters stay open. */
  svg.querySelectorAll('.map-rlabel').forEach(function(t){
   t.style.display=(vbw>820&&t.getAttribute('data-rid')==='iron')?'none':'';
-  t.style.fontSize=rU.toFixed(1)+'px';t.style.strokeWidth=(rU*0.1).toFixed(2);});
- svg.querySelectorAll('.map-mlabel').forEach(function(t){var major=t.getAttribute('data-major')==='1';
-  t.style.display=(vbw>820||(!major&&vbw>720))?'none':'';
-  var u=major?sU:mU;t.style.fontSize=u.toFixed(1)+'px';t.style.strokeWidth=(u*0.1).toFixed(2);});
- svg.querySelectorAll('.map-sealabel').forEach(function(t){t.style.fontSize=(11*big/scale).toFixed(1)+'px';});
+  t.style.fontSize=rU.toFixed(1)+'px';t.style.strokeWidth=(rU*0.2).toFixed(2);});
+ svg.querySelectorAll('.map-mlabel').forEach(function(t){var major=t.getAttribute('data-major')==='1',capital=t.getAttribute('data-name')==='君臨';
+  /* 君臨 (the capital) stays labelled at every zoom, slightly larger. */
+  t.style.display=(!capital&&(vbw>820||(!major&&vbw>720)))?'none':'';
+  var u=capital?sU*1.18:(major?sU:mU);t.style.fontSize=u.toFixed(1)+'px';t.style.strokeWidth=(u*0.22).toFixed(2);});
+ svg.querySelectorAll('.map-sealabel').forEach(function(t){var u=11*big/scale;t.style.fontSize=u.toFixed(1)+'px';t.style.strokeWidth=(u*0.18).toFixed(2);});
 }
 function scheduleScaleMapLabels(){if(mapLabelRaf)return;mapLabelRaf=requestAnimationFrame(function(){mapLabelRaf=0;scaleMapLabels();});}
 window.addEventListener('resize',function(){if(mapOpen)scheduleScaleMapLabels();});
@@ -1349,6 +1384,18 @@ function bindMapPan(){var svg=$('mapSvg');if(!svg)return;
   tapInfo=null;
   if(wasTap&&list.length===0){
    movedAt=Date.now(); /* suppress the synthetic click that follows */
+   /* Double-tap toggles zoom (no +/- buttons). First tap already selected
+      and re-rendered, so the last-tap record lives outside bindMapPan. */
+   var now=Date.now(),ddx=e.clientX-mapLastTap.x,ddy=e.clientY-mapLastTap.y;
+   if(now-mapLastTap.t<320&&ddx*ddx+ddy*ddy<2304){
+    mapLastTap={t:0,x:0,y:0};
+    if(mapVB[2]>400){var r=svg.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,
+      mx=mapVB[0]+fx*mapVB[2],my=mapVB[1]+fy*mapVB[3],w=340,h=w*r.height/r.width;
+     mapVB=clampMapVB([mx-fx*w,my-fy*h,w,h]);}
+    else mapVB=mapHomeVB.slice();
+    renderMap();return;
+   }
+   mapLastTap={t:now,x:e.clientX,y:e.clientY};
    if(tap.kind==='marker'){mapSeat=tap.id;renderMap();}
    else{mapSel=tap.id;mapSeat=null;renderMap();}
   }
@@ -1360,6 +1407,13 @@ function bindMapPan(){var svg=$('mapSvg');if(!svg)return;
     Tap (no move) is untouched, so region click still fires. */
  svg.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
  svg.addEventListener('gesturestart',function(e){e.preventDefault();},{passive:false});
+ /* Desktop wheel zoom centred on the cursor (pinch/double-tap on touch). */
+ svg.addEventListener('wheel',function(e){e.preventDefault();movedAt=Date.now();
+  var r=svg.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+  var mx=mapVB[0]+fx*mapVB[2],my=mapVB[1]+fy*mapVB[3];
+  var w=Math.min(1100,Math.max(180,mapVB[2]*Math.exp(e.deltaY*0.0015))),h=w*r.height/r.width;
+  mapVB=clampMapVB([mx-fx*w,my-fy*h,w,h]);
+  svg.setAttribute('viewBox',mapVB.join(' '));scheduleScaleMapLabels();},{passive:false});
  svg.addEventListener('click',function(e){if(Date.now()-movedAt<350){e.stopPropagation();e.preventDefault();}},true);
 }
 function syncSeg(){var hb=$('homeBtn'),mb=$('mapBtn');if(hb)hb.setAttribute('aria-pressed',!mapOpen);if(mb){mb.setAttribute('aria-expanded',mapOpen);mb.setAttribute('aria-pressed',mapOpen);}}
@@ -1373,10 +1427,8 @@ housesEl.addEventListener('click',function(e){
  var rg=e.target.closest('[data-region]');if(rg){mapSel=rg.getAttribute('data-region');mapSeat=null;renderMap();return;}
  var mf=e.target.closest('[data-mapfac]');if(mf){var f=mf.getAttribute('data-mapfac');mapHi=mapHi===f?null:f;renderMap();return;}
  var mh=e.target.closest('[data-maphouse]');if(mh){goView('house',mh.getAttribute('data-maphouse'));return;}
- var mv=e.target.closest('[data-mapview]');if(mv){mapVB=MAP_VIEWS[mv.getAttribute('data-mapview')].slice();renderMap();return;}
- var mz=e.target.closest('[data-mapzoom]');if(mz){var k=mz.getAttribute('data-mapzoom')==='in'?0.72:1.38,cx=mapVB[0]+mapVB[2]/2,cy=mapVB[1]+mapVB[3]/2,w=mapVB[2]*k,h=w*mapVB[3]/mapVB[2];mapVB=clampMapVB([cx-w/2,cy-h/2,w,h]);renderMap();return;}
+ var mv=e.target.closest('[data-mapview]');if(mv){mapVB=MAP_VIEWS[mv.getAttribute('data-mapview')].slice();mapHomeVB=mapVB.slice();renderMap();return;}
  if(e.target.closest('[data-mapdim]')){mapDim=!mapDim;renderMap();return;}
- if(e.target.closest('[data-mapclose]')){navStack=[];curView=null;setMap(false);return;}
  var n=e.target.closest('.node');if(!n)return;goView('char',n.getAttribute('data-id'));});
 $('mapBtn').addEventListener('click',function(){if(mapOpen){navStack=[];curView=null;setMap(false);}else goView('map','map');});
 $('homeBtn').addEventListener('click',function(){setGlos(false);setLeg(false);if(mapOpen){navStack=[];curView=null;setMap(false);}else{window.scrollTo(0,0);}syncSeg();});
