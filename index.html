@@ -463,9 +463,9 @@ footer{color:var(--hink)}
 .mapsvg:active{cursor:grabbing}
 .map-region{stroke:#4a3520;stroke-width:1.6;stroke-linejoin:round;cursor:pointer;transition:fill .3s,opacity .3s}
 .map-region.sel{stroke:#2e1f10;stroke-width:3.4}
-.map-rlabel{font-size:19px;font-weight:700;paint-order:stroke;stroke:#f2e4c4;stroke-width:4;pointer-events:none;text-anchor:middle}
-.map-mlabel{font-size:14.5px;fill:#2e1f10;paint-order:stroke;stroke:#f2e4c4;stroke-width:3.4;pointer-events:none}
-.map-sealabel{font-size:15px;fill:#33505e;paint-order:stroke;stroke:#e8e2cc;stroke-width:3;pointer-events:none;text-anchor:middle;letter-spacing:.3em}
+.map-rlabel{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif;font-size:22px;font-weight:800;letter-spacing:.08em;paint-order:stroke;stroke-linejoin:round;stroke:#f2e4c4;stroke-width:3;pointer-events:none;text-anchor:middle}
+.map-mlabel{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif;font-size:15px;font-weight:700;fill:#2e1f10;paint-order:stroke;stroke-linejoin:round;stroke:#f2e4c4;stroke-width:3;pointer-events:none}
+ .map-sealabel{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;font-size:16px;font-weight:700;fill:#33505e;paint-order:stroke;stroke:#e8e2cc;stroke-width:3;pointer-events:none;text-anchor:middle;letter-spacing:.3em}
 .map-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .map-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:2px 12px 2px 6px;border-radius:22px;border:1.5px solid var(--hline);background:var(--hsoft);color:var(--hink);font-size:14px;cursor:pointer;white-space:nowrap}
 .map-chip[aria-pressed="true"]{border-color:var(--haccent);background:var(--hcur);font-weight:700}
@@ -508,7 +508,7 @@ header{padding-top:env(safe-area-inset-top)}
 .mapsvg{background:#e9e0c8;border-color:var(--hline)}
 .map-region{stroke:#241708;stroke-width:2.3}
 .map-region.sel{stroke:#ffffff;stroke-width:4.6;paint-order:stroke}
-.map-rlabel{font-size:20px;letter-spacing:.04em}
+.map-rlabel{font-size:22px}
 .map-mlabel{font-weight:700}
 .map-chip .sw{width:20px;height:20px;border:2px solid #241708}
 .map-chip[aria-pressed="true"]{border-color:var(--haccent);box-shadow:0 0 0 2px var(--haccent);font-weight:700}
@@ -537,16 +537,16 @@ html.map-open,body.map-open{overscroll-behavior-x:none}
 .map-marker .pin{stroke:#fff8e6;stroke-width:2.6;paint-order:stroke}
 .map-marker .glyph{fill:#fff8e6;stroke:#241708;stroke-width:.7;pointer-events:none}
 .map-marker.sel .pin{stroke:#ffffff;stroke-width:4}
-.map-mlabel{font-size:18.5px;font-weight:800;fill:#1d1206;stroke:#fff6dc;stroke-width:5.5;paint-order:stroke;pointer-events:none}
-.map-mlabel.major{font-size:20px}
+.map-mlabel{font-size:19px;font-weight:800;fill:#1d1206;stroke:#fff6dc;stroke-width:3.4;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+.map-mlabel.major{font-size:20.5px}
 .map-marker.minor-label .map-mlabel{display:none}
 
 /* ===== v14 clean flat map: no hatch lines, soft borders, contested = split badge ===== */
 .mapsvg{border:none}
 .map-region{stroke:#f6efdb;stroke-width:1.4}
 .map-region.sel{stroke:#ffffff;stroke-width:3.2;paint-order:stroke}
-.map-rlabel{stroke-width:2.6}
-.map-mlabel{stroke-width:3.2}
+.map-rlabel{stroke-width:3}
+.map-mlabel{stroke-width:3.4}
 .map-sealabel{stroke-width:0;opacity:.72}
 .map-marker .pin{stroke-width:1.8}
 .map-marker .glyph{stroke:none}
@@ -4562,7 +4562,7 @@ function renderMap(){
   var out='<path class="map-region'+(mapSel===r.id?' sel':'')+'" data-region="'+r.id+'" d="'+r.path+'" fill="'+mapFill(s[2])+'"'+dim+'><title>'+esc(r.zh)+'</title></path>';
 
   return out;}).join('');
- var labels=MAP_REGIONS.map(function(r){if(!segs[r.id])return '';var ink=mapLabelInk(segs[r.id][2]);return '<text class="map-rlabel" fill="'+ink+'" stroke="'+(ink==='#ffffff'?'rgba(20,12,4,.85)':'rgba(255,250,235,.9)')+'" stroke-width="4.5" x="'+r.label[0]+'" y="'+r.label[1]+'">'+esc(r.zh)+'</text>';}).join('');
+ var labels=MAP_REGIONS.map(function(r){if(!segs[r.id])return '';var ink=mapLabelInk(segs[r.id][2]);return '<text class="map-rlabel" fill="'+ink+'" stroke="'+(ink==='#ffffff'?'rgba(20,12,4,.85)':'rgba(255,250,235,.9)')+'" stroke-width="3" x="'+r.label[0]+'" y="'+r.label[1]+'">'+esc(r.zh)+'</text>';}).join('');
 
  var BADGE_OFF={beyond:[78,-4],north:[-84,20],iron:[64,34],river:[-96,-36],vale:[66,-40],west:[40,-50],crown:[-92,32],reach:[88,28],storm:[-52,-20],dorne:[88,-26],essosfree:[90,22],dothrakisea:[90,26],slavers:[90,-30],qarth:[-74,-32]};
  var badges=MAP_REGIONS.map(function(r){var s=segs[r.id];if(!s||!s[3])return '';
@@ -4609,14 +4609,20 @@ function renderMap(){
  bindMapPan();
 }
 function bindMapPan(){var svg=$('mapSvg');if(!svg)return;
- var pts={},drag=null,pinch=null,movedAt=0;
+ var pts={},drag=null,pinch=null,movedAt=0,tapInfo=null;
  function ptList(){return Object.keys(pts).map(function(k){return pts[k];});}
  function dist(a,b){var dx=a.x-b.x,dy=a.y-b.y;return Math.sqrt(dx*dx+dy*dy);}
  svg.addEventListener('pointerdown',function(e){
   pts[e.pointerId]={x:e.clientX,y:e.clientY};
-  try{svg.setPointerCapture(e.pointerId);}catch(err){}
+  /* Do NOT setPointerCapture yet: capturing on pointerdown retargets the
+     subsequent click to the <svg> itself, breaking region/marker tap
+     detection (closest('[data-region]') finds nothing). Capture only
+     once a real drag starts (in pointermove). */
+  var mk=e.target.closest?e.target.closest('[data-marker]'):null;
+  var rg=e.target.closest?e.target.closest('[data-region]'):null;
+  tapInfo=mk?{kind:'marker',id:mk.getAttribute('data-marker')}:(rg?{kind:'region',id:rg.getAttribute('data-region')}:null);
   var list=ptList();
-  if(list.length===2){pinch={d:dist(list[0],list[1]),cx:(list[0].x+list[1].x)/2,cy:(list[0].y+list[1].y)/2,vb:mapVB.slice()};drag=null;movedAt=Date.now();}
+  if(list.length===2){pinch={d:dist(list[0],list[1]),cx:(list[0].x+list[1].x)/2,cy:(list[0].y+list[1].y)/2,vb:mapVB.slice()};drag=null;tapInfo=null;movedAt=Date.now();try{svg.setPointerCapture(e.pointerId);}catch(err){}}
   else if(list.length===1){drag={x:e.clientX,y:e.clientY,vb:mapVB.slice(),moved:false};}
  });
  svg.addEventListener('pointermove',function(e){
@@ -4634,16 +4640,24 @@ function bindMapPan(){var svg=$('mapSvg');if(!svg)return;
   }
   if(!drag)return;
   var dx=(e.clientX-drag.x)/r.width*drag.vb[2],dy=(e.clientY-drag.y)/r.height*drag.vb[3];
-  if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>6){drag.moved=true;movedAt=Date.now();}
+  if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>6){if(!drag.moved){try{svg.setPointerCapture(e.pointerId);}catch(err){}}drag.moved=true;movedAt=Date.now();}
   if(drag.moved)e.preventDefault();
   mapVB=[drag.vb[0]-dx,drag.vb[1]-dy,drag.vb[2],drag.vb[3]];svg.setAttribute('viewBox',mapVB.join(' '));
  });
  function endPt(e){
+  var wasTap=e.type==='pointerup'&&drag&&!drag.moved&&!pinch&&tapInfo;
+  var tap=tapInfo;
   delete pts[e.pointerId];
   var list=ptList();
   if(list.length<2)pinch=null;
   if(list.length===1){drag={x:list[0].x,y:list[0].y,vb:mapVB.slice(),moved:true};movedAt=Date.now();}
   else if(list.length===0)drag=null;
+  tapInfo=null;
+  if(wasTap&&list.length===0){
+   movedAt=Date.now(); /* suppress the synthetic click that follows */
+   if(tap.kind==='marker'){mapSeat=tap.id;renderMap();}
+   else{mapSel=tap.id;mapSeat=null;renderMap();}
+  }
  }
  svg.addEventListener('pointerup',endPt);
  svg.addEventListener('pointercancel',endPt);
