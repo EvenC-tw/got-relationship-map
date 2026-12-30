@@ -516,4 +516,22 @@ var RAW_RELS=[
  ["hotpie", "gendry", "other", [1, 10], "逃亡同伴"],
  ["hotpie", "brienne", "other", [4, 7], "提供艾莉亞的消息"]
 ];
+/* Secondary affiliations: [charId, factionId, from[s,e], until[s,e]|null] (until = last episode shown).
+   Primary faction stays exactly-one (houses field); secondary = also listed there with 兼屬 badge. */
+var RAW_SECONDARY=[
+ ['thoros','brotherhood',[3,5],null],
+ ['beric','rhl',[3,5],null],
+ ['selyse','rhl',[3,5],null],
+ ['melisandre','baratheon',[2,1],[5,10]],
+ ['arya','faceless',[5,2],[6,8]],
+ ['sam','nw',[6,1],null],
+ ['brienne','baratheon',[2,3],[2,5]],
+ ['brienne','stark',[6,2],null],
+ ['gendry','brotherhood',[3,5],[3,7]],
+ ['theon','stark',[1,1],[2,6]],
+ ['jon','stark',[1,3],[6,9]],
+ ['dany','dothraki',[1,1],[1,10]],
+ ['jaime','court',[1,1],[7,7]],
+ ['margaery','court',[3,2],[6,10]]
+];
 /*DATA_END*/

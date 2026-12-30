@@ -105,6 +105,8 @@ section.house{position:relative;margin:14px 10px 6px;padding:6px 8px 10px;border
 .cnt{flex:0 0 auto;font-size:13px;color:var(--ink2);border:1px solid rgba(90,55,20,.4);border-radius:10px;padding:1px 7px;white-space:nowrap}
 .node.dead,.ecard.dead,.ego-center.dead{opacity:.55}
 .dead .nm::after{content:" †";color:var(--red)}
+.secbadge{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid currentColor;border-radius:999px;font-size:11px;font-weight:400;opacity:.85;white-space:nowrap}
+.sechead{margin:10px 2px 4px;font-size:13px;opacity:.85}
 /* perf: the switch highlight fades a pseudo-element's opacity (composited) instead of transitioning box-shadow on the whole section (full repaint every frame) */
 section.house::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 3px #b07a2a,0 0 22px rgba(176,122,42,.55);opacity:0;transition:opacity .3s}
 section.house.focus::after{opacity:1}
@@ -637,10 +639,11 @@ function stateAt(cur){
   var role=null,hist=[];ch.roles.forEach(function(r){if(ix(r.from)<=c){role=r;hist.push(r);}});
   var house=ch.houses[0].house;ch.houses.forEach(function(h){if(ix(h.from)<=c)house=h.house;});
   var dead=!!(ch.death&&ix(ch.death)<=c&&!(ch.revived&&ix(ch.revived)<=c));
-  var o={id:ch.id,c:ch,house:house,role:role?role.text:'',hist:hist,dead:dead};vis[ch.id]=o;list.push(o);
+  var sec=(typeof RAW_SECONDARY!=='undefined'?RAW_SECONDARY:[]).filter(function(x){return x[0]===ch.id&&ix(x[2])<=c&&(!x[3]||ix(x[3])>=c)&&x[1]!==house;}).map(function(x){return x[1];});
+  var o={id:ch.id,c:ch,house:house,secondary:sec,role:role?role.text:'',hist:hist,dead:dead};vis[ch.id]=o;list.push(o);
  });
  var rels=RELS.filter(function(r){return vis[r.a]&&vis[r.b]&&ix(r.from)<=c&&!(r.until&&ix(r.until)<=c);});
- var houses=HOUSES.filter(function(h){return list.some(function(o){return o.house===h.id;});});
+ var houses=HOUSES.filter(function(h){return list.some(function(o){return o.house===h.id||o.secondary.indexOf(h.id)>=0;});});
  return {cur:cur,vis:vis,list:list,rels:rels,houses:houses};
 }
 function notesAt(cur,kind,id){var c=ix(cur);return NAME_NOTES.filter(function(n){return ix(n.from)<=c&&n.on[kind]&&n.on[kind].indexOf(id)>=0;});}
@@ -845,8 +848,17 @@ function aliasesFor(ref){
  (EXTRA_ALIASES[ref]||[]).forEach(function(a){if(names.indexOf(a)<0)names.push(a);});
  return names.filter(function(n){return n.length>=2;});
 }
+var GIVEN_COUNT={};CHARS.forEach(function(ch){var g=ch.zh.split('·')[0];GIVEN_COUNT[g]=(GIVEN_COUNT[g]||0)+1;});
 function linkifyBio(text,refs,ownerId){
- var cands=[];
+ var cands=[],seenRef={};
+ (refs||[]).forEach(function(r){seenRef[r]=1;});
+ CHARS.forEach(function(ch){
+  if(ch.id===ownerId||ix(ch.introduced)>ix(cur)||seenRef['char:'+ch.id])return;
+  var g=ch.zh.split('·')[0],names=[ch.zh];
+  if(g.length>=2&&GIVEN_COUNT[g]===1)names.push(g);
+  (EXTRA_ALIASES['char:'+ch.id]||[]).forEach(function(a){names.push(a);});
+  names.forEach(function(n){if(n.length>=2&&text.indexOf(n)>=0)cands.push({ref:'char:'+ch.id,name:n});});
+ });
  (refs||[]).forEach(function(r){
   if(r==='char:'+ownerId)return;
   if(!refInfo(r,cur))return; // not yet introduced: leave plain text
@@ -875,7 +887,7 @@ function profileHTML(h){var segs=factionProfileAt(h.id,cur);if(!segs.length)retu
  var html='<div class="fprof"><h3>勢力檔案（至'+epTxt(cur)+'）</h3><div class="fp-now"><span class="bep">S'+now.from[0]+'E'+now.from[1]+'</span>'+linkifyBio(now.text,now.refs,null)+'</div>';
  if(past.length){html+='<details><summary>歷程（'+past.length+'）</summary><ul class="fp-hist">'+past.map(function(b){return '<li><span class="bep">S'+b.from[0]+'E'+b.from[1]+'</span>'+linkifyBio(b.text,b.refs,null)+'</li>';}).join('')+'</ul></details>';}
  return html+'</div>';}
-window.GOT={BIO:BIO,FACTION_PROFILES:FACTION_PROFILES,MAP_REGIONS:MAP_REGIONS,MAP_MARKERS:MAP_MARKERS,factionProfileAt:factionProfileAt,bioAt:bioAt,termById:termById,PORTRAITS:PORTRAITS,PORTRAIT_CREDITS:PORTRAIT_CREDITS,portraitAt:portraitAt,avatarInfo:avatarInfo,creditsAt:creditsAt,AV_LOOKS:AV_LOOKS,lookAt:lookAt,avatarSVG:avatarSVG,avatarURI:avatarURI,NAME_NOTES:NAME_NOTES,notesAt:notesAt,HOUSES:HOUSES,CHARS:CHARS,RELS:RELS,EPS:EPS,TERMS:TERMS,TERM_CATS:TERM_CATS,stateAt:stateAt,termsAt:termsAt,ix:ix};
+window.GOT={BIO:BIO,FACTION_PROFILES:FACTION_PROFILES,MAP_REGIONS:MAP_REGIONS,MAP_MARKERS:MAP_MARKERS,factionProfileAt:factionProfileAt,bioAt:bioAt,termById:termById,PORTRAITS:PORTRAITS,PORTRAIT_CREDITS:PORTRAIT_CREDITS,portraitAt:portraitAt,avatarInfo:avatarInfo,creditsAt:creditsAt,AV_LOOKS:AV_LOOKS,lookAt:lookAt,avatarSVG:avatarSVG,avatarURI:avatarURI,NAME_NOTES:NAME_NOTES,notesAt:notesAt,HOUSES:HOUSES,CHARS:CHARS,RAW_SECONDARY:(typeof RAW_SECONDARY!=='undefined'?RAW_SECONDARY:[]),RELS:RELS,EPS:EPS,TERMS:TERMS,TERM_CATS:TERM_CATS,stateAt:stateAt,termsAt:termsAt,ix:ix};
 var $=function(id){return document.getElementById(id);};
 var selS=$('selS'),selE=$('selE'),houseBar=$('housebar'),housesEl=$('houses'),egoEl=$('ego');
 var cur=[1,1],S=null,selected=null,focusTimer=null,curHouse=null,HKEY='gotmap.house.v1';
@@ -993,12 +1005,22 @@ function renderHouse(){
  var html='';
  shownHouses().forEach(function(h){
   var members=S.list.filter(function(o){return o.house===h.id;});
-  html+='<section class="house" id="house-'+h.id+'" data-h="'+h.id+'"><div class="hhead">'+sigilSVG(h,'')+'<div><h2>'+esc(h.zh)+'<small>'+esc(h.en)+'</small></h2><div class="hsub">'+esc(h.sub)+'・家徽：'+esc(h.sig)+'・'+members.length+' 人</div>'+noteHTML(notesAt(cur,'house',h.id))+'</div></div>'+profileHTML(h)+'<div class="col" data-h="'+h.id+'"><svg class="arcs"></svg>';
+  var secMembers=S.list.filter(function(o){return o.house!==h.id&&o.secondary.indexOf(h.id)>=0;});
+  html+='<section class="house" id="house-'+h.id+'" data-h="'+h.id+'"><div class="hhead">'+sigilSVG(h,'')+'<div><h2>'+esc(h.zh)+'<small>'+esc(h.en)+'</small></h2><div class="hsub">'+esc(h.sub)+'・家徽：'+esc(h.sig)+'・'+members.length+' 人'+(secMembers.length?'（另兼屬 '+secMembers.length+' 人）':'')+'</div>'+noteHTML(notesAt(cur,'house',h.id))+'</div></div>'+profileHTML(h)+'<div class="col" data-h="'+h.id+'"><svg class="arcs"></svg>';
   members.forEach(function(o){
    var n=relsOf(o.id).length;
    html+='<button class="node'+(o.dead?' dead':'')+'" id="n-'+o.id+'" data-id="'+o.id+'">'+avHTML(o)+'<span class="nt"><span class="nm">'+esc(o.c.zh)+'</span><span class="en">'+esc(o.c.en)+'</span><span class="role">'+esc(o.role)+'</span></span><span class="cnt">關係 '+n+' ›</span></button>';
   });
-  html+='</div></section>';
+  html+='</div>';
+  if(secMembers.length){
+   html+='<div class="sechead">兼屬成員（主歸屬在其他勢力）</div><div class="col seccol" data-h="'+h.id+'">';
+   secMembers.forEach(function(o){
+    var n=relsOf(o.id).length;
+    html+='<button class="node sec'+(o.dead?' dead':'')+'" data-id="'+o.id+'">'+avHTML(o)+'<span class="nt"><span class="nm">'+esc(o.c.zh)+'<span class="secbadge">兼屬・主歸'+esc(HMAP[o.house].zh)+'</span></span><span class="en">'+esc(o.c.en)+'</span><span class="role">'+esc(o.role)+'</span></span><span class="cnt">關係 '+n+' ›</span></button>';
+   });
+   html+='</div>';
+  }
+  html+='</section>';
  });
  housesEl.innerHTML=html;
  markActive();
@@ -1059,7 +1081,7 @@ function renderEgo(id,scrollTop){
  rows.sort(function(a,b){return TYPE_ORDER[a.type]-TYPE_ORDER[b.type]||a.rels[0].i-b.rels[0].i;});
  var n=rows.length,ntypes={};rows.forEach(function(r){ntypes[r.type]=1;});var L=n?(26+Object.keys(ntypes).length*EGO_STEP):0;
  var html='<div class="ego-top">'+backBtnHTML()+'<button class="back" id="egoBack">'+(isDesk()?'✕ 關閉':'‹ 返回全圖')+'</button><span class="t">以此人為中心・點其他人可換中心</span></div>';
- html+='<div class="ego-center'+(o.dead?' dead':'')+'" id="egoC">'+avHTML(o)+'<div><div class="nm">'+esc(c.zh)+'</div><div class="en">'+esc(c.en)+'</div>'+noteHTML(notesAt(cur,'char',o.id))+'<div class="meta">'+esc(h.zh)+'・'+status+'</div><div class="role">'+esc(o.role)+'</div></div></div>';
+ html+='<div class="ego-center'+(o.dead?' dead':'')+'" id="egoC">'+avHTML(o)+'<div><div class="nm">'+esc(c.zh)+'</div><div class="en">'+esc(c.en)+'</div>'+noteHTML(notesAt(cur,'char',o.id))+'<div class="meta">'+esc(h.zh)+(o.secondary.length?'（兼屬'+o.secondary.map(function(s){return esc(HMAP[s].zh);}).join('、')+'）':'')+'・'+status+'</div><div class="role">'+esc(o.role)+'</div></div></div>';
  html+='<div class="ego-net" id="egoNet" style="--L:'+L+'px"><svg id="egoSvg"></svg>';
  if(!n)html+='<div class="empty">目前進度下，這個人物還沒有已揭露的關係。</div>';
  var lastType=null;
