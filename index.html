@@ -553,6 +553,17 @@ html.map-open,body.map-open{overscroll-behavior-x:none}
 .map-marker.sel .pin{stroke-width:3}
 .map-chip .sw{border:1px solid rgba(36,23,8,.35)}
 .map-chip .sw.split{border-radius:50%;background:linear-gradient(90deg,#476b8a 50%,#b3122e 50%)}
+/* ===== v15 readable map labels =====
+   SVG font-size is in viewBox units: on a phone the map renders ~330 CSS px
+   wide, so the west view (540 units) shrinks 22 units to ~13 CSS px and the
+   full view (1000 units) to ~7 CSS px — changing font family alone could not
+   fix that. scaleMapLabels() counter-scales label font-size/stroke so region
+   names render at a constant, readable CSS px size at any zoom; the values
+   below are only pre-JS fallbacks. Halo is thinner and weight 700 (800 +
+   thick halo muddied glyphs at small sizes), letter-spacing tightened. */
+.map-rlabel{font-size:28px;font-weight:700;letter-spacing:.02em;stroke-width:2.2}
+.map-mlabel{font-size:20px;font-weight:700;letter-spacing:0;stroke-width:2}
+.map-mlabel.major{font-size:21px}
 .map-badge{cursor:pointer}
 .map-badge .ring{fill:none;stroke:#fff8e6;stroke-width:2.6}
 .map-contested-note{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:2px 12px 2px 6px;border-radius:22px;border:1.5px dashed var(--hline);color:var(--hink);font-size:14px;white-space:nowrap}
@@ -3827,7 +3838,7 @@ var MAP_REGIONS=[
   [5,8,'whitewalkers','free','艱難堡一役後，塞外大半落入亡者大軍之手，自由民南逃求生。'],
   [7,7,'whitewalkers',null,'長城被攻破，亡者大軍南下，塞外再無活人勢力。'],
   [8,3,'free',null,'臨冬城之戰後亡者大軍覆滅，塞外重歸自由民。']]},
- {id:'north',zh:'北境',en:'The North',label:[295,245],path:'M150 152 L446 152 L462 205 L438 258 L452 300 L442 322 L362 346 L300 336 L252 332 L210 318 L176 302 L158 252 L140 205 Z',control:[
+ {id:'north',zh:'北境',en:'The North',label:[262,260],path:'M150 152 L446 152 L462 205 L438 258 L452 300 L442 322 L362 346 L300 336 L252 332 L210 318 L176 302 L158 252 L140 205 Z',control:[
   [1,1,'stark',null,'史塔克家世居臨冬城，守護北境。'],
   [1,10,'stark',null,'羅柏被擁立為北境之王，北境與鐵王座決裂。'],
   [2,6,'greyjoy','stark','席恩攻下臨冬城，鐵民佔據北境多處據點，北境軍主力仍在南方。'],
@@ -3863,7 +3874,7 @@ var MAP_REGIONS=[
   [7,3,'targaryen','lannister','無垢者攻下凱岩城，但蘭尼斯特主力已轉往河灣地。'],
   [7,4,'lannister',null,'丹妮莉絲的軍隊撤離，凱岩城回到蘭尼斯特家手中。'],
   [8,6,'lannister',null,'西境仍歸蘭尼斯特家，提利昂出任首相。']]},
- {id:'crown',zh:'王領',en:'The Crownlands',label:[445,495],path:'M302 462 L422 456 L430 438 L456 402 L486 414 L522 432 L546 502 L512 528 L482 546 L382 542 L312 546 Z',control:[
+ {id:'crown',zh:'王領',en:'The Crownlands',label:[430,502],path:'M302 462 L422 456 L430 438 L456 402 L486 414 L522 432 L546 502 L512 528 L482 546 L382 542 L312 546 Z',control:[
   [1,1,'baratheon',null,'勞勃國王坐鎮君臨，拜拉席恩王朝統治七國。'],
   [1,7,'lannister','baratheon','勞勃死後喬佛里繼位，實權落入蘭尼斯特家，史坦尼斯與藍禮各自稱王。'],
   [2,9,'lannister',null,'黑水河之役擊退史坦尼斯，君臨守住了。'],
@@ -3872,14 +3883,14 @@ var MAP_REGIONS=[
   [7,1,'lannister','targaryen','丹妮莉絲登陸龍石島，王領出現兩個政權對峙。'],
   [8,5,'targaryen',null,'君臨被攻陷焚燒，瑟曦政權覆滅。'],
   [8,6,'court',null,'布蘭被推舉為六國之王，君臨開始重建。']]},
- {id:'reach',zh:'河灣地',en:'The Reach',label:[275,615],path:'M142 542 L178 560 L232 576 L268 562 L312 546 L382 542 L402 622 L368 664 L342 686 L262 690 L212 682 L172 648 L152 622 L138 578 Z',control:[
+ {id:'reach',zh:'河灣地',en:'The Reach',label:[302,642],path:'M142 542 L178 560 L232 576 L268 562 L312 546 L382 542 L402 622 L368 664 L342 686 L262 690 L212 682 L172 648 L152 622 L138 578 Z',control:[
   [1,1,'tyrell',null,'提利爾家統治河灣地，高庭富庶，是七國糧倉。'],
   [2,1,'baratheon','tyrell','提利爾家與藍禮結盟，河灣地支持藍禮稱王。'],
   [2,5,'tyrell','lannister','藍禮死後提利爾家轉與蘭尼斯特家結盟。'],
   [6,10,'targaryen','lannister','奧蓮娜夫人與丹妮莉絲結盟，河灣地倒向龍女王。'],
   [7,3,'lannister',null,'詹姆率軍攻下高庭，提利爾家覆滅，河灣地落入蘭尼斯特家。'],
   [8,6,'court',null,'波隆受封高庭公爵，河灣地歸新王統治。']]},
- {id:'storm',zh:'風暴地',en:'The Stormlands',label:[475,595],path:'M382 542 L482 546 L512 528 L546 502 L562 592 L532 632 L502 656 L452 640 L402 622 Z',control:[
+ {id:'storm',zh:'風暴地',en:'The Stormlands',label:[452,622],path:'M382 542 L482 546 L512 528 L546 502 L562 592 L532 632 L502 656 L452 640 L402 622 Z',control:[
   [1,1,'baratheon',null,'拜拉席恩家祖地風息堡，藍禮代管風暴地。'],
   [2,1,'baratheon',null,'藍禮自立為王，風暴地與河灣地聯軍北上。'],
   [2,5,'baratheon','lannister','藍禮死後風暴地諸侯多轉投史坦尼斯。'],
@@ -3896,7 +3907,7 @@ var MAP_REGIONS=[
  {id:'essosfree',zh:'自由城邦',en:'Free Cities',label:[745,180],path:'M640 92 L700 66 L742 58 L800 70 L848 84 L858 128 L872 168 L838 212 L806 238 L688 246 L652 214 L628 176 L626 128 Z',control:[
   [1,1,'essos',null,'潘托斯、布拉佛斯等自由城邦各自為政，鐵金庫的影響力遍及已知世界。'],
   [5,2,'essos','faceless','布拉佛斯的黑白之院是無面者的據點。']]},
- {id:'dothrakisea',zh:'多斯拉克海',en:'Dothraki Sea',label:[790,360],path:'M688 246 L806 238 L856 266 L900 300 L906 368 L916 430 L868 468 L820 492 L748 474 L700 452 L668 396 L652 348 Z',control:[
+ {id:'dothrakisea',zh:'多斯拉克海',en:'Dothraki Sea',label:[762,398],path:'M688 246 L806 238 L856 266 L900 300 L906 368 L916 430 L868 468 L820 492 L748 474 L700 452 L668 396 L652 348 Z',control:[
   [1,1,'dothraki',null,'多斯拉克卡拉薩在草原上游牧劫掠，維斯·多斯拉克是其聖城。'],
   [1,10,'dothraki',null,'卓戈死後卡拉薩分裂，丹妮莉絲只剩少數追隨者。'],
   [6,6,'targaryen','dothraki','丹妮莉絲在維斯·多斯拉克收服所有卡拉薩，成為草原的卡麗熙。'],
@@ -3907,7 +3918,7 @@ var MAP_REGIONS=[
   [4,4,'targaryen','essos','彌林被攻下，丹妮莉絲在此稱王，奴隸主暗中反抗。'],
   [6,9,'targaryen',null,'彌林之戰擊退奴隸主聯軍，奴隸灣暫告安定。'],
   [6,10,'targaryen','essos','丹妮莉絲西征，達里奧留守彌林，奴隸灣改名龍之灣。']]},
- {id:'qarth',zh:'魁爾斯',en:'Qarth',label:[905,720],path:'M748 652 L812 656 L884 660 L920 606 L952 540 L980 640 L956 712 L930 748 L856 752 L800 752 Z',control:[
+ {id:'qarth',zh:'魁爾斯',en:'Qarth',label:[878,738],path:'M748 652 L812 656 L884 660 L920 606 L952 540 L980 640 L956 712 L930 748 L856 752 L800 752 Z',control:[
   [1,1,'essos',null,'魁爾斯是東方貿易樞紐，由十三巨子統治。'],
   [2,10,'essos',null,'丹妮莉絲離開魁爾斯，十三巨子在政變中覆滅，城邦易主。']]}
 ];
@@ -4546,6 +4557,15 @@ window.GOT.navStack=function(){return navStack.slice();};window.GOT.linkifyBio=l
 var mapOpen=false,mapSel=null,mapSeat=null,mapHi=null,mapDim=false,mapVB=[70,0,540,790];
 var MAP_VIEWS={west:[70,0,540,790],essos:[590,0,410,790],all:[0,0,1000,790]};
 function mapControlAt(r,cur){var c=ix(cur),seg=null;r.control.forEach(function(x){if(ix([x[0],x[1]])<=c)seg=x;});return seg;}
+/* Pan/zoom bounds: map content is the 1000x790 rect. The viewBox is clamped
+   so content always covers the viewport — no dragging off into empty space.
+   Zooming out stops at the level where the map exactly fits (height 790),
+   and at that level the axis that fits is locked/centered. */
+function clampMapVB(vb){var aspect=vb[2]/vb[3];
+ var w=Math.min(790*aspect,Math.max(180,vb[2])),h=w/aspect;
+ var x=w>=1000?(1000-w)/2:Math.min(1000-w,Math.max(0,vb[0]));
+ var y=h>=790?(790-h)/2:Math.min(790-h,Math.max(0,vb[1]));
+ return [x,y,w,h];}
 var MAP_COLORS={stark:'#476b8a',lannister:'#b3122e',baratheon:'#e0a800',targaryen:'#211d24',arryn:'#3d8fd1',tully:'#1f4e9c',greyjoy:'#574a08',martell:'#e06a00',tyrell:'#2e7d32',bolton:'#d96a7e',frey:'#9aa7b8',nw:'#16324a',free:'#cfe3ea',court:'#5b3a8a',unaligned:'#8d8d8d',brotherhood:'#7a4a21',faith:'#e8dcc0',rhl:'#d63c14',faceless:'#5a5a60',citadel:'#2f6f6a',dothraki:'#b8860b',essos:'#9c4a2f',oldgods:'#4a7a3a',whitewalkers:'#35b6d9'};
 function mapFill(fid){return MAP_COLORS[fid]||'#8d8d8d';}
 function lumOf(hex){var c=hexRgb(hex).map(function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return .2126*c[0]+.7152*c[1]+.0722*c[2];}
@@ -4562,7 +4582,7 @@ function renderMap(){
   var out='<path class="map-region'+(mapSel===r.id?' sel':'')+'" data-region="'+r.id+'" d="'+r.path+'" fill="'+mapFill(s[2])+'"'+dim+'><title>'+esc(r.zh)+'</title></path>';
 
   return out;}).join('');
- var labels=MAP_REGIONS.map(function(r){if(!segs[r.id])return '';var ink=mapLabelInk(segs[r.id][2]);return '<text class="map-rlabel" fill="'+ink+'" stroke="'+(ink==='#ffffff'?'rgba(20,12,4,.85)':'rgba(255,250,235,.9)')+'" stroke-width="3" x="'+r.label[0]+'" y="'+r.label[1]+'">'+esc(r.zh)+'</text>';}).join('');
+ var labels=MAP_REGIONS.map(function(r){if(!segs[r.id])return '';var ink=mapLabelInk(segs[r.id][2]);return '<text class="map-rlabel" data-rid="'+r.id+'" fill="'+ink+'" stroke="'+(ink==='#ffffff'?'rgba(20,12,4,.55)':'rgba(255,250,235,.75)')+'" x="'+r.label[0]+'" y="'+r.label[1]+'">'+esc(r.zh)+'</text>';}).join('');
 
  var BADGE_OFF={beyond:[78,-4],north:[-84,20],iron:[64,34],river:[-96,-36],vale:[66,-40],west:[40,-50],crown:[-92,32],reach:[88,28],storm:[-52,-20],dorne:[88,-26],essosfree:[90,22],dothrakisea:[90,26],slavers:[90,-30],qarth:[-74,-32]};
  var badges=MAP_REGIONS.map(function(r){var s=segs[r.id];if(!s||!s[3])return '';
@@ -4580,7 +4600,7 @@ function renderMap(){
    +'<circle class="hit" cx="'+m[1]+'" cy="'+m[2]+'" r="21"/>'
    +'<circle class="pin" cx="'+m[1]+'" cy="'+m[2]+'" r="'+(sel?13.5:11.5)+'" fill="'+mapFill(m[5])+'"/>'
    +'<path class="glyph" d="'+glyph+'"/>'
-   +'<text class="map-mlabel'+(major?' major':'')+'" text-anchor="'+m[6]+'" x="'+(m[1]+m[7])+'" y="'+(m[2]+m[8])+'">'+esc(m[0])+'</text></g>';}).join('');
+   +'<text class="map-mlabel'+(major?' major':'')+'" data-major="'+(major?1:0)+'" text-anchor="'+m[6]+'" x="'+(m[1]+m[7])+'" y="'+(m[2]+m[8])+'">'+esc(m[0])+'</text></g>';}).join('');
  var legend=HOUSES.filter(function(h){return facs[h.id];}).map(function(h){
   return '<button type="button" class="map-chip" data-mapfac="'+h.id+'" aria-pressed="'+(mapHi===h.id)+'"><span class="sw" style="background:'+mapFill(h.id)+'"></span>'+esc(h.zh)+'</button>';}).join('');
  var info='';
@@ -4606,8 +4626,30 @@ function renderMap(){
   +labels+badges+markers+'</svg>'
   +'<div class="map-legend" aria-label="目前控制領地的勢力">'+legend+(MAP_REGIONS.some(function(r){return segs[r.id]&&segs[r.id][3];})?'<span class="map-contested-note"><span class="sw split" style="width:20px;height:20px;flex:none"></span>爭奪／佔領中</span>':'')+'</div>'+info
   +'<div class="map-note">地圖為手繪簡化示意，形狀與距離不精確；控制權以區域為單位簡化，雙色徽章＝爭奪／佔領（左半控制方、右半爭奪方）。拖曳可平移，雙指或＋／－縮放。</div></section>';
- bindMapPan();
+ bindMapPan();scaleMapLabels();
 }
+/* Counter-scale map labels to a constant on-screen size. Target CSS px is
+   chosen by viewBox width (zoom level): default west/essos views get 17px
+   region names / 12.5px major seats; the full view (1000 units in ~330px)
+   gets 13px region names and hides seat labels + the tiny 鐵群島 label to
+   avoid collisions — they reappear on zoom. Larger screens scale targets up
+   modestly so labels stay proportional to the bigger map. */
+var mapLabelRaf=0;
+function scaleMapLabels(){var svg=$('mapSvg');if(!svg)return;var w=svg.clientWidth;if(!w)return;
+ var vbw=mapVB[2],scale=w/vbw,big=Math.min(1.6,Math.max(1,w/390));
+ var rPx=(vbw<=600?17:vbw<=820?15:13)*big;
+ var sPx=(vbw<=600?12.5:vbw<=820?11.5:10.5)*big;
+ var rU=rPx/scale,sU=sPx/scale,mU=sU*0.92;
+ svg.querySelectorAll('.map-rlabel').forEach(function(t){
+  t.style.display=(vbw>820&&t.getAttribute('data-rid')==='iron')?'none':'';
+  t.style.fontSize=rU.toFixed(1)+'px';t.style.strokeWidth=(rU*0.1).toFixed(2);});
+ svg.querySelectorAll('.map-mlabel').forEach(function(t){var major=t.getAttribute('data-major')==='1';
+  t.style.display=(vbw>820||(!major&&vbw>720))?'none':'';
+  var u=major?sU:mU;t.style.fontSize=u.toFixed(1)+'px';t.style.strokeWidth=(u*0.1).toFixed(2);});
+ svg.querySelectorAll('.map-sealabel').forEach(function(t){t.style.fontSize=(11*big/scale).toFixed(1)+'px';});
+}
+function scheduleScaleMapLabels(){if(mapLabelRaf)return;mapLabelRaf=requestAnimationFrame(function(){mapLabelRaf=0;scaleMapLabels();});}
+window.addEventListener('resize',function(){if(mapOpen)scheduleScaleMapLabels();});
 function bindMapPan(){var svg=$('mapSvg');if(!svg)return;
  var pts={},drag=null,pinch=null,movedAt=0,tapInfo=null;
  function ptList(){return Object.keys(pts).map(function(k){return pts[k];});}
@@ -4635,14 +4677,14 @@ function bindMapPan(){var svg=$('mapSvg');if(!svg)return;
    var w=Math.min(1100,Math.max(180,pinch.vb[2]*(pinch.d/Math.max(d,1)))),h=w*pinch.vb[3]/pinch.vb[2];
    var fx=(pinch.cx-r.left)/r.width,fy=(pinch.cy-r.top)/r.height;
    var mx=pinch.vb[0]+fx*pinch.vb[2],my=pinch.vb[1]+fy*pinch.vb[3];
-   mapVB=[mx-((cx-r.left)/r.width)*w,my-((cy-r.top)/r.height)*h,w,h];
-   svg.setAttribute('viewBox',mapVB.join(' '));return;
+   mapVB=clampMapVB([mx-((cx-r.left)/r.width)*w,my-((cy-r.top)/r.height)*h,w,h]);
+   svg.setAttribute('viewBox',mapVB.join(' '));scheduleScaleMapLabels();return;
   }
   if(!drag)return;
   var dx=(e.clientX-drag.x)/r.width*drag.vb[2],dy=(e.clientY-drag.y)/r.height*drag.vb[3];
   if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>6){if(!drag.moved){try{svg.setPointerCapture(e.pointerId);}catch(err){}}drag.moved=true;movedAt=Date.now();}
   if(drag.moved)e.preventDefault();
-  mapVB=[drag.vb[0]-dx,drag.vb[1]-dy,drag.vb[2],drag.vb[3]];svg.setAttribute('viewBox',mapVB.join(' '));
+  mapVB=clampMapVB([drag.vb[0]-dx,drag.vb[1]-dy,drag.vb[2],drag.vb[3]]);svg.setAttribute('viewBox',mapVB.join(' '));
  });
  function endPt(e){
   var wasTap=e.type==='pointerup'&&drag&&!drag.moved&&!pinch&&tapInfo;
@@ -4680,7 +4722,7 @@ housesEl.addEventListener('click',function(e){
  var mf=e.target.closest('[data-mapfac]');if(mf){var f=mf.getAttribute('data-mapfac');mapHi=mapHi===f?null:f;renderMap();return;}
  var mh=e.target.closest('[data-maphouse]');if(mh){goView('house',mh.getAttribute('data-maphouse'));return;}
  var mv=e.target.closest('[data-mapview]');if(mv){mapVB=MAP_VIEWS[mv.getAttribute('data-mapview')].slice();renderMap();return;}
- var mz=e.target.closest('[data-mapzoom]');if(mz){var k=mz.getAttribute('data-mapzoom')==='in'?0.72:1.38,cx=mapVB[0]+mapVB[2]/2,cy=mapVB[1]+mapVB[3]/2,w=Math.min(1100,Math.max(180,mapVB[2]*k)),h=w*mapVB[3]/mapVB[2];mapVB=[cx-w/2,cy-h/2,w,h];renderMap();return;}
+ var mz=e.target.closest('[data-mapzoom]');if(mz){var k=mz.getAttribute('data-mapzoom')==='in'?0.72:1.38,cx=mapVB[0]+mapVB[2]/2,cy=mapVB[1]+mapVB[3]/2,w=mapVB[2]*k,h=w*mapVB[3]/mapVB[2];mapVB=clampMapVB([cx-w/2,cy-h/2,w,h]);renderMap();return;}
  if(e.target.closest('[data-mapdim]')){mapDim=!mapDim;renderMap();return;}
  if(e.target.closest('[data-mapclose]')){navStack=[];curView=null;setMap(false);return;}
  var n=e.target.closest('.node');if(!n)return;goView('char',n.getAttribute('data-id'));});

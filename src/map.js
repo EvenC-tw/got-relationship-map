@@ -10,7 +10,7 @@ var MAP_REGIONS=[
   [5,8,'whitewalkers','free','艱難堡一役後，塞外大半落入亡者大軍之手，自由民南逃求生。'],
   [7,7,'whitewalkers',null,'長城被攻破，亡者大軍南下，塞外再無活人勢力。'],
   [8,3,'free',null,'臨冬城之戰後亡者大軍覆滅，塞外重歸自由民。']]},
- {id:'north',zh:'北境',en:'The North',label:[295,245],path:'M150 152 L446 152 L462 205 L438 258 L452 300 L442 322 L362 346 L300 336 L252 332 L210 318 L176 302 L158 252 L140 205 Z',control:[
+ {id:'north',zh:'北境',en:'The North',label:[262,260],path:'M150 152 L446 152 L462 205 L438 258 L452 300 L442 322 L362 346 L300 336 L252 332 L210 318 L176 302 L158 252 L140 205 Z',control:[
   [1,1,'stark',null,'史塔克家世居臨冬城，守護北境。'],
   [1,10,'stark',null,'羅柏被擁立為北境之王，北境與鐵王座決裂。'],
   [2,6,'greyjoy','stark','席恩攻下臨冬城，鐵民佔據北境多處據點，北境軍主力仍在南方。'],
@@ -46,7 +46,7 @@ var MAP_REGIONS=[
   [7,3,'targaryen','lannister','無垢者攻下凱岩城，但蘭尼斯特主力已轉往河灣地。'],
   [7,4,'lannister',null,'丹妮莉絲的軍隊撤離，凱岩城回到蘭尼斯特家手中。'],
   [8,6,'lannister',null,'西境仍歸蘭尼斯特家，提利昂出任首相。']]},
- {id:'crown',zh:'王領',en:'The Crownlands',label:[445,495],path:'M302 462 L422 456 L430 438 L456 402 L486 414 L522 432 L546 502 L512 528 L482 546 L382 542 L312 546 Z',control:[
+ {id:'crown',zh:'王領',en:'The Crownlands',label:[430,502],path:'M302 462 L422 456 L430 438 L456 402 L486 414 L522 432 L546 502 L512 528 L482 546 L382 542 L312 546 Z',control:[
   [1,1,'baratheon',null,'勞勃國王坐鎮君臨，拜拉席恩王朝統治七國。'],
   [1,7,'lannister','baratheon','勞勃死後喬佛里繼位，實權落入蘭尼斯特家，史坦尼斯與藍禮各自稱王。'],
   [2,9,'lannister',null,'黑水河之役擊退史坦尼斯，君臨守住了。'],
@@ -55,14 +55,14 @@ var MAP_REGIONS=[
   [7,1,'lannister','targaryen','丹妮莉絲登陸龍石島，王領出現兩個政權對峙。'],
   [8,5,'targaryen',null,'君臨被攻陷焚燒，瑟曦政權覆滅。'],
   [8,6,'court',null,'布蘭被推舉為六國之王，君臨開始重建。']]},
- {id:'reach',zh:'河灣地',en:'The Reach',label:[275,615],path:'M142 542 L178 560 L232 576 L268 562 L312 546 L382 542 L402 622 L368 664 L342 686 L262 690 L212 682 L172 648 L152 622 L138 578 Z',control:[
+ {id:'reach',zh:'河灣地',en:'The Reach',label:[302,642],path:'M142 542 L178 560 L232 576 L268 562 L312 546 L382 542 L402 622 L368 664 L342 686 L262 690 L212 682 L172 648 L152 622 L138 578 Z',control:[
   [1,1,'tyrell',null,'提利爾家統治河灣地，高庭富庶，是七國糧倉。'],
   [2,1,'baratheon','tyrell','提利爾家與藍禮結盟，河灣地支持藍禮稱王。'],
   [2,5,'tyrell','lannister','藍禮死後提利爾家轉與蘭尼斯特家結盟。'],
   [6,10,'targaryen','lannister','奧蓮娜夫人與丹妮莉絲結盟，河灣地倒向龍女王。'],
   [7,3,'lannister',null,'詹姆率軍攻下高庭，提利爾家覆滅，河灣地落入蘭尼斯特家。'],
   [8,6,'court',null,'波隆受封高庭公爵，河灣地歸新王統治。']]},
- {id:'storm',zh:'風暴地',en:'The Stormlands',label:[475,595],path:'M382 542 L482 546 L512 528 L546 502 L562 592 L532 632 L502 656 L452 640 L402 622 Z',control:[
+ {id:'storm',zh:'風暴地',en:'The Stormlands',label:[452,622],path:'M382 542 L482 546 L512 528 L546 502 L562 592 L532 632 L502 656 L452 640 L402 622 Z',control:[
   [1,1,'baratheon',null,'拜拉席恩家祖地風息堡，藍禮代管風暴地。'],
   [2,1,'baratheon',null,'藍禮自立為王，風暴地與河灣地聯軍北上。'],
   [2,5,'baratheon','lannister','藍禮死後風暴地諸侯多轉投史坦尼斯。'],
@@ -79,7 +79,7 @@ var MAP_REGIONS=[
  {id:'essosfree',zh:'自由城邦',en:'Free Cities',label:[745,180],path:'M640 92 L700 66 L742 58 L800 70 L848 84 L858 128 L872 168 L838 212 L806 238 L688 246 L652 214 L628 176 L626 128 Z',control:[
   [1,1,'essos',null,'潘托斯、布拉佛斯等自由城邦各自為政，鐵金庫的影響力遍及已知世界。'],
   [5,2,'essos','faceless','布拉佛斯的黑白之院是無面者的據點。']]},
- {id:'dothrakisea',zh:'多斯拉克海',en:'Dothraki Sea',label:[790,360],path:'M688 246 L806 238 L856 266 L900 300 L906 368 L916 430 L868 468 L820 492 L748 474 L700 452 L668 396 L652 348 Z',control:[
+ {id:'dothrakisea',zh:'多斯拉克海',en:'Dothraki Sea',label:[762,398],path:'M688 246 L806 238 L856 266 L900 300 L906 368 L916 430 L868 468 L820 492 L748 474 L700 452 L668 396 L652 348 Z',control:[
   [1,1,'dothraki',null,'多斯拉克卡拉薩在草原上游牧劫掠，維斯·多斯拉克是其聖城。'],
   [1,10,'dothraki',null,'卓戈死後卡拉薩分裂，丹妮莉絲只剩少數追隨者。'],
   [6,6,'targaryen','dothraki','丹妮莉絲在維斯·多斯拉克收服所有卡拉薩，成為草原的卡麗熙。'],
@@ -90,7 +90,7 @@ var MAP_REGIONS=[
   [4,4,'targaryen','essos','彌林被攻下，丹妮莉絲在此稱王，奴隸主暗中反抗。'],
   [6,9,'targaryen',null,'彌林之戰擊退奴隸主聯軍，奴隸灣暫告安定。'],
   [6,10,'targaryen','essos','丹妮莉絲西征，達里奧留守彌林，奴隸灣改名龍之灣。']]},
- {id:'qarth',zh:'魁爾斯',en:'Qarth',label:[905,720],path:'M748 652 L812 656 L884 660 L920 606 L952 540 L980 640 L956 712 L930 748 L856 752 L800 752 Z',control:[
+ {id:'qarth',zh:'魁爾斯',en:'Qarth',label:[878,738],path:'M748 652 L812 656 L884 660 L920 606 L952 540 L980 640 L956 712 L930 748 L856 752 L800 752 Z',control:[
   [1,1,'essos',null,'魁爾斯是東方貿易樞紐，由十三巨子統治。'],
   [2,10,'essos',null,'丹妮莉絲離開魁爾斯，十三巨子在政變中覆滅，城邦易主。']]}
 ];

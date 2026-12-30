@@ -553,6 +553,17 @@ html.map-open,body.map-open{overscroll-behavior-x:none}
 .map-marker.sel .pin{stroke-width:3}
 .map-chip .sw{border:1px solid rgba(36,23,8,.35)}
 .map-chip .sw.split{border-radius:50%;background:linear-gradient(90deg,#476b8a 50%,#b3122e 50%)}
+/* ===== v15 readable map labels =====
+   SVG font-size is in viewBox units: on a phone the map renders ~330 CSS px
+   wide, so the west view (540 units) shrinks 22 units to ~13 CSS px and the
+   full view (1000 units) to ~7 CSS px — changing font family alone could not
+   fix that. scaleMapLabels() counter-scales label font-size/stroke so region
+   names render at a constant, readable CSS px size at any zoom; the values
+   below are only pre-JS fallbacks. Halo is thinner and weight 700 (800 +
+   thick halo muddied glyphs at small sizes), letter-spacing tightened. */
+.map-rlabel{font-size:28px;font-weight:700;letter-spacing:.02em;stroke-width:2.2}
+.map-mlabel{font-size:20px;font-weight:700;letter-spacing:0;stroke-width:2}
+.map-mlabel.major{font-size:21px}
 .map-badge{cursor:pointer}
 .map-badge .ring{fill:none;stroke:#fff8e6;stroke-width:2.6}
 .map-contested-note{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:2px 12px 2px 6px;border-radius:22px;border:1.5px dashed var(--hline);color:var(--hink);font-size:14px;white-space:nowrap}
@@ -1198,6 +1209,15 @@ window.GOT.navStack=function(){return navStack.slice();};window.GOT.linkifyBio=l
 var mapOpen=false,mapSel=null,mapSeat=null,mapHi=null,mapDim=false,mapVB=[70,0,540,790];
 var MAP_VIEWS={west:[70,0,540,790],essos:[590,0,410,790],all:[0,0,1000,790]};
 function mapControlAt(r,cur){var c=ix(cur),seg=null;r.control.forEach(function(x){if(ix([x[0],x[1]])<=c)seg=x;});return seg;}
+/* Pan/zoom bounds: map content is the 1000x790 rect. The viewBox is clamped
+   so content always covers the viewport — no dragging off into empty space.
+   Zooming out stops at the level where the map exactly fits (height 790),
+   and at that level the axis that fits is locked/centered. */
+function clampMapVB(vb){var aspect=vb[2]/vb[3];
+ var w=Math.min(790*aspect,Math.max(180,vb[2])),h=w/aspect;
+ var x=w>=1000?(1000-w)/2:Math.min(1000-w,Math.max(0,vb[0]));
+ var y=h>=790?(790-h)/2:Math.min(790-h,Math.max(0,vb[1]));
+ return [x,y,w,h];}
 var MAP_COLORS={stark:'#476b8a',lannister:'#b3122e',baratheon:'#e0a800',targaryen:'#211d24',arryn:'#3d8fd1',tully:'#1f4e9c',greyjoy:'#574a08',martell:'#e06a00',tyrell:'#2e7d32',bolton:'#d96a7e',frey:'#9aa7b8',nw:'#16324a',free:'#cfe3ea',court:'#5b3a8a',unaligned:'#8d8d8d',brotherhood:'#7a4a21',faith:'#e8dcc0',rhl:'#d63c14',faceless:'#5a5a60',citadel:'#2f6f6a',dothraki:'#b8860b',essos:'#9c4a2f',oldgods:'#4a7a3a',whitewalkers:'#35b6d9'};
 function mapFill(fid){return MAP_COLORS[fid]||'#8d8d8d';}
 function lumOf(hex){var c=hexRgb(hex).map(function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return .2126*c[0]+.7152*c[1]+.0722*c[2];}
@@ -1214,7 +1234,7 @@ function renderMap(){
   var out='<path class="map-region'+(mapSel===r.id?' sel':'')+'" data-region="'+r.id+'" d="'+r.path+'" fill="'+mapFill(s[2])+'"'+dim+'><title>'+esc(r.zh)+'</title></path>';
 
   return out;}).join('');
- var labels=MAP_REGIONS.map(function(r){if(!segs[r.id])return '';var ink=mapLabelInk(segs[r.id][2]);return '<text class="map-rlabel" fill="'+ink+'" stroke="'+(ink==='#ffffff'?'rgba(20,12,4,.85)':'rgba(255,250,235,.9)')+'" stroke-width="3" x="'+r.label[0]+'" y="'+r.label[1]+'">'+esc(r.zh)+'</text>';}).join('');
+ var labels=MAP_REGIONS.map(function(r){if(!segs[r.id])return '';var ink=mapLabelInk(segs[r.id][2]);return '<text class="map-rlabel" data-rid="'+r.id+'" fill="'+ink+'" stroke="'+(ink==='#ffffff'?'rgba(20,12,4,.55)':'rgba(255,250,235,.75)')+'" x="'+r.label[0]+'" y="'+r.label[1]+'">'+esc(r.zh)+'</text>';}).join('');
 
  var BADGE_OFF={beyond:[78,-4],north:[-84,20],iron:[64,34],river:[-96,-36],vale:[66,-40],west:[40,-50],crown:[-92,32],reach:[88,28],storm:[-52,-20],dorne:[88,-26],essosfree:[90,22],dothrakisea:[90,26],slavers:[90,-30],qarth:[-74,-32]};
  var badges=MAP_REGIONS.map(function(r){var s=segs[r.id];if(!s||!s[3])return '';
@@ -1232,7 +1252,7 @@ function renderMap(){
    +'<circle class="hit" cx="'+m[1]+'" cy="'+m[2]+'" r="21"/>'
    +'<circle class="pin" cx="'+m[1]+'" cy="'+m[2]+'" r="'+(sel?13.5:11.5)+'" fill="'+mapFill(m[5])+'"/>'
    +'<path class="glyph" d="'+glyph+'"/>'
-   +'<text class="map-mlabel'+(major?' major':'')+'" text-anchor="'+m[6]+'" x="'+(m[1]+m[7])+'" y="'+(m[2]+m[8])+'">'+esc(m[0])+'</text></g>';}).join('');
+   +'<text class="map-mlabel'+(major?' major':'')+'" data-major="'+(major?1:0)+'" text-anchor="'+m[6]+'" x="'+(m[1]+m[7])+'" y="'+(m[2]+m[8])+'">'+esc(m[0])+'</text></g>';}).join('');
  var legend=HOUSES.filter(function(h){return facs[h.id];}).map(function(h){
   return '<button type="button" class="map-chip" data-mapfac="'+h.id+'" aria-pressed="'+(mapHi===h.id)+'"><span class="sw" style="background:'+mapFill(h.id)+'"></span>'+esc(h.zh)+'</button>';}).join('');
  var info='';
@@ -1258,8 +1278,30 @@ function renderMap(){
   +labels+badges+markers+'</svg>'
   +'<div class="map-legend" aria-label="目前控制領地的勢力">'+legend+(MAP_REGIONS.some(function(r){return segs[r.id]&&segs[r.id][3];})?'<span class="map-contested-note"><span class="sw split" style="width:20px;height:20px;flex:none"></span>爭奪／佔領中</span>':'')+'</div>'+info
   +'<div class="map-note">地圖為手繪簡化示意，形狀與距離不精確；控制權以區域為單位簡化，雙色徽章＝爭奪／佔領（左半控制方、右半爭奪方）。拖曳可平移，雙指或＋／－縮放。</div></section>';
- bindMapPan();
+ bindMapPan();scaleMapLabels();
 }
+/* Counter-scale map labels to a constant on-screen size. Target CSS px is
+   chosen by viewBox width (zoom level): default west/essos views get 17px
+   region names / 12.5px major seats; the full view (1000 units in ~330px)
+   gets 13px region names and hides seat labels + the tiny 鐵群島 label to
+   avoid collisions — they reappear on zoom. Larger screens scale targets up
+   modestly so labels stay proportional to the bigger map. */
+var mapLabelRaf=0;
+function scaleMapLabels(){var svg=$('mapSvg');if(!svg)return;var w=svg.clientWidth;if(!w)return;
+ var vbw=mapVB[2],scale=w/vbw,big=Math.min(1.6,Math.max(1,w/390));
+ var rPx=(vbw<=600?17:vbw<=820?15:13)*big;
+ var sPx=(vbw<=600?12.5:vbw<=820?11.5:10.5)*big;
+ var rU=rPx/scale,sU=sPx/scale,mU=sU*0.92;
+ svg.querySelectorAll('.map-rlabel').forEach(function(t){
+  t.style.display=(vbw>820&&t.getAttribute('data-rid')==='iron')?'none':'';
+  t.style.fontSize=rU.toFixed(1)+'px';t.style.strokeWidth=(rU*0.1).toFixed(2);});
+ svg.querySelectorAll('.map-mlabel').forEach(function(t){var major=t.getAttribute('data-major')==='1';
+  t.style.display=(vbw>820||(!major&&vbw>720))?'none':'';
+  var u=major?sU:mU;t.style.fontSize=u.toFixed(1)+'px';t.style.strokeWidth=(u*0.1).toFixed(2);});
+ svg.querySelectorAll('.map-sealabel').forEach(function(t){t.style.fontSize=(11*big/scale).toFixed(1)+'px';});
+}
+function scheduleScaleMapLabels(){if(mapLabelRaf)return;mapLabelRaf=requestAnimationFrame(function(){mapLabelRaf=0;scaleMapLabels();});}
+window.addEventListener('resize',function(){if(mapOpen)scheduleScaleMapLabels();});
 function bindMapPan(){var svg=$('mapSvg');if(!svg)return;
  var pts={},drag=null,pinch=null,movedAt=0,tapInfo=null;
  function ptList(){return Object.keys(pts).map(function(k){return pts[k];});}
@@ -1287,14 +1329,14 @@ function bindMapPan(){var svg=$('mapSvg');if(!svg)return;
    var w=Math.min(1100,Math.max(180,pinch.vb[2]*(pinch.d/Math.max(d,1)))),h=w*pinch.vb[3]/pinch.vb[2];
    var fx=(pinch.cx-r.left)/r.width,fy=(pinch.cy-r.top)/r.height;
    var mx=pinch.vb[0]+fx*pinch.vb[2],my=pinch.vb[1]+fy*pinch.vb[3];
-   mapVB=[mx-((cx-r.left)/r.width)*w,my-((cy-r.top)/r.height)*h,w,h];
-   svg.setAttribute('viewBox',mapVB.join(' '));return;
+   mapVB=clampMapVB([mx-((cx-r.left)/r.width)*w,my-((cy-r.top)/r.height)*h,w,h]);
+   svg.setAttribute('viewBox',mapVB.join(' '));scheduleScaleMapLabels();return;
   }
   if(!drag)return;
   var dx=(e.clientX-drag.x)/r.width*drag.vb[2],dy=(e.clientY-drag.y)/r.height*drag.vb[3];
   if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>6){if(!drag.moved){try{svg.setPointerCapture(e.pointerId);}catch(err){}}drag.moved=true;movedAt=Date.now();}
   if(drag.moved)e.preventDefault();
-  mapVB=[drag.vb[0]-dx,drag.vb[1]-dy,drag.vb[2],drag.vb[3]];svg.setAttribute('viewBox',mapVB.join(' '));
+  mapVB=clampMapVB([drag.vb[0]-dx,drag.vb[1]-dy,drag.vb[2],drag.vb[3]]);svg.setAttribute('viewBox',mapVB.join(' '));
  });
  function endPt(e){
   var wasTap=e.type==='pointerup'&&drag&&!drag.moved&&!pinch&&tapInfo;
@@ -1332,7 +1374,7 @@ housesEl.addEventListener('click',function(e){
  var mf=e.target.closest('[data-mapfac]');if(mf){var f=mf.getAttribute('data-mapfac');mapHi=mapHi===f?null:f;renderMap();return;}
  var mh=e.target.closest('[data-maphouse]');if(mh){goView('house',mh.getAttribute('data-maphouse'));return;}
  var mv=e.target.closest('[data-mapview]');if(mv){mapVB=MAP_VIEWS[mv.getAttribute('data-mapview')].slice();renderMap();return;}
- var mz=e.target.closest('[data-mapzoom]');if(mz){var k=mz.getAttribute('data-mapzoom')==='in'?0.72:1.38,cx=mapVB[0]+mapVB[2]/2,cy=mapVB[1]+mapVB[3]/2,w=Math.min(1100,Math.max(180,mapVB[2]*k)),h=w*mapVB[3]/mapVB[2];mapVB=[cx-w/2,cy-h/2,w,h];renderMap();return;}
+ var mz=e.target.closest('[data-mapzoom]');if(mz){var k=mz.getAttribute('data-mapzoom')==='in'?0.72:1.38,cx=mapVB[0]+mapVB[2]/2,cy=mapVB[1]+mapVB[3]/2,w=mapVB[2]*k,h=w*mapVB[3]/mapVB[2];mapVB=clampMapVB([cx-w/2,cy-h/2,w,h]);renderMap();return;}
  if(e.target.closest('[data-mapdim]')){mapDim=!mapDim;renderMap();return;}
  if(e.target.closest('[data-mapclose]')){navStack=[];curView=null;setMap(false);return;}
  var n=e.target.closest('.node');if(!n)return;goView('char',n.getAttribute('data-id'));});
